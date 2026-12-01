@@ -49,11 +49,11 @@ describe('newGame', () => {
     expect(all.sort((x, y) => x - y)).toEqual(allPatchIds(RULES.patchCounts))
   })
 
-  it('dá retalhos a mais pelo tamanho da linha, conforme os dados', () => {
-    const rules = { ...RULES, handBonusByTeamSize: { '1': 2, '2': 1 } }
+  it('dá retalhos a mais às linhas menores que a maior, conforme os dados', () => {
+    const rules = { ...RULES, handBonusByGap: { '2': 1, '3': 2 } }
     const result = newGame({ seats: makeSeats([4, 2, 1]), rugId: RUG.id }, { rules, rug: RUG }, 1)
     if (!result.ok) throw new Error(result.reason)
-    // 7 jogadores: mão 4; linha de 2 ganha 1; linha de 1 ganha 2; linha de 4, nada.
+    // 7 jogadores: mão 4; a linha de 2 tem 2 a menos (ganha 1); a de 1 tem 3 a menos (ganha 2).
     const bySeat = (team: string) =>
       result.state.config.seats
         .filter((s) => s.team === team)

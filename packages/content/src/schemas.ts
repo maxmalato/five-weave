@@ -16,27 +16,46 @@ export const rulesSchema = z
       scissors: nonNegativeInt,
     }),
     handSizeByPlayers: z.record(z.string().check(z.regex(/^[1-9]\d*$/)), positiveInt),
-    handBonusByTeamSize: z.record(z.string().check(z.regex(/^[1-9]\d*$/)), nonNegativeInt),
+    handBonusByGap: z.record(z.string().check(z.regex(/^\d+$/)), nonNegativeInt),
     seamsToWin: positiveInt,
     teamSize: z.strictObject({ min: positiveInt, max: positiveInt }),
     teamOrder: z.array(z.enum(TEAMS)).check(z.length(TEAMS.length)),
   })
   .check(
     z.superRefine((rules, ctx) => {
-      const issue = (message: string) => ctx.issues.push({ code: 'custom', message, input: rules })
+      const seen = new Set<string>()
+      const issue = (message: string) => {
+        if (seen.has(message)) return
+        seen.add(message)
+        ctx.issues.push({ code: 'custom', message, input: rules })
+      }
       if (new Set(rules.teamOrder).size !== rules.teamOrder.length) {
         issue('teamOrder tem linhas repetidas.')
       }
       const { min, max } = rules.teamSize
-      const maxBonus = Math.max(0, ...Object.values(rules.handBonusByTeamSize))
       if (min > max) issue('teamSize: min maior que max.')
-      // Todo total de assentos possível (3 × min até 3 × max) precisa de um tamanho de mão.
-      for (let players = TEAMS.length * min; players <= TEAMS.length * max; players++) {
-        const handSize = rules.handSizeByPlayers[String(players)]
-        if (handSize === undefined) {
-          issue(`Falta o tamanho da mão para ${String(players)} assentos.`)
-        } else if ((handSize + maxBonus) * players > totalPatches(rules.patchCounts)) {
-          issue(`Retalhos insuficientes para ${String(players)} mãos de ${String(handSize)}.`)
+      const bonus = (gap: number) => rules.handBonusByGap[String(gap)] ?? 0
+      const total = totalPatches(rules.patchCounts)
+      // Toda composição possível das 3 linhas (min a max assentos cada) precisa de mão e de
+      // retalhos suficientes para distribuir.
+      for (let a = min; a <= max; a++) {
+        for (let b = min; b <= max; b++) {
+          for (let c = min; c <= max; c++) {
+            const players = a + b + c
+            const handSize = rules.handSizeByPlayers[String(players)]
+            if (handSize === undefined) {
+              issue(`Falta o tamanho da mão para ${String(players)} assentos.`)
+              continue
+            }
+            const largest = Math.max(a, b, c)
+            const dealt = [a, b, c].reduce(
+              (sum, size) => sum + size * (handSize + bonus(largest - size)),
+              0,
+            )
+            if (dealt > total) {
+              issue(`Retalhos insuficientes para as linhas ${String(a)}-${String(b)}-${String(c)}.`)
+            }
+          }
         }
       }
     }),

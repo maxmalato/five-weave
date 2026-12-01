@@ -52,10 +52,11 @@ export interface RulesData {
   /** Chave = total de assentos (como texto, por ser JSON). */
   readonly handSizeByPlayers: Readonly<Record<string, number>>
   /**
-   * Retalhos a mais na mão por tamanho da linha do assento (chave "1" a "4"), para equilibrar
-   * linhas de tamanhos diferentes (regras, seção 11, item 19). Sem chave = 0.
+   * Retalhos a mais na mão conforme quantos assentos a linha do assento tem A MENOS que a
+   * maior linha da partida (chave "0" a "3"), para equilibrar linhas de tamanhos diferentes
+   * (regras, seção 11, item 19). Sem chave = 0.
    */
-  readonly handBonusByTeamSize: Readonly<Record<string, number>>
+  readonly handBonusByGap: Readonly<Record<string, number>>
   /** Costuras para vencer (1). */
   readonly seamsToWin: number
   /** Assentos por linha (1 a 4). */

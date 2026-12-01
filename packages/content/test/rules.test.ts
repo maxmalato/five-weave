@@ -18,8 +18,8 @@ describe('data/rules.json (valores iniciais das regras)', () => {
     expect(validTeams(rules, [5, 1, 1])).toBe(false)
   })
 
-  it('sem bônus de mão por tamanho de linha (valor inicial)', () => {
-    expect(rules.handBonusByTeamSize).toEqual({ '1': 0, '2': 0, '3': 0, '4': 0 })
+  it('sem bônus de mão por diferença de tamanho entre linhas (valor inicial)', () => {
+    expect(rules.handBonusByGap).toEqual({ '0': 0, '1': 0, '2': 0, '3': 0 })
   })
 
   it('1 costura para vencer', () => {
@@ -75,6 +75,16 @@ describe('rulesSchema', () => {
   it('recusa linha repetida ou fora da lista', () => {
     expect(bad((c) => (c['teamOrder'] = ['plum', 'plum', 'ivory']))).toThrow(/repetidas/)
     expect(bad((c) => (c['teamOrder'] = ['plum', 'ivory']))).toThrow(/Dados inválidos/)
+  })
+
+  it('aceita bônus grande para a linha bem menor quando a conta fecha em toda composição', () => {
+    expect(bad((c) => (c['handBonusByGap'] = { '3': 8 }))).not.toThrow()
+  })
+
+  it('recusa bônus que faz faltar retalho em alguma composição', () => {
+    expect(bad((c) => (c['handBonusByGap'] = { '0': 6 }))).toThrow(
+      /insuficientes para as linhas 4-4-4/,
+    )
   })
 
   it('recusa seamsToWin zero', () => {
