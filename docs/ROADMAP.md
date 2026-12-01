@@ -14,8 +14,8 @@ O jogo é mais simples que o Casos da Lupa (não há gerador de mistérios nem s
 | --- | --- | --- |
 | 0 – Fundação | Concluída | `v0.1-foundation` |
 | 1 – Motor, costuras e dados | Concluída | `v0.2-engine` |
-| 2 – Tapete, bots e simulação | Concluída (aguarda merge na `main`) | `v0.3-rug-bots-sim` |
-| 3 – Telas (mesa e celular, em sandbox) | Não iniciada | `v0.4-ui` |
+| 2 – Tapete, bots e simulação | Concluída | `v0.3-rug-bots-sim` |
+| 3 – Telas (mesa e celular, em sandbox) | Em andamento | `v0.4-ui` |
 | 4 – Mesa, salas e servidor | Não iniciada | `v0.5-table-online` |
 | 5 – Mesa na TV e PWA | Não iniciada | `v0.6-tv-pwa` |
 | 6 – Acabamento | Não iniciada | `v0.9-polish` |
