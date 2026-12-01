@@ -38,7 +38,7 @@ interface GameDefinition<State, Action, Event, Config, SeatView, TableView> {
   transition(state: State, action: Action, ctx: Ctx): Result<State, Event>
   actorsOf(state: State): SeatId[]
   viewFor(state: State, seat: SeatId | 'table'): SeatView | TableView   // NÃO é identidade neste jogo
-  botMove(view: SeatView, seat: SeatId, skill: BotSkill): Action        // só a visão do próprio assento
+  botMove(view: SeatView, policy: BotPolicy, ctx: BotContext): BotDecision  // só a visão do próprio assento
 }
 ```
 
@@ -102,7 +102,7 @@ interface GameState {
   bag: PatchId[]                // ordem escondida
   basket: PatchId[]             // público; o último é o mais recente
   hands: Record<SeatId, PatchId[]>
-  handSize: number
+  handSizes: Record<SeatId, number>  // mão de cada assento (total de jogadores + compensação)
   current: SeatId
   swapped: boolean              // já trocou neste turno
   nextInTeam: Record<TeamId, SeatId>  // quem joga na próxima vez de cada linha (revezamento)
@@ -138,6 +138,7 @@ type GameEvent =
 ```ts
 interface PublicView {
   rugId: string                           // o cliente carrega o tapete do content
+  patchCounts: PatchCounts                // pública: decodifica os PatchId (patchKind)
   seats: Seat[]; seamsToWin: number
   buttons: (TeamId | null)[]
   basket: PatchId[]; bagCount: number
@@ -195,12 +196,13 @@ Ordem de cada ação:
 
 `packages/content/rugs/rug-1.json` (`RugLayout`). **Nunca** digitar, copiar ou reconstruir a disposição de um tabuleiro comercial. O arquivo nasce do gerador com semente registrada.
 
-- **Gerador (`packages/sim`, comando `rug:generate --seed N`):** parte de uma permutação aleatória e melhora por busca local (por exemplo, recozimento simulado) até satisfazer as restrições duras e otimizar as suaves.
+- **Gerador (`packages/sim`, comando `rug:generate --id <id> --seed N --out <arquivo>`):** parte de uma permutação aleatória e melhora por recozimento simulado até satisfazer as restrições duras (modo `--hard-only`) e, no modo completo (padrão), continua o recozimento com as metas suaves, sem nunca aceitar um tapete que quebre uma restrição dura.
 - **Restrições duras** (o teste de dados as verifica): 4 Borlas nos cantos; 48 estampas, cada uma exatamente 2 vezes; as 2 casas de uma estampa a distância de Chebyshev ≥ 3; casas vizinhas (8 vizinhas) nunca com o mesmo símbolo.
 - **Metas suaves (a testar):** em qualquer fila de 5 casas, no máximo 1 símbolo repetido e no máximo 2 casas da mesma cor; as 2 casas de cada estampa em quadrantes diferentes; mistura parecida de símbolos e cores por quadrante.
-- **Avaliador (`rug:evaluate`):** lista as métricas acima e roda a simulação de equilíbrio (seção 9 das regras). O resultado versionado fica em `packages/sim/reports/`.
+- **Avaliador (`rug:evaluate --rug <id> [--games N]`):** lista as métricas acima e, com `--games`, roda a simulação de equilíbrio (vitórias por linha e costuras por quadrante). O resultado versionado fica em `packages/sim/reports/`.
+- **Tapete final (Etapa 2):** `packages/content/rugs/rug-1.json`, semente 20261201: zero restrições duras quebradas e zero desvio em todas as metas suaves (janelas de 5, gêmeas em quadrantes diferentes, mistura por quadrante). Substituiu o `rug-dev` provisório.
 - **Viabilidade conferida (01/12/2026):** um recozimento simulado ingênuo em Python, só como teste de conceito (a disposição gerada foi descartada), achou em cerca de 93 mil trocas uma disposição que cumpre as 3 restrições duras **e** a meta suave 4 (fila de 5 sem símbolo repetido mais de 1 vez e sem mais de 2 casas da mesma cor). As metas 5 e 6 não foram testadas. O gerador real fica para a Etapa 2.
-- **Versão mínima (Etapa 1):** o `rug:generate --id <id> --seed N --out <arquivo>` já existe, só com as restrições duras. Gerou o tapete **provisório** `rug-dev` (semente 20261201), usado até o `rug-1` final, e a fixture de teste do motor (`rug-test`, semente 1).
+- **Histórico (Etapa 1):** a versão mínima do gerador (só restrições duras) gerou o `rug-dev` provisório, já removido, e a fixture de teste do motor (`rug-test`, semente 1).
 - O tapete é carregado por `rugId`. Outros tapetes entram sem mudar o motor.
 
 ## 7. Dados de configuração
@@ -211,12 +213,24 @@ Tudo que as regras marcam **(inicial)** vive em dados validados por schema, não
 interface RulesData {                          // packages/content/data/rules.json
   patchCounts: { stampCopies: number; needles: number; scissors: number }  // inicial: 2, 4, 4
   handSizeByPlayers: Record<string, number>   // 3–4: 6, 5–6: 5, 7–9: 4, 10–12: 3 (todo total de 3 a 12)
+  handCompensation: number                     // 0,6: mão maior para linhas menores (ver abaixo)
   seamsToWin: number                           // 1
   teamSize: { min: number; max: number }       // 1 a 4 assentos por linha
   teamOrder: TeamId[]                          // ['plum','ivory','graphite']: as 3 linhas, na ordem da vez
 }
-interface BotData { casual: { mistakeRate: number; ignoreThreatRate: number; wasteSpecialRate: number } }
+interface BotData {                            // packages/content/data/bots.json
+  ideal: {
+    attackWeights: number[]                    // 5 pesos: janela própria com 0 a 4 casas
+    seamBonus: number                          // fechar costura
+    defenseWeights: number[]                   // 5 pesos: janela adversária com 0 a 4 casas
+    unlockFactor: number                       // fração do ataque ao abrir janela própria com a Tesoura
+    specialPenalty: number                     // custo de gastar Agulha ou Tesoura
+  }
+  casual: { mistakeRate: number; ignoreThreatRate: number; wasteSpecialRate: number }
+}
 ```
+
+**Compensação de mão (`handCompensation`).** Uma linha com mais assentos segura mais retalhos no conjunto das mãos e, com isso, guarda as casas de que precisa e impede bloqueios. Cada assento recebe `round(handCompensation × (retalhos da maior linha − retalhos da sua linha) ÷ assentos da sua linha)` retalhos a mais, contando as mãos sem bônus. Com 0,6 (calibrado na Etapa 2): 2-1-1 (mão 6) → a linha de 1 fica com 10; 4-4-1 (mão 4) → 11; 4-1-1 (mão 5) → 14.
 
 Textos (PT-BR e EN, i18n desde o início) e listas de apelidos ficam em `packages/content`. Os dados são validados com Zod (`zod/mini`) ao carregar, com regras cruzadas (tamanho de mão para todo total possível de assentos, retalhos suficientes para as mãos, `teamSize` coerente, tapete com as restrições duras). Apelidos sorteados (adjetivo + animal, com concordância de gênero em PT-BR, "Raposa Atenta", e adjetivo antes em inglês, "Watchful Fox") só preenchem o campo de nome; o nome final é livre (seção 8). `appName` é uma constante única de i18n (nome provisório).
 
@@ -236,13 +250,14 @@ Máquina de estados por assento humano, do `kit`: `connected` → `away` → `bo
 
 `packages/bots`, funções puras sobre `SeatView`:
 
-- `botMove(view, seat, skill)`: `skill` é `'ideal' | 'casual' | 'random'`. Determinística para o mesmo estado e semente de decisão.
-- **Ideal (heurística de uma jogada, a documentar e calibrar na Etapa 2):** para cada ação legal, soma
+- `botMove(view, policy, { rug, data, rng })`: `policy` é `'ideal' | 'casual' | 'random'`; devolve `{ action, rng }`. Recebe só a visão do próprio assento, o tapete (público, conferido com `view.rugId`), os parâmetros `BotData` e o estado do PRNG do bot. Determinística: mesma visão, mesmos dados e mesmo PRNG, mesma decisão.
+- **Ideal (heurística de uma jogada; pesos em `bots.json`):** avalia as 192 janelas de 5 casas do tapete. Para cada jogada legal, soma
   - **ataque:** para cada janela de 5 casas que contém a casa-alvo e **não tem botão de outra linha**, ganho por passar de `n` para `n + 1` botões da própria linha (as Borlas contam), com pesos crescentes (por exemplo 1, 4, 16, 64) e peso muito alto se a jogada completar a última costura necessária;
   - **defesa:** valor de ocupar a casa-alvo quando ela quebra janelas adversárias com 3 ou 4 botões (a Agulha e os retalhos de estampa); para a **Tesoura**, valor de cortar um botão que reduz a melhor janela adversária;
   - **economia:** penalidade pequena por gastar Agulha e Tesoura quando o ganho for baixo, para guardá-las para momentos decisivos;
   - **troca:** troca retalho sem casa sempre que possível, antes de jogar.
-- **Casual:** o ideal com defeitos configuráveis (`mistakeRate`, `ignoreThreatRate`, `wasteSpecialRate`), calibrados com partidas reais.
+  - empate entre jogadas: sorteio com o PRNG do bot. Costura de verdade conferida com `newSeams` do motor.
+- **Casual:** o ideal com defeitos configuráveis (`mistakeRate` 0,15: joga ao acaso; `ignoreThreatRate` 0,3: ignora a defesa; `wasteSpecialRate` 0,3: não economiza especiais), a calibrar com partidas reais (Etapa 7).
 - **Aleatório:** linha de base. Escolhe uma ação legal ao acaso (mas troca o retalho sem casa).
 - O bot roda no servidor, sempre a mesma função pura, e **nunca** recebe mãos alheias nem a ordem do saco.
 
@@ -316,7 +331,7 @@ A Borla (canto) é um desenho de borla em mostarda sobre o ladrilho. Os mockups 
   - `viewFor` nunca vaza (ver abaixo).
 - **Dados do tapete:** `rug-1.json` cumpre as restrições duras (4 Borlas; 48 estampas × 2; distância ≥ 3; vizinhas sem símbolo repetido). O teste roda na CI.
 - **Vazamento:** construir um estado com retalhos reconhecíveis na mão de cada assento e uma ordem de saco conhecida; serializar `viewFor` para **cada assento** e para a **mesa**; garantir que a mesa não tem nenhuma mão, que cada assento só tem a própria mão, e que a ordem do saco e a semente não aparecem em nenhuma visão. O mesmo teste roda no servidor sobre as mensagens enviadas (inclusive `events`: `hand-refilled` só traz a quantidade).
-- **Simulação (`packages/sim`, fora do `pnpm test`):** 10.000 partidas por formação × política de bot. Métricas: vitórias por assento e por linha (vantagem de quem joga primeiro), duração (jogadas), uso de Agulha e Tesoura, retalhos sem casa por fase, empates, vitórias por quadrante, ideal contra aleatório. Relatório em tabela e em JSON versionado. Uma versão reduzida roda na CI e **quebra o build** se uma meta (regras, seção 9) sair do intervalo.
+- **Simulação (`packages/sim`, `simulate`, fora do `pnpm test`):** 10.000 partidas por cenário, com sementes fixas e `worker_threads`. Cenários: bots ideais em 13 formações (iguais e desiguais), 1 ideal contra 2 aleatórios (a linha ideal gira) e bots casuais. Metas em `packages/sim/data/targets.json` (uma meta pode ser marcada `provisional`, "a testar": aparece no relatório mas não quebra o build). Relatório em Markdown e JSON em `packages/sim/reports/`. A checagem reduzida (`sim:check`, 1.000 partidas em 3 cenários) roda na CI. Métricas: vitórias por assento e por linha (vantagem de quem joga primeiro), duração (jogadas), uso de Agulha e Tesoura, retalhos sem casa por fase, empates, vitórias por quadrante, ideal contra aleatório. Relatório em tabela e em JSON versionado. Uma versão reduzida roda na CI e **quebra o build** se uma meta (regras, seção 9) sair do intervalo.
 - **E2E (Playwright):** criar mesa em viewport de tablet; em viewport de celular a opção não aparece; entrar com vários celulares; lobby (linhas montadas, linha vazia ou com mais de 4 bloqueada, bots opcionais, nome livre com filtro); jogar até vencer com costura; Agulha em 2 passos; Tesoura; troca de retalho sem casa; empate; desconexão com bot assumindo e volta; mesa desconectada e reconectada.
 - **Acessibilidade (axe-core):** todas as telas.
 - **Aparelhos reais:** celular (inclusive com "site para computador" ligado), tablet, notebook e **navegador de Smart TV** antes de fechar a etapa de mesa. Testar com 12 celulares conectados (carga e reconexão).

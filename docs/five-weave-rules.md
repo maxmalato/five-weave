@@ -99,7 +99,8 @@ Sempre **3 linhas** (Ameixa, Marfim e Grafite), cada uma com **1 a 4 assentos**:
   | 2 | Bruno | Diego | Elisa |
   | 3 | Ana | Carla | Elisa |
 
-- **Retalhos na mão:** dependem do total de jogadores (tabela acima). Com mais gente, cada um segura menos, para sobrar saco e para linhas grandes não terem opções demais. Se a simulação mostrar que linhas menores perdem demais, a correção vai nos dados (por exemplo, mão maior para quem está sozinho na linha). **(a testar)**
+- **Retalhos na mão:** dependem do total de jogadores (tabela acima). Com mais gente, cada um segura menos, para sobrar saco.
+- **Compensação das linhas menores (calibrada na Etapa 2):** uma linha com mais assentos segura mais retalhos no conjunto das mãos e, sem compensação, vence muito mais (68% na 4-1-1). Por isso, cada pessoa de uma linha menor recebe retalhos a mais: 60% da diferença de retalhos entre a maior linha e a sua, dividida pelas pessoas da sua linha (arredondado). Exemplos: 2-1-1 → 6, 10 e 10 retalhos; 4-4-1 → 4, 4 e 11; 4-1-1 → 5, 14 e 14. Com linhas iguais, nada muda. Tabela completa em `docs/simulation-report.md`. **(inicial)**
 - **Quem formou a mesa** (o primeiro celular a entrar) monta as linhas, adiciona bots se quiser e inicia a partida pelo celular.
 - **Início:** o servidor embaralha o saco com a semente, distribui as mãos e sorteia a linha que começa.
 
@@ -170,19 +171,19 @@ Na v1 existe um modo: **mesa + celulares**.
 
 ## 9. Metas de dificuldade e simulação
 
-As metas abaixo são **hipóteses** a validar. Ainda não houve simulação: ela depende do motor e dos bots (Etapa 2 do roadmap). Todas se medem em 10.000 partidas por formação, com sementes fixas.
+As metas abaixo se medem em 10.000 partidas por formação, com sementes fixas (`packages/sim/data/targets.json`). Resultado da Etapa 2 (bots ideais, `rug-1`, compensação 0,6) na última coluna; detalhes e recomendações em `docs/simulation-report.md`.
 
-| Medida | Meta (inicial) |
-| --- | --- |
-| Vantagem de quem começa (bots ideais) | a linha que começa vence entre 28% e 39% das partidas |
-| Equilíbrio de linhas (bots ideais) | nenhuma linha fora de 28% a 39% |
-| Linhas de tamanhos diferentes (bots ideais) | em formações desiguais (por exemplo 2-2-1, 4-4-1), nenhuma linha fora de 28% a 39% **(a testar)** |
-| Habilidade importa | bot ideal contra dois bots aleatórios vence pelo menos 90% das vezes (1-1-1) |
-| Duração | mediana de 25 a 70 jogadas no total para 3 pessoas (1-1-1); o intervalo por formação é calibrado na Etapa 2 |
-| Empates | menos de 0,5% das partidas |
-| Retalhos sem casa | frequência registrada por fase da partida (sem meta; só para decidir se a troca precisa de ajuste) |
-| Tesoura | pelo menos 1 uso a cada 3 partidas, para não ser peça morta |
-| Tapete | nenhum quadrante concentra mais de 35% das costuras formadas |
+| Medida | Meta (inicial) | Etapa 2 |
+| --- | --- | --- |
+| Vantagem de quem começa (bots ideais) | a linha que começa vence entre 28% e 39% das partidas | 32,5% a 34,6%: cumpre |
+| Equilíbrio de linhas (bots ideais) | nenhuma linha fora de 28% a 39% | 29,7% a 35,3%: cumpre |
+| Linhas de tamanhos diferentes (bots ideais) | em formações desiguais (por exemplo 2-2-1, 4-4-1), nenhuma linha fora de 28% a 39% | cumpre com a compensação (sem ela: até 68%) |
+| Habilidade importa | bot ideal contra dois bots aleatórios vence pelo menos 90% das vezes (1-1-1) **(a testar: ponto 21)** | 88,6%: fora |
+| Duração | mediana de 25 a 70 jogadas no total para 3 pessoas (1-1-1) | 50: cumpre (outras formações: 37 a 45) |
+| Empates | menos de 0,5% das partidas **(a testar: ponto 20)** | 1,4% a 5,2% (casuais: 1,2% a 2,9%): fora |
+| Retalhos sem casa | frequência registrada por fase da partida (sem meta; só para decidir se a troca precisa de ajuste) | 1% a 3% dos turnos no início e no meio; 19% a 72% no fim |
+| Tesoura | pelo menos 1 uso a cada 3 partidas, para não ser peça morta | cerca de 2,5 por partida: cumpre |
+| Tapete | nenhum quadrante concentra mais de 35% das costuras formadas | 23% a 27%: cumpre |
 
 Se uma meta falhar, a calibração mexe **nos dados** (tapete, quantidade de Tesouras e Agulhas, tamanho da mão, inclusive por tamanho de linha) e nunca no código das regras.
 
@@ -198,8 +199,8 @@ Só começam depois que a v1 estiver finalizada:
 ## 11. Pontos em aberto e hipóteses a validar
 
 1. ~~**Segunda costura na mesma reta (9 botões).**~~ **Sem efeito (01/12/2026):** com sempre 3 linhas e 1 costura para vencer, a primeira costura já encerra a partida. O motor mantém a regra da seção 6 (dado `seamsToWin`).
-2. **Vantagem de quem começa.** Medir na Etapa 2. Se passar da meta, avaliar uma compensação (por exemplo, as outras linhas começam com uma troca extra) **nos dados**.
-3. **Temporizador de turno.** A v1 não tem. Se partidas travarem em pessoas indecisas, avaliar um aviso suave (sem tirar a vez).
+2. ~~**Vantagem de quem começa.**~~ **Medido (Etapa 2):** a linha que começa vence 32% a 35%, dentro da meta. Nenhuma compensação.
+3. **Temporizador de turno.** A v1 não tem. Não dá para medir com bots; recomendação da Etapa 2: manter sem e observar nas partidas reais (Etapa 7). Se partidas travarem em pessoas indecisas, avaliar um aviso suave (sem tirar a vez).
 4. **Internet obrigatória.** A v1 depende de um servidor na internet (mesa e celulares). Jogar sem internet no local não é suportado; avaliar rede local depois da v1.
 5. **Mesa desconectada.** Política descrita na seção 8; testar em TV real.
 6. **Contagem de retalhos na mesa.** Mostrar a quantidade de retalhos de cada pessoa pode poluir a tela. Decidir com a mockup.
@@ -215,7 +216,9 @@ Só começam depois que a v1 estiver finalizada:
 16. ~~**Desempate de janelas na diagonal que desce para a esquerda.**~~ **Decidido (01/12/2026):** vale a primeira janela na ordem de leitura, igual para todas as direções (seção 6).
 17. ~~**Idioma do apelido.**~~ **Decidido (01/12/2026):** o nome é texto livre de até 10 caracteres, igual em todas as telas. O apelido sorteado só preenche o campo no início, no idioma do aparelho da pessoa.
 18. **Nome livre e crianças.** Nome livre pode receber o nome real de uma criança ou uma palavra imprópria, mostrada na TV. Proteções na seção 13; revisar com o advogado (LGPD, art. 14, e ECA Digital).
-19. **Equilíbrio entre linhas de tamanhos diferentes.** Com a vez por linha, todas jogam o mesmo número de turnos, mas uma linha de 1 pessoa sempre joga com a mesma mão, e uma de 4 reveza 4 mãos. Medir na Etapa 2; se pesar, calibrar o tamanho da mão por tamanho de linha **nos dados**.
+19. ~~**Equilíbrio entre linhas de tamanhos diferentes.**~~ **Calibrado (Etapa 2):** sem compensação, a maior linha vence até 68% (4-1-1), porque segura mais retalhos no conjunto das mãos. Com a compensação de mão 0,6 (seção 4), todas as formações ficam entre 29,7% e 35,3%. Pendente: confirmar que mãos de até 14 retalhos cabem bem na tela do celular (Etapa 3); se não couberem, limitar a diferença entre linhas no lobby.
+20. **Empates.** Com bots ideais, 1,4% a 5,2% das partidas empatam (5,2% na 1-1-1); com bots casuais, 1,2% a 2,9%. Acontecem com o tapete cheio, sem costura, porque sempre há duas linhas para bloquear. Mudanças só nos dados não trazem a 0,5%, e o desempate pela maior fila quase não ajuda (5,2% → 4,9%). Recomendação: aceitar o empate como resultado raro e trocar a meta por "até 6% com bots ideais na 1-1-1 e até 3% com casuais", conferindo nas partidas reais. Decisão do dono do projeto (`docs/simulation-report.md`, seção 4.1).
+21. **Meta de habilidade.** A meta de 90% veio do modo de 2 linhas. Com 3 linhas, o bot ideal enfrenta dois adversários e vence 88,6% contra dois aleatórios (91% das partidas decididas); mudar os pesos do bot não muda isso. Recomendação: meta de 85%. Decisão do dono do projeto (`docs/simulation-report.md`, seção 4.2).
 
 ## 12. Acessibilidade
 
@@ -272,6 +275,7 @@ Só começam depois que a v1 estiver finalizada:
 
 Decisão nova entra no topo, com data e motivo.
 
+- **01/12/2026 — Etapa 2 (tapete, bots e simulação).** (1) Tapete final **`rug-1`** (semente 20261201), gerado com as restrições duras e todas as metas suaves cumpridas; substitui o `rug-dev` provisório. (2) **Compensação de mão para linhas menores** nos dados (`handCompensation = 0,6`), calibrada por simulação: sem ela, a maior linha vence até 68%; com ela, todas as linhas ficam entre 29,7% e 35,3% (ponto 19). (3) Bots ideal, casual e aleatório só com a visão do próprio assento; pesos e defeitos em `bots.json`. (4) As metas de empate e de habilidade ficam "a testar" até a decisão do dono do projeto (pontos 20 e 21). Motivo: resultados da simulação de 10.000 partidas por formação (`docs/simulation-report.md`).
 - **01/12/2026 — Sempre 3 linhas, vez por linha e nome livre.** (1) **Sempre 3 linhas** (Ameixa, Marfim e Grafite), de **3 a 12 jogadores**, com **1 a 4 assentos por linha** e linhas de tamanhos diferentes permitidas. O modo de 2 linhas deixa de existir. Vence **1 costura**. (2) **Bots opcionais**; com menos de 3 pessoas, completam até 3 (ponto 14). (3) **Vez por linha** (Ameixa → Marfim → Grafite), com revezamento dentro de cada linha: todas as linhas jogam o mesmo número de turnos. (4) O servidor sorteia a **linha** que começa, com chances iguais; na revanche, começa a seguinte. (5) Empate quando todos os assentos pulam desde a última jogada. (6) Mão por total de jogadores (inicial): 6 para 3–4, 5 para 5–6, 4 para 7–9, 3 para 10–12. (7) Desempate de janelas pela **ordem de leitura** (ponto 16). (8) **Nome livre de até 10 caracteres** no lugar do apelido só por listas, com proteções (seção 13; pontos 17 e 18). Motivo: decisão do dono do projeto, para equilibrar mesas com qualquer número de pessoas, com ou sem bots.
 - **01/12/2026 — Etapa 1 (motor e dados).** (1) `PatchId` derivado de `patchCounts` nos dados, sem o campo `specials` repetido (ponto 12). (2) `canShowTable` no `kit` (ponto 13). (3) `ctx = { seat }` (ponto 15). (4) PRNG `sfc32` semeado por `splitmix32`. (5) O motor recebe regras e tapete como dados (`newGame(config, data, seed)`), guarda o tapete no estado e não depende do `content`. (6) Visões com o campo `viewer` (`'table'` ou `'seat'`) e `rugId`. (7) Recusa `invalid-action` para ação mal formada. (8) Tapete **provisório** `rug-dev` gerado com as restrições duras (semente 20261201), até o `rug-1` da Etapa 2. Motivo: manter o motor puro, sem valores fixos no código e com informação escondida por assento.
 - **01/12/2026 — Stack confirmada (Etapa 0).** TypeScript 6.0 estrito (o 7.0 ainda não é suportado pelo typescript-eslint nem pelo svelte-check), Svelte 5 + Vite 8 sem SvelteKit, vite-plugin-pwa (a partir da Etapa 5), pnpm 12 em monorepo com catálogo de versões, Node 24 LTS, Vitest 4.1 (exigido pelo `@cloudflare/vitest-pool-workers`), fast-check, Playwright + axe-core, ESLint + Prettier, Cloudflare Workers + Durable Objects (SQLite, WebSocket Hibernation). Dependências de produção aprovadas para quando forem usadas: **Zod 4** (dados e mensagens; Etapa 1) e **`qrcode-generator`** (QR da mesa; Etapa 4 ou 5). Código da sala com o alfabeto `ABCDEFGHJKMNPQRSTUVWXYZ23456789` (31 caracteres, sem 0/O e 1/I/L). `packages/kit` nasce neste repositório. Licença ainda a definir: pacotes com `"private": true` e `"license": "UNLICENSED"`. Motivo: versões atuais e compatíveis entre si, seguindo a documentação oficial.
