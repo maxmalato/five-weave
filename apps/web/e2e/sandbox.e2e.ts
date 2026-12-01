@@ -100,7 +100,7 @@ test.describe('sandbox: partidas', () => {
 
   test('entrar, montar as linhas e começar; os bots jogam', async ({ page }) => {
     await page.goto(sandbox({ humans: 2, delay: 50 }))
-    await expect(table(page).getByText('Esperando 2 pessoa(s) entrar pelo celular.')).toBeVisible()
+    await expect(table(page).getByText('Esperando 2 pessoas entrarem pelo celular.')).toBeVisible()
     await phone(page, 's1').getByRole('button', { name: 'Entrar na mesa' }).click()
     await phone(page, 's2').getByRole('button', { name: 'Entrar na mesa' }).click()
     await phone(page, 's1').getByRole('button', { name: 'Começar a partida' }).click()

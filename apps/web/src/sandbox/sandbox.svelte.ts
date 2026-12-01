@@ -90,7 +90,7 @@ export class Sandbox {
           id: `s${String(n)}`,
           team,
           kind: human ? 'human' : 'bot',
-          name: human ? '' : this.botName(),
+          name: human ? '' : this.botName(seats),
           joined: !human,
           host: n === 1,
         })
@@ -117,9 +117,16 @@ export class Sandbox {
     return format(messages[this.locale()][key], params)
   }
 
-  private botName(): string {
-    const animal = nicknameLists.animals[this.draw(nicknameLists.animals.length)]
-    return `Bot ${(this.locale() === 'pt-BR' ? animal?.pt : animal?.en) ?? ''}`
+  /** Nome de bot sem repetir nenhum nome da mesa. */
+  private botName(seats: readonly LobbySeat[] = this.seats): string {
+    const taken = seats.map((s) => s.name)
+    let name = ''
+    for (let attempt = 0; attempt < 100; attempt++) {
+      const animal = nicknameLists.animals[this.draw(nicknameLists.animals.length)]
+      name = `Bot ${(this.locale() === 'pt-BR' ? animal?.pt : animal?.en) ?? ''}`
+      if (!taken.includes(name)) return name
+    }
+    return `${name} ${String(this.seats.length + 1)}`
   }
 
   /** Sugestão de nome (apelido sorteado) para quem está entrando. */

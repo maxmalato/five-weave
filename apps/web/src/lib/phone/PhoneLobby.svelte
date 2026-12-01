@@ -43,7 +43,9 @@
     {ready
       ? t('lobbyReady', { name: seats.find((s) => s.host)?.name ?? '' })
       : pending > 0
-        ? t('lobbyWaiting', { n: pending })
+        ? pending === 1
+          ? t('lobbyWaitingOne')
+          : t('lobbyWaiting', { n: pending })
         : t('lobbyNeedTeams')}
   </span>
   {#each teams as team (team)}

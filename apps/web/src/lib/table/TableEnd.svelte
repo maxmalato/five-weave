@@ -38,11 +38,9 @@
     const dc = colOf(b) - colOf(a)
     const direction =
       dr === 0 ? 'directionHorizontal' : dc === 0 ? 'directionVertical' : 'directionDiagonal'
-    return t('seamSummary', {
-      names: joinList(
-        view.seats.filter((s) => s.team === winner).map((s) => s.nickname),
-        i18n.locale,
-      ),
+    const names = view.seats.filter((s) => s.team === winner).map((s) => s.nickname)
+    return t(names.length === 1 ? 'seamSummaryOne' : 'seamSummary', {
+      names: joinList(names, i18n.locale),
       direction: t(direction),
       from: coordOf(seam.cells[0] ?? 0),
       to: coordOf(seam.cells[seam.cells.length - 1] ?? 0),
