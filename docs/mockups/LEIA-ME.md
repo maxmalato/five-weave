@@ -40,5 +40,5 @@ O caso dos mockups (3 linhas de 2 pessoas, uma partida em andamento) ilustra o *
 | Cestos com 3 retalhos e "52 retalhos" no saco. | `basket` e `bagCount` do estado. |
 | Botão "Revanche" na mesa. | Na TV, quem criou a mesa escolhe pelo celular; em tablet e notebook também dá para tocar. |
 | Tela da mesa exibida sem restrição. | Só aparece quando o menor lado da tela física é ≥ 600 px. Em celular, a opção não existe. |
-| Mockup de "Vez de outra pessoa" com a mão pequena (5 retalhos). | O tamanho da mão vem de `handSizeByPlayers` (2 a 7 retalhos). |
+| Mockup de "Vez de outra pessoa" com a mão pequena (5 retalhos). | O tamanho da mão vem dos dados: 3 a 6 retalhos, e até **14** para quem está numa linha bem menor que as outras (compensação, regras, seção 4). A tela da mão precisa caber de 3 a 14 retalhos. |
 | Cores de símbolo e de botão em hexadecimal fixo. | Tokens (spec, seção 10.1). Teste de daltonismo e de contraste em TV real (regras, seção 11, itens 7 e 8). |

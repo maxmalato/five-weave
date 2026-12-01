@@ -21,7 +21,7 @@ Roda em celular, tablet, desktop e Smart TV com navegador, como PWA.
 
 ## Situação
 
-Etapa 1 (Motor, costuras e dados): o motor de regras está pronto e testado, sem telas ainda. O tapete atual é provisório. Veja `docs/ROADMAP.md`.
+Etapa 2 (Tapete, bots e simulação): motor, tapete final, bots e simulação prontos e testados, sem telas ainda. Relatório da simulação em `docs/simulation-report.md`. Veja `docs/ROADMAP.md`.
 
 ## Desenvolvimento
 
@@ -36,13 +36,14 @@ pnpm build       # build do app web e do servidor
 pnpm e2e         # testes de ponta a ponta (Playwright + axe-core)
 ```
 
-Estrutura: `packages/engine` (motor de regras, puro e determinístico), `content` (textos e dados validados), `protocol` (mensagens), `kit` (salas), `bots`, `sim` (simulação), `apps/web` (Svelte 5 + Vite) e `apps/server` (Cloudflare Workers). A CI roda no GitHub Actions a cada envio.
+Estrutura: `packages/engine` (motor de regras, puro e determinístico), `content` (textos e dados validados), `protocol` (mensagens), `kit` (salas), `bots` (ideal, casual e aleatório), `sim` (simulação e gerador do tapete), `apps/web` (Svelte 5 + Vite) e `apps/server` (Cloudflare Workers). A CI roda no GitHub Actions a cada envio.
 
 ## Documentação
 
 - [Regras](docs/five-weave-rules.md)
 - [Especificação técnica](docs/five-weave-tech-spec.md)
 - [Roadmap](docs/ROADMAP.md)
+- [Relatório da simulação (Etapa 2)](docs/simulation-report.md)
 - [Mockups](docs/mockups/LEIA-ME.md)
 - [Instruções para o Claude Code](CLAUDE.md)
 

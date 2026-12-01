@@ -70,20 +70,17 @@ pnpm --filter @five-weave/web dev    # app web em desenvolvimento
 pnpm --filter @five-weave/server dev # Worker local (wrangler dev)
 ```
 
-Gerador de tapete (versão mínima, só restrições duras; a Etapa 2 acrescenta as metas suaves):
+Tapete, bots e simulação (`packages/sim`; fora do `pnpm test`):
 
 ```bash
-pnpm --filter @five-weave/sim rug:generate --id rug-dev --seed 20261201 --out ../content/rugs/rug-dev.json
+pnpm --filter @five-weave/sim simulate --games 10000             # relatório em packages/sim/reports/
+pnpm --filter @five-weave/sim simulate --rules <arquivo.json>    # experimento com outros dados
+pnpm --filter @five-weave/sim sim:check                          # checagem reduzida da CI (quebra se uma meta falhar)
+pnpm --filter @five-weave/sim rug:evaluate --rug rug-1 --games 2000
+pnpm --filter @five-weave/sim rug:generate --id rug-1 --seed 20261201 --out ../content/rugs/rug-1.json
 ```
 
-A partir da Etapa 2 (comandos ainda não existem):
-
-```bash
-pnpm --filter @five-weave/sim simulate      # simulação com bots (fora do pnpm test)
-pnpm --filter @five-weave/sim rug:evaluate  # métricas do tapete
-```
-
-Dados do jogo: `packages/content/data/rules.json` (valores de regra), `data/nicknames.json` (apelidos que sugerem o nome) e `rugs/*.json` (tapetes gerados; o `rug-dev` é **provisório**). Todos validados com Zod (`zod/mini`) ao carregar. O motor recebe regras e tapete como dados: `newGame(config, { rules, rug }, seed)`.
+Dados do jogo: `packages/content/data/rules.json` (valores de regra, inclusive `handCompensation`), `data/bots.json` (pesos dos bots), `data/nicknames.json` (apelidos que sugerem o nome) e `rugs/rug-1.json` (o tapete do jogo, gerado). Todos validados com Zod (`zod/mini`) ao carregar. Metas da simulação em `packages/sim/data/targets.json` (`provisional: true` = "a testar": aparece no relatório mas não quebra a CI). O motor recebe regras e tapete como dados: `newGame(config, { rules, rug }, seed)`. Os bots recebem só a visão do assento: `botMove(view, policy, { rug, data, rng })`. Relatório da Etapa 2: `docs/simulation-report.md`.
 
 Pacotes: `@five-weave/engine`, `content`, `protocol`, `kit`, `bots`, `sim`, `web` e `server`. As versões das dependências ficam no catálogo do `pnpm-workspace.yaml` (use `"catalog:"` nos `package.json`). O pnpm bloqueia versões publicadas há menos de 1 dia e scripts de instalação fora da lista `allowBuilds`: não desligue essas proteções.
 

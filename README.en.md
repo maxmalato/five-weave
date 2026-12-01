@@ -21,7 +21,7 @@ It runs on phones, tablets, desktops and Smart TVs with a browser, as a PWA.
 
 ## Status
 
-Stage 1 (Engine, seams and data): the rules engine is done and tested, with no screens yet. The current rug is provisional. See `docs/ROADMAP.md` (in Portuguese).
+Stage 2 (Rug, bots and simulation): engine, final rug, bots and simulation done and tested, with no screens yet. Simulation report in `docs/simulation-report.md` (in Portuguese). See `docs/ROADMAP.md` (in Portuguese).
 
 ## Development
 
@@ -36,13 +36,14 @@ pnpm build       # builds the web app and the server
 pnpm e2e         # end-to-end tests (Playwright + axe-core)
 ```
 
-Layout: `packages/engine` (rules engine, pure and deterministic), `content` (texts and validated data), `protocol` (messages), `kit` (rooms), `bots`, `sim` (simulation), `apps/web` (Svelte 5 + Vite) and `apps/server` (Cloudflare Workers). CI runs on GitHub Actions on every push.
+Layout: `packages/engine` (rules engine, pure and deterministic), `content` (texts and validated data), `protocol` (messages), `kit` (rooms), `bots` (ideal, casual and random), `sim` (simulation and rug generator), `apps/web` (Svelte 5 + Vite) and `apps/server` (Cloudflare Workers). CI runs on GitHub Actions on every push.
 
 ## Documentation
 
 - [Rules](docs/five-weave-rules.md) (Portuguese)
 - [Technical specification](docs/five-weave-tech-spec.md) (Portuguese)
 - [Roadmap](docs/ROADMAP.md) (Portuguese)
+- [Simulation report (Stage 2)](docs/simulation-report.md) (Portuguese)
 - [Mockups](docs/mockups/LEIA-ME.md) (Portuguese)
 - [Instructions for Claude Code](CLAUDE.md) (Portuguese)
 
