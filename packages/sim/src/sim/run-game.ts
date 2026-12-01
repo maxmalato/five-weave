@@ -2,6 +2,7 @@ import { botMove, type BotPolicy } from '@five-weave/bots'
 import type { BotData } from '@five-weave/content'
 import {
   createRng,
+  longestRun,
   newGame,
   patchKind,
   transition,
@@ -55,6 +56,11 @@ export interface GameRecord {
   readonly seamQuadrants: readonly number[]
   /** Botões no tapete no fim. */
   readonly finalButtons: number
+  /**
+   * Nos empates: a linha que venceria pelo desempate "maior fila" (proposta, regras, seção 11),
+   * ou `null` se duas linhas empatarem também na maior fila.
+   */
+  readonly longestRunWinner: TeamId | null
 }
 
 const TEAMS: readonly TeamId[] = ['plum', 'ivory', 'graphite']
@@ -136,6 +142,13 @@ export function runGame(
 
   const winner =
     state.result === null ? 'unfinished' : state.result.kind === 'draw' ? 'draw' : state.result.team
+  let longestRunWinner: TeamId | null = null
+  if (winner === 'draw') {
+    const runs = TEAMS.map((team) => ({ team, run: longestRun(data.rug, state.buttons, team) }))
+    const best = Math.max(...runs.map((r) => r.run))
+    const leaders = runs.filter((r) => r.run === best)
+    longestRunWinner = leaders.length === 1 ? (leaders[0]?.team ?? null) : null
+  }
   return {
     seed,
     firstTeam: state.firstTeam,
@@ -150,5 +163,6 @@ export function runGame(
     turns,
     seamQuadrants,
     finalButtons: state.buttons.filter((b) => b !== null).length,
+    longestRunWinner,
   }
 }

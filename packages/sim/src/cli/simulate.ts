@@ -2,7 +2,7 @@
  * Simulação em lote com bots (fora do pnpm test).
  * Uso: pnpm --filter @five-weave/sim simulate [--games 10000] [--scenarios ids|ci|all]
  *      [--workers N] [--rug rug-1|<arquivo>] [--rules <arquivo>] [--bots <arquivo>]
- *      [--seed 1] [--out reports] [--check]
+ *      [--seed 1] [--out reports] [--label nome] [--check]
  * Com --check, termina com erro se alguma meta (que não seja "a testar") sair do intervalo.
  */
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs'
@@ -36,6 +36,7 @@ const { values } = parseArgs({
     seed: { type: 'string', default: '1' },
     out: { type: 'string', default: 'reports' },
     check: { type: 'boolean', default: false },
+    label: { type: 'string' },
   },
 })
 
@@ -84,7 +85,10 @@ const meta = {
   botsFile: values.bots ?? 'packages/content/data/bots.json',
 }
 mkdirSync(values.out, { recursive: true })
-const base = join(values.out, `simulation-${rug.id}`)
+const base = join(
+  values.out,
+  `simulation-${rug.id}${values.label === undefined ? '' : `-${values.label}`}`,
+)
 writeFileSync(`${base}.json`, `${JSON.stringify({ meta, summaries, checks }, null, 2)}\n`)
 writeFileSync(`${base}.md`, markdownReport(meta, summaries, checks))
 console.log(`Relatório gravado em ${base}.md e ${base}.json.`)

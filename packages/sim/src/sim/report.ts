@@ -42,18 +42,18 @@ export function markdownReport(
   lines.push('## Retalhos sem casa e quadrantes')
   lines.push('')
   lines.push(
-    '| Cenário | Turnos com retalho sem casa (início / meio / fim) | Costuras por quadrante (TE / TD / BE / BD) | Botões no tapete nos empates (mediana) |',
+    '| Cenário | Turnos com retalho sem casa (início / meio / fim) | Costuras por quadrante (TE / TD / BE / BD) | Botões no tapete nos empates (mediana) | Empates com desempate pela maior fila |',
   )
-  lines.push('| --- | --- | --- | --- |')
+  lines.push('| --- | --- | --- | --- | --- |')
   for (const s of summaries) {
     const d = s.deadTurnRate
     lines.push(
-      `| ${s.scenario.id} | ${pct(d.early)} / ${pct(d.mid)} / ${pct(d.late)} | ${s.quadrantShare.map(pct).join(' / ')} | ${s.drawFinalButtonsMedian === null ? '—' : String(s.drawFinalButtonsMedian)} |`,
+      `| ${s.scenario.id} | ${pct(d.early)} / ${pct(d.mid)} / ${pct(d.late)} | ${s.quadrantShare.map(pct).join(' / ')} | ${s.drawFinalButtonsMedian === null ? '—' : String(s.drawFinalButtonsMedian)} | ${pct(s.drawRateAfterLongestRun)} |`,
     )
   }
   lines.push('')
   lines.push(
-    'Fases pela quantidade de botões no tapete: início (menos de 20), meio (20 a 49), fim (50 ou mais). Quadrante da costura pela casa do meio dela.',
+    'Fases pela quantidade de botões no tapete: início (menos de 20), meio (20 a 49), fim (50 ou mais). Quadrante da costura pela casa do meio dela. Última coluna: empates que continuariam empatados se valesse o desempate pela maior fila (proposta, ainda não é regra).',
   )
   lines.push('')
   lines.push('## Metas (regras, seção 9)')

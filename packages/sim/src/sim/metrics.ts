@@ -26,6 +26,8 @@ export interface Summary {
   readonly quadrantShare: readonly number[]
   /** Botões no tapete no fim das partidas empatadas (mediana). */
   readonly drawFinalButtonsMedian: number | null
+  /** Partidas que continuariam empatadas mesmo com o desempate pela maior fila. */
+  readonly drawRateAfterLongestRun: number
 }
 
 function quantile(sorted: readonly number[], q: number): number {
@@ -72,5 +74,8 @@ export function summarize(scenario: Scenario, records: readonly GameRecord[]): S
     deadTurnRate,
     quadrantShare: quadrants.map((q) => (seams === 0 ? 0 : round(q / seams))),
     drawFinalButtonsMedian: drawButtons.length === 0 ? null : quantile(drawButtons, 0.5),
+    drawRateAfterLongestRun: round(
+      count((r) => r.winner === 'draw' && r.longestRunWinner === null) / n,
+    ),
   }
 }
