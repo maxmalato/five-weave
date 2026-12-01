@@ -26,3 +26,6 @@ blob-report/
 .vscode/*
 !.vscode/extensions.json
 .idea/
+
+# Relatório da checagem reduzida da CI (o completo fica em packages/sim/reports/)
+packages/sim/reports/ci/

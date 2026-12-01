@@ -12,7 +12,8 @@
     "typecheck": "tsc --noEmit -p tsconfig.json",
     "rug:generate": "node src/cli/rug-generate.ts",
     "simulate": "node src/cli/simulate.ts",
-    "rug:evaluate": "node src/cli/rug-evaluate.ts"
+    "rug:evaluate": "node src/cli/rug-evaluate.ts",
+    "sim:check": "node src/cli/simulate.ts --games 1000 --scenarios ci --check --out reports/ci"
   },
   "devDependencies": {
     "typescript": "catalog:",

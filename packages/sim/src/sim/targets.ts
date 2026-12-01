@@ -3,17 +3,21 @@ import * as z from 'zod/mini'
 import type { Summary } from './metrics.ts'
 import { isEqualFormation } from './scenarios.ts'
 
-const range = z.strictObject({ min: z.number(), max: z.number() })
+/** `provisional`: meta "a testar", que aparece no relatório mas não quebra o build. */
+const provisional = z.optional(z.boolean())
+const range = z.strictObject({ min: z.number(), max: z.number(), provisional })
+const atLeast = z.strictObject({ min: z.number(), provisional })
+const atMost = z.strictObject({ max: z.number(), provisional })
 
 /** Metas da simulação (regras, seção 9). Valores iniciais, em dados. */
 export const targetsSchema = z.strictObject({
   teamWinRate: range,
   firstTeamWinRate: range,
-  skillWinRate: z.strictObject({ min: z.number() }),
+  skillWinRate: atLeast,
   medianPlays: range,
-  drawRate: z.strictObject({ max: z.number() }),
-  cutsPerGame: z.strictObject({ min: z.number() }),
-  quadrantShare: z.strictObject({ max: z.number() }),
+  drawRate: atMost,
+  cutsPerGame: atLeast,
+  quadrantShare: atMost,
 })
 export type Targets = z.infer<typeof targetsSchema>
 
@@ -46,7 +50,7 @@ export function checkTargets(summaries: readonly Summary[], targets: Targets): C
           value: s.winRate[team],
           expected: `${pct(targets.teamWinRate.min)} a ${pct(targets.teamWinRate.max)}`,
           ok: inRange(s.winRate[team], targets.teamWinRate),
-          provisional: !equal,
+          provisional: !equal || targets.teamWinRate.provisional === true,
         })
       }
       checks.push({
@@ -55,7 +59,7 @@ export function checkTargets(summaries: readonly Summary[], targets: Targets): C
         value: s.firstTeamWinRate,
         expected: `${pct(targets.firstTeamWinRate.min)} a ${pct(targets.firstTeamWinRate.max)}`,
         ok: inRange(s.firstTeamWinRate, targets.firstTeamWinRate),
-        provisional: false,
+        provisional: targets.firstTeamWinRate.provisional === true,
       })
       checks.push({
         target: 'empates',
@@ -63,7 +67,7 @@ export function checkTargets(summaries: readonly Summary[], targets: Targets): C
         value: s.drawRate,
         expected: `até ${pct(targets.drawRate.max)}`,
         ok: s.drawRate <= targets.drawRate.max,
-        provisional: false,
+        provisional: targets.drawRate.provisional === true,
       })
       checks.push({
         target: 'Tesouras por partida',
@@ -71,7 +75,7 @@ export function checkTargets(summaries: readonly Summary[], targets: Targets): C
         value: s.cutsPerGame,
         expected: `pelo menos ${String(targets.cutsPerGame.min)}`,
         ok: s.cutsPerGame >= targets.cutsPerGame.min,
-        provisional: false,
+        provisional: targets.cutsPerGame.provisional === true,
       })
       const maxQuadrant = Math.max(...s.quadrantShare)
       checks.push({
@@ -80,7 +84,7 @@ export function checkTargets(summaries: readonly Summary[], targets: Targets): C
         value: maxQuadrant,
         expected: `até ${pct(targets.quadrantShare.max)}`,
         ok: maxQuadrant <= targets.quadrantShare.max,
-        provisional: false,
+        provisional: targets.quadrantShare.provisional === true,
       })
       if (id === 'ideal-1-1-1') {
         checks.push({
@@ -89,7 +93,7 @@ export function checkTargets(summaries: readonly Summary[], targets: Targets): C
           value: s.plays.median,
           expected: `${String(targets.medianPlays.min)} a ${String(targets.medianPlays.max)}`,
           ok: inRange(s.plays.median, targets.medianPlays),
-          provisional: false,
+          provisional: targets.medianPlays.provisional === true,
         })
       }
     }
@@ -100,7 +104,7 @@ export function checkTargets(summaries: readonly Summary[], targets: Targets): C
         value: s.heroWinRate,
         expected: `pelo menos ${pct(targets.skillWinRate.min)}`,
         ok: s.heroWinRate >= targets.skillWinRate.min,
-        provisional: false,
+        provisional: targets.skillWinRate.provisional === true,
       })
     }
   }
