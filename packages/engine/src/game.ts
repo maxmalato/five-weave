@@ -339,6 +339,24 @@ export function transition(state: GameState, action: Action, ctx: Ctx): Transiti
   return { ok: true, state: d, events }
 }
 
+/**
+ * As próximas vezes, depois da atual, na ordem da vez por linha (sem prever pulos), até cada
+ * assento aparecer uma vez. Pública: serve para a tela mostrar quando a vez chega.
+ */
+export function upcomingTurns(state: GameState): SeatId[] {
+  if (state.status !== 'playing') return []
+  const d = draftOf(state)
+  const seen = new Set<SeatId>([d.current])
+  const order: SeatId[] = []
+  const limit = state.config.seats.length * state.teams.length
+  while (seen.size < state.config.seats.length && order.length < limit) {
+    passToNextTeam(d)
+    order.push(d.current)
+    seen.add(d.current)
+  }
+  return order
+}
+
 /** Quem pode agir agora: só o assento da vez, enquanto a partida corre. */
 export const actorsOf = (state: GameState): SeatId[] =>
   state.status === 'playing' ? [state.current] : []

@@ -27,6 +27,7 @@ const PUBLIC_KEYS = [
   'status',
   'swapped',
   'turn',
+  'upcoming',
 ]
 const TABLE_KEYS = [...PUBLIC_KEYS, 'viewer'].sort()
 const SEAT_KEYS = [...PUBLIC_KEYS, 'viewer', 'me', 'hand', 'legal'].sort()

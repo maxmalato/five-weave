@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import {
   actorsOf,
+  upcomingTurns,
   allPatchIds,
   cellsOfStamp,
   newGame,
@@ -152,6 +153,23 @@ describe('newGame', () => {
 })
 
 describe('vez por linha (regras, seção 4)', () => {
+  it('upcomingTurns: próximas vezes até cada assento aparecer uma vez', () => {
+    // 2-2-1, começa a Ameixa: s1 joga; depois s2 (Marfim), s3 (Grafite), s4 (Ameixa), s5 (Marfim).
+    expect(upcomingTurns(start([2, 2, 1], 1, 'plum'))).toEqual(['s2', 's3', 's4', 's5'])
+    // 4-1-1: até chegar a vez de todos da Ameixa, Marfim e Grafite repetem.
+    expect(upcomingTurns(start([4, 1, 1], 1, 'plum'))).toEqual([
+      's2',
+      's3',
+      's4',
+      's2',
+      's3',
+      's5',
+      's2',
+      's3',
+      's6',
+    ])
+  })
+
   /**
    * Cada assento joga uma Agulha por vez, em casas espalhadas (sem formar 5 em fila), e a mão
    * volta a ter uma Agulha depois da jogada. Devolve quem jogou, em ordem.

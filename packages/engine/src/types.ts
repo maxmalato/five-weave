@@ -222,6 +222,8 @@ export interface PublicView {
   readonly bagCount: number
   readonly handCounts: Readonly<Record<SeatId, number>>
   readonly current: SeatId
+  /** As próximas vezes, na ordem da vez por linha, até cada assento aparecer uma vez. */
+  readonly upcoming: readonly SeatId[]
   readonly swapped: boolean
   readonly turn: number
   readonly seams: readonly Seam[]

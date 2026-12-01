@@ -1,3 +1,4 @@
+import { upcomingTurns } from './game.ts'
 import { legalMoves } from './moves.ts'
 import { lockedCells, longestRun } from './seams.ts'
 import type { GameState, PublicView, SeatId, SeatView, TableView, TeamId } from './types.ts'
@@ -18,6 +19,7 @@ function publicView(state: GameState): PublicView {
       state.config.seats.map((s) => [s.id, state.hands[s.id]?.length ?? 0]),
     ),
     current: state.current,
+    upcoming: upcomingTurns(state),
     swapped: state.swapped,
     turn: state.turn,
     seams: state.seams.map((seam) => ({ team: seam.team, cells: [...seam.cells] })),
