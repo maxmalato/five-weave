@@ -23,6 +23,10 @@ catalog:
   vitest: 4.1.12
   wrangler: 4.169.0
 
+# Proteção da cadeia de suprimentos: só instala versões publicadas há pelo menos 1 dia.
+# Com o valor explícito, o pnpm fica no modo estrito (bloqueia em vez de abrir exceção sozinho).
+minimumReleaseAge: 1440
+
 # Pacotes que podem rodar scripts de instalação (binários nativos). Todo o resto fica bloqueado.
 allowBuilds:
   esbuild: true
