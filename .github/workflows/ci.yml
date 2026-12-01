@@ -48,7 +48,7 @@ jobs:
           node-version-file: .nvmrc
           cache: pnpm
       - run: pnpm install --frozen-lockfile
-      # 1.000 partidas em 3 cenários, sementes fixas: resultado determinístico.
+      # 5.000 partidas em 3 cenários, sementes fixas: resultado determinístico.
       - run: pnpm --filter @five-weave/sim sim:check
 
   e2e:

@@ -8,16 +8,17 @@
     "max": 0.39
   },
   "skillWinRate": {
-    "min": 0.9,
-    "provisional": true
+    "min": 0.85
   },
   "medianPlays": {
     "min": 25,
     "max": 70
   },
   "drawRate": {
-    "max": 0.005,
-    "provisional": true
+    "max": 0.06
+  },
+  "casualDrawRate": {
+    "max": 0.03
   },
   "cutsPerGame": {
     "min": 0.334

@@ -13,7 +13,7 @@
     "rug:generate": "node src/cli/rug-generate.ts",
     "simulate": "node src/cli/simulate.ts",
     "rug:evaluate": "node src/cli/rug-evaluate.ts",
-    "sim:check": "node src/cli/simulate.ts --games 1000 --scenarios ci --check --out reports/ci"
+    "sim:check": "node src/cli/simulate.ts --games 5000 --scenarios ci --check --out reports/ci"
   },
   "devDependencies": {
     "typescript": "catalog:",

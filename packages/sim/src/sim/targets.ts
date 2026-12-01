@@ -15,7 +15,10 @@ export const targetsSchema = z.strictObject({
   firstTeamWinRate: range,
   skillWinRate: atLeast,
   medianPlays: range,
+  /** Empates com bots ideais (todas as formações). */
   drawRate: atMost,
+  /** Empates com bots casuais, mais parecidos com pessoas. */
+  casualDrawRate: atMost,
   cutsPerGame: atLeast,
   quadrantShare: atMost,
 })
@@ -96,6 +99,16 @@ export function checkTargets(summaries: readonly Summary[], targets: Targets): C
           provisional: targets.medianPlays.provisional === true,
         })
       }
+    }
+    if (lineup.kind === 'all' && lineup.policy === 'casual') {
+      checks.push({
+        target: 'empates (bots casuais)',
+        scenario: id,
+        value: s.drawRate,
+        expected: `até ${pct(targets.casualDrawRate.max)}`,
+        ok: s.drawRate <= targets.casualDrawRate.max,
+        provisional: targets.casualDrawRate.provisional === true,
+      })
     }
     if (s.heroWinRate !== null) {
       checks.push({
