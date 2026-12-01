@@ -6,6 +6,8 @@ export { appName } from './i18n/app-name.ts'
 export { botData } from './bots.ts'
 export {
   defaultLocale,
+  format,
+  joinList,
   locales,
   messages,
   pickLocale,
@@ -13,6 +15,7 @@ export {
   type MessageKey,
   type Messages,
 } from './i18n/messages.ts'
+export { TEAM_NAME_KEY, TEAM_SHORT_KEY, stampName } from './i18n/pieces.ts'
 export { formatNickname, nicknameCount, nicknameLists, type NicknameParts } from './nicknames.ts'
 export { rules } from './rules.ts'
 export { DEFAULT_RUG_ID, getRug, rugs } from './rugs.ts'
