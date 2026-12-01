@@ -1,8 +1,8 @@
 # Mockups
 
 - `source/` guarda o código-fonte das telas (`*.dc.html`) e o `canvas.json` com a ordem das pranchas. Serve de referência para cores, medidas e textos. Os arquivos não abrem sozinhos no navegador: dependem do visualizador onde foram criados.
-- Coloque aqui as telas exportadas (PNG ou PDF), se quiser: `overview.png`, `table-lobby.png`, `table-game.png`, `table-end.png`, `join.png`, `hand.png`, `cell-choice.png`, `needle-region.png`, `needle-cell.png`, `waiting.png`.
-- Arquivos em `source/` e as telas:
+- As telas exportadas em PNG ficam nesta pasta, com o mesmo nome do arquivo-fonte: `Main.png`, `TableLobby.png`, `TableGame.png`, `TableEnd.png`, `Join.png`, `Hand.png`, `CellChoice.png`, `NeedleRegion.png`, `NeedleCell.png` e `Waiting.png`.
+- Arquivos em `source/` (e a PNG de mesmo nome) e as telas:
 
 | Arquivo | Tela |
 | --- | --- |

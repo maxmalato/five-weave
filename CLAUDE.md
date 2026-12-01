@@ -56,24 +56,38 @@ Arquitetura limpa: dependências apontam para dentro (UI e servidor dependem do 
 
 ## Comandos
 
+Requisitos: Node 24 LTS (`.nvmrc`) e pnpm 12 (versão fixada em `packageManager`).
+
 ```bash
-pnpm install
-pnpm test
-pnpm lint
-pnpm typecheck
-pnpm build
-pnpm e2e
+pnpm install                         # instala e gera os tipos do Worker (wrangler types)
+pnpm lint                            # ESLint, Prettier e checagem do appName
+pnpm typecheck                       # tsc em cada pacote e svelte-check no app web
+pnpm test                            # Vitest em todos os pacotes
+pnpm build                           # build do app web e build de teste do Worker
+pnpm e2e                             # Playwright + axe-core (apps/web)
+pnpm format                          # Prettier (código; os documentos .md não são formatados)
+pnpm --filter @five-weave/web dev    # app web em desenvolvimento
+pnpm --filter @five-weave/server dev # Worker local (wrangler dev)
+```
+
+A partir da Etapa 2 (comandos ainda não existem):
+
+```bash
 pnpm --filter @five-weave/sim simulate      # simulação com bots (fora do pnpm test)
 pnpm --filter @five-weave/sim rug:generate  # gerador de tapete (semente registrada)
 pnpm --filter @five-weave/sim rug:evaluate  # métricas do tapete
 ```
 
-(Ajuste os nomes dos pacotes na Etapa 0.)
+Pacotes: `@five-weave/engine`, `content`, `protocol`, `kit`, `bots`, `sim`, `web` e `server`. As versões das dependências ficam no catálogo do `pnpm-workspace.yaml` (use `"catalog:"` nos `package.json`). O pnpm bloqueia versões publicadas há menos de 1 dia e scripts de instalação fora da lista `allowBuilds`: não desligue essas proteções.
+
+As fronteiras da arquitetura são regras do ESLint (`eslint.config.js`): o motor não importa nenhum pacote e não usa `Math.random`, `Date` nem APIs de ambiente; os bots só usam o motor e o conteúdo; o `kit` não conhece o jogo. O `scripts/check-app-name.mjs` falha se o nome público aparecer no código fora da constante `appName`.
+
+Para rodar o E2E com um Chromium já instalado (sem `playwright install`), defina `PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH`.
 
 ## Regras de trabalho
 
 - **Siga a documentação oficial** de cada tecnologia (Svelte 5, Vite, vite-plugin-pwa, Cloudflare Workers/Durable Objects, Vitest, Playwright). Evite soluções obsoletas ou depreciadas.
-- **Confirme a stack** com o dono do projeto antes de iniciar a Etapa 0.
+- **Stack confirmada** com o dono do projeto em 01/12/2026 (regras, "Registro de decisões"). Mudança de stack ou de versão principal precisa de nova aprovação.
 - **Testes obrigatórios.** Toda mudança no motor vem com teste (Vitest). Propriedades com fast-check (conservação dos 104 retalhos, costuras que nunca diminuem e nunca passam de 1 casa em comum entre si, botão travado nunca é cortado, `transition` nunca muta a entrada, replay determinístico, `legal` igual à força bruta, `viewFor` nunca vaza). Rode `pnpm lint`, `pnpm typecheck` e `pnpm test` antes de cada commit. Etapa com teste falhando não fecha.
 - **Motor, tapete, bots e simulação primeiro.** Não comece a interface antes de a Etapa 2 (simulação) fechar e o dono aprovar. Os números abertos são calibrados ali, quando mudar custa pouco.
 - **Branches:** a `main` é a versão publicada. Nunca commite direto na `main`. Toda tarefa nova começa numa branch criada a partir da `main` atualizada, com o nome `develop/nome-da-tarefa` (minúsculas e hífens, em inglês). Envie a branch para o GitHub, onde o CI roda os testes sem publicar. O dono do projeto testa e faz o merge; não faça merge nem abra pull request sem pedido.

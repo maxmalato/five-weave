@@ -202,6 +202,10 @@ Só começam depois que a v1 estiver finalizada:
 9. **Retalho sem casa para a Tesoura.** O padrão é tratá-la como "sem casa" quando não há botão cortável. Confirmar.
 10. **Tablet como assento.** Permitido pelo padrão. Confirmar a usabilidade da tela de jogador em tablet.
 11. **Nome público.** "Trama de Cinco" é provisório (alternativas: Fio Cinco, Cinco Contas). Consulta ao INPI e revisão jurídica pelo dono do projeto.
+12. **Agulhas e Tesouras nos dados × `PatchId` fixo.** A spec (seção 7) repete a quantidade de Agulhas e Tesouras em `patchCounts` e em `specials`, tipa `patchCounts` com valores fixos (`2; 4; 4`), e a seção 4 fixa os `PatchId` 96 a 103. Isso contradiz a calibração dessas quantidades nos dados (roadmap, Etapa 2). Proposta para a Etapa 1: um único campo nos dados e `PatchId` derivado deles.
+13. **Onde fica `canShowTable`.** O roadmap a lista na Etapa 1, junto com as funções do motor, mas ela é uma questão da tela da mesa. Proposta: função pura no `kit`, que recebe `{ width, height }`.
+14. **Uma pessoa e bots na mesa.** A seção 2 pede "pelo menos 1 pessoa" e os bots completam a mesa, mas a partida solo contra bots fica fora da v1 (seção 10). Decidir se a v1 aceita 1 pessoa + 1 bot no modo mesa.
+15. **`Ctx` de `transition`.** A spec (seção 3) não define o `Ctx`, e a `Action` não diz quem jogou. Proposta para a Etapa 1: o `ctx` traz o assento de quem enviou a ação, que o servidor valida com `actorsOf`.
 
 ## 12. Acessibilidade
 
@@ -257,6 +261,7 @@ Só começam depois que a v1 estiver finalizada:
 
 Decisão nova entra no topo, com data e motivo.
 
+- **01/12/2026 — Stack confirmada (Etapa 0).** TypeScript 6.0 estrito (o 7.0 ainda não é suportado pelo typescript-eslint nem pelo svelte-check), Svelte 5 + Vite 8 sem SvelteKit, vite-plugin-pwa (a partir da Etapa 5), pnpm 12 em monorepo com catálogo de versões, Node 24 LTS, Vitest 4.1 (exigido pelo `@cloudflare/vitest-pool-workers`), fast-check, Playwright + axe-core, ESLint + Prettier, Cloudflare Workers + Durable Objects (SQLite, WebSocket Hibernation). Dependências de produção aprovadas para quando forem usadas: **Zod 4** (dados e mensagens; Etapa 1) e **`qrcode-generator`** (QR da mesa; Etapa 4 ou 5). Código da sala com o alfabeto `ABCDEFGHJKMNPQRSTUVWXYZ23456789` (31 caracteres, sem 0/O e 1/I/L). `packages/kit` nasce neste repositório. Licença ainda a definir: pacotes com `"private": true` e `"license": "UNLICENSED"`. Motivo: versões atuais e compatíveis entre si, seguindo a documentação oficial.
 - **01/12/2026 — Decisões do dono do projeto sobre o pacote.** (1) **Apenas 5 botões**: a costura trava só 5 botões; os extras continuam cortáveis; as costuras ficam registradas no estado (seção 6). (2) Tesoura sem alvo vale como "retalho sem casa" e pode ser trocada. (3) Código de sala sempre com 6 caracteres e QR sempre no modo mesa, em qualquer versão. (4) Mesa que cai: a partida continua e os celulares avisam. (5) **Sem dicas**: sem dica de jogada nem sugestão; a regra de não dar dicas à própria linha é combinação de honra.
 - **01/12/2026 — Pacote da v1 aprovado.** Tema têxtil, visual com símbolos lisos sobre ladrilho com pesponto, 4 cores suaves (vermelho, azul, amarelo, verde) e linhas Ameixa, Marfim e Grafite (fora das 4 famílias de cor dos símbolos, para não confundir símbolo com botão). Furinhos do triângulo centralizados.
 - **01/12/2026 — Filas de 6 a 8: substituída.** A primeira ideia (cada fila contínua vale `⌊(N − 1) / 4⌋` e trava a fila inteira) foi trocada pela decisão "apenas 5 botões" (próximo item).
