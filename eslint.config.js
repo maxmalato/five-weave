@@ -153,6 +153,48 @@ export default tseslint.config(
     rules: forbidPackages(['server', 'sim'], 'O app web não depende do servidor nem da simulação.'),
   },
   {
+    // A interface só desenha a visão e envia ações: nunca calcula regra nem roda a partida.
+    // Só o sandbox de desenvolvimento faz o papel do servidor.
+    files: ['apps/web/src/**'],
+    ignores: ['apps/web/src/sandbox/**'],
+    rules: {
+      'no-restricted-imports': [
+        'error',
+        {
+          paths: [
+            {
+              name: '@five-weave/engine',
+              importNames: [
+                'newGame',
+                'transition',
+                'legalMoves',
+                'playableCells',
+                'cutTargets',
+                'isDead',
+                'isStuck',
+                'newSeams',
+                'viewFor',
+              ],
+              message:
+                'A interface só desenha a visão (SeatView/TableView); regras ficam no motor.',
+            },
+            {
+              name: '@five-weave/bots',
+              message: 'Bots rodam no servidor (ou no sandbox), nunca na interface.',
+            },
+          ],
+          patterns: [
+            {
+              group: ['@five-weave/server', '@five-weave/sim'],
+              message: 'O app web não depende do servidor nem da simulação.',
+            },
+            { group: ['@five-weave/*/*'], message: 'Importe só a entrada do pacote.' },
+          ],
+        },
+      ],
+    },
+  },
+  {
     files: ['apps/server/src/**'],
     rules: forbidPackages(['web', 'sim'], 'O servidor não depende do app web nem da simulação.'),
   },
