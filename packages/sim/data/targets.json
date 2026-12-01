@@ -1,0 +1,9 @@
+{
+  "teamWinRate": { "min": 0.28, "max": 0.39 },
+  "firstTeamWinRate": { "min": 0.28, "max": 0.39 },
+  "skillWinRate": { "min": 0.9 },
+  "medianPlays": { "min": 25, "max": 70 },
+  "drawRate": { "max": 0.005 },
+  "cutsPerGame": { "min": 0.334 },
+  "quadrantShare": { "max": 0.35 }
+}

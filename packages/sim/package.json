@@ -10,7 +10,8 @@
   "scripts": {
     "test": "vitest run",
     "typecheck": "tsc --noEmit -p tsconfig.json",
-    "rug:generate": "node src/cli/rug-generate.ts"
+    "rug:generate": "node src/cli/rug-generate.ts",
+    "simulate": "node src/cli/simulate.ts"
   },
   "devDependencies": {
     "typescript": "catalog:",
@@ -18,6 +19,9 @@
     "@types/node": "catalog:"
   },
   "dependencies": {
-    "@five-weave/engine": "workspace:*"
+    "@five-weave/bots": "workspace:*",
+    "@five-weave/content": "workspace:*",
+    "@five-weave/engine": "workspace:*",
+    "zod": "catalog:"
   }
 }
