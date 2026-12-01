@@ -1,0 +1,418 @@
+import { describe, expect, it } from 'vitest'
+import {
+  actorsOf,
+  allPatchIds,
+  cellsOfStamp,
+  newGame,
+  playableCells,
+  stampOfCell,
+  transition,
+  type Action,
+  type GameEvent,
+  type GameState,
+  type TransitionResult,
+} from '../src/index.ts'
+import { RUG, RULES } from './fixtures.ts'
+import { NEEDLE, SCISSORS, board, c, makeSeats, stampPatch, start, withState } from './helpers.ts'
+
+const DATA = { rules: RULES, rug: RUG }
+const types = (events: readonly GameEvent[]) => events.map((e) => e.type)
+
+function ok(result: TransitionResult): { state: GameState; events: readonly GameEvent[] } {
+  if (!result.ok) throw new Error(`transição recusada: ${result.reason}`)
+  return result
+}
+
+/** PatchId de estampa para a casa (1ª cópia). */
+const patchFor = (coord: string) => stampPatch(stampOfCell(RUG, c(coord)) ?? -1)
+
+/** Estado de 4 assentos (s1/s3 Ameixa, s2/s4 Marfim), vez de s1, mão e saco montados. */
+function scene(changes: Partial<Parameters<typeof withState>[1]> = {}): GameState {
+  const base = start(4, 2, 1, 's1')
+  return withState(base, {
+    handSize: 3,
+    hands: { s1: [], s2: [], s3: [], s4: [] },
+    bag: [],
+    basket: [],
+    ...changes,
+  })
+}
+
+describe('newGame', () => {
+  it('distribui as mãos, deixa o resto no saco e conserva os 104 retalhos', () => {
+    const state = start(4, 2, 7)
+    for (const seat of ['s1', 's2', 's3', 's4']) expect(state.hands[seat]).toHaveLength(6)
+    expect(state.bag).toHaveLength(104 - 24)
+    const all = [...state.bag, ...state.basket, ...Object.values(state.hands).flat()]
+    expect(all.sort((x, y) => x - y)).toEqual(allPatchIds(RULES.patchCounts))
+  })
+
+  it('usa os dados para mão, costuras e linhas', () => {
+    expect(start(2, 2).handSize).toBe(7)
+    expect(start(2, 2).seamsToWin).toBe(2)
+    expect(start(3, 3).seamsToWin).toBe(1)
+    expect(start(3, 3).teams).toEqual(['plum', 'ivory', 'graphite'])
+    expect(start(12, 2).handSize).toBe(3)
+  })
+
+  it('é determinístico: mesma semente, mesmo estado', () => {
+    expect(start(6, 3, 99)).toEqual(start(6, 3, 99))
+    expect(start(6, 3, 99).bag).not.toEqual(start(6, 3, 100).bag)
+  })
+
+  it('sorteia quem começa (varia com a semente) e emite game-started', () => {
+    const firsts = new Set(Array.from({ length: 40 }, (_, seed) => start(4, 2, seed).current))
+    expect(firsts.size).toBeGreaterThan(1)
+    const result = newGame({ seats: makeSeats(4, 2), teams: 2, rugId: RUG.id }, DATA, 3)
+    expect(result.ok && result.events).toEqual([
+      { type: 'game-started', first: result.ok ? result.state.current : '' },
+    ])
+  })
+
+  it('na revanche, começa quem for indicado', () => {
+    expect(start(4, 2, 5, 's3').current).toBe('s3')
+  })
+
+  it.each([
+    ['rug-mismatch', { rugId: 'rug-outro' }],
+    ['invalid-formation', { seats: makeSeats(5, 2) }],
+    ['invalid-formation', { seats: makeSeats(4, 3), teams: 3 as const }],
+    ['invalid-seats', { seats: [...makeSeats(4, 2)].reverse() }],
+    ['invalid-seats', { seats: makeSeats(4, 2).map((s) => ({ ...s, id: 'x' })) }],
+    [
+      'invalid-seats',
+      { seats: makeSeats(2, 2).map((s, i) => (i === 0 ? { ...s, id: 'table' } : s)) },
+    ],
+    ['invalid-seats', { first: 's9' }],
+  ])('recusa com %s', (reason, changes) => {
+    const config = { seats: makeSeats(4, 2), teams: 2 as const, rugId: RUG.id, ...changes }
+    expect(newGame(config, DATA, 1)).toEqual({ ok: false, reason })
+  })
+
+  it('recusa tapete inválido', () => {
+    const rug = { ...RUG, cells: RUG.cells.map((v, i) => (i === 1 ? null : v)) }
+    const config = { seats: makeSeats(4, 2), teams: 2 as const, rugId: RUG.id }
+    expect(newGame(config, { rules: RULES, rug }, 1)).toEqual({ ok: false, reason: 'invalid-rug' })
+  })
+
+  it('recusa quando os retalhos não bastam para as mãos', () => {
+    const rules = { ...RULES, patchCounts: { stampCopies: 0, needles: 2, scissors: 2 } }
+    const config = { seats: makeSeats(4, 2), teams: 2 as const, rugId: RUG.id }
+    expect(newGame(config, { rules, rug: RUG }, 1)).toEqual({
+      ok: false,
+      reason: 'not-enough-patches',
+    })
+  })
+})
+
+describe('transition: recusas', () => {
+  const state = scene({ hands: { s1: [stampPatch(0), NEEDLE, SCISSORS], s2: [], s3: [], s4: [] } })
+  const [a] = cellsOfStamp(RUG, 0) as [number]
+  const reasonOf = (action: Action, seat = 's1', from = state) => {
+    const result = transition(from, action, { seat })
+    return result.ok ? 'ok' : result.reason
+  }
+
+  it('game-over', () => {
+    const over = withState(state, { status: 'finished', result: { kind: 'draw' } })
+    expect(reasonOf({ type: 'play-stamp', patchId: stampPatch(0), cell: a }, 's1', over)).toBe(
+      'game-over',
+    )
+  })
+
+  it('not-your-turn', () => {
+    expect(reasonOf({ type: 'play-stamp', patchId: stampPatch(0), cell: a }, 's2')).toBe(
+      'not-your-turn',
+    )
+  })
+
+  it('invalid-action', () => {
+    expect(reasonOf({ type: 'jump', patchId: 0 } as unknown as Action)).toBe('invalid-action')
+    expect(reasonOf({ type: 'play-stamp', patchId: 0.5, cell: a })).toBe('invalid-action')
+    expect(reasonOf({ type: 'cut', patchId: SCISSORS } as unknown as Action)).toBe('invalid-action')
+    expect(reasonOf(null as unknown as Action)).toBe('invalid-action')
+  })
+
+  it('patch-not-in-hand', () => {
+    expect(reasonOf({ type: 'play-stamp', patchId: stampPatch(1), cell: a })).toBe(
+      'patch-not-in-hand',
+    )
+  })
+
+  it('wrong-patch-kind', () => {
+    expect(reasonOf({ type: 'play-needle', patchId: stampPatch(0), cell: a })).toBe(
+      'wrong-patch-kind',
+    )
+    expect(reasonOf({ type: 'cut', patchId: NEEDLE, cell: a })).toBe('wrong-patch-kind')
+    expect(reasonOf({ type: 'play-stamp', patchId: SCISSORS, cell: a })).toBe('wrong-patch-kind')
+  })
+
+  it('cell-not-allowed', () => {
+    expect(reasonOf({ type: 'play-stamp', patchId: stampPatch(0), cell: c('A1') })).toBe(
+      'cell-not-allowed',
+    )
+    expect(reasonOf({ type: 'play-needle', patchId: NEEDLE, cell: c('J10') })).toBe(
+      'cell-not-allowed',
+    )
+    expect(reasonOf({ type: 'play-needle', patchId: NEEDLE, cell: 100 })).toBe('cell-not-allowed')
+    const withButtons = withState(state, { buttons: board({ plum: ['C3'], ivory: ['D3'] }) })
+    expect(reasonOf({ type: 'cut', patchId: SCISSORS, cell: c('C3') }, 's1', withButtons)).toBe(
+      'cell-not-allowed',
+    )
+    expect(
+      reasonOf({ type: 'play-needle', patchId: NEEDLE, cell: c('D3') }, 's1', withButtons),
+    ).toBe('cell-not-allowed')
+  })
+
+  it('patch-not-dead, swap-already-used e nothing-to-draw', () => {
+    expect(reasonOf({ type: 'swap', patchId: NEEDLE })).toBe('patch-not-dead')
+    // A Tesoura sem alvo é "retalho sem casa", mas não há o que comprar.
+    expect(reasonOf({ type: 'swap', patchId: SCISSORS })).toBe('nothing-to-draw')
+    const swapped = withState(state, { swapped: true, bag: [stampPatch(5)] })
+    expect(reasonOf({ type: 'swap', patchId: SCISSORS }, 's1', swapped)).toBe('swap-already-used')
+  })
+})
+
+describe('transition: jogadas', () => {
+  it('play-stamp põe o botão, repõe a mão, joga no cesto e passa a vez', () => {
+    const [a] = cellsOfStamp(RUG, 0) as [number]
+    const state = scene({
+      hands: { s1: [stampPatch(0), NEEDLE, SCISSORS], s2: [stampPatch(3)], s3: [], s4: [] },
+      bag: [stampPatch(7), stampPatch(8)],
+    })
+    const { state: next, events } = ok(
+      transition(state, { type: 'play-stamp', patchId: stampPatch(0), cell: a }, { seat: 's1' }),
+    )
+    expect(next.buttons[a]).toBe('plum')
+    expect(next.hands['s1']).toEqual([NEEDLE, SCISSORS, stampPatch(8)])
+    expect(next.bag).toEqual([stampPatch(7)])
+    expect(next.basket).toEqual([stampPatch(0)])
+    expect(next.current).toBe('s2')
+    expect(next.turn).toBe(state.turn + 1)
+    expect(events).toEqual([
+      { type: 'button-placed', seat: 's1', team: 'plum', cell: a, patchId: stampPatch(0) },
+      { type: 'hand-refilled', seat: 's1', count: 1 },
+      { type: 'turn-passed', next: 's2' },
+    ])
+    expect(actorsOf(next)).toEqual(['s2'])
+  })
+
+  it('play-needle põe o botão em qualquer casa livre', () => {
+    const state = scene({ hands: { s1: [NEEDLE], s2: [stampPatch(3)], s3: [], s4: [] } })
+    const { state: next } = ok(
+      transition(state, { type: 'play-needle', patchId: NEEDLE, cell: c('E5') }, { seat: 's1' }),
+    )
+    expect(next.buttons[c('E5')]).toBe('plum')
+  })
+
+  it('cut corta o botão de outra linha e não põe botão', () => {
+    const state = scene({
+      hands: { s1: [SCISSORS], s2: [stampPatch(3)], s3: [], s4: [] },
+      buttons: board({ ivory: ['E5'] }),
+    })
+    const { state: next, events } = ok(
+      transition(state, { type: 'cut', patchId: SCISSORS, cell: c('E5') }, { seat: 's1' }),
+    )
+    expect(next.buttons[c('E5')]).toBeNull()
+    expect(next.buttons.every((b) => b === null)).toBe(true)
+    expect(events[0]).toEqual({
+      type: 'button-cut',
+      seat: 's1',
+      victim: 'ivory',
+      cell: c('E5'),
+      patchId: SCISSORS,
+    })
+  })
+
+  it('reposição com saco vazio: embaralha o cesto ANTES de pôr o retalho jogado nele', () => {
+    const state = scene({
+      hands: { s1: [NEEDLE], s2: [stampPatch(3)], s3: [], s4: [] },
+      handSize: 1,
+      basket: [stampPatch(9)],
+    })
+    const { state: next, events } = ok(
+      transition(state, { type: 'play-needle', patchId: NEEDLE, cell: c('E5') }, { seat: 's1' }),
+    )
+    expect(next.hands['s1']).toEqual([stampPatch(9)])
+    expect(next.basket).toEqual([NEEDLE])
+    expect(next.bag).toEqual([])
+    expect(types(events)).toEqual([
+      'button-placed',
+      'bag-reshuffled',
+      'hand-refilled',
+      'turn-passed',
+    ])
+    expect(events[1]).toEqual({ type: 'bag-reshuffled', size: 1 })
+  })
+
+  it('sem saco e sem cesto, a mão não é reposta', () => {
+    const state = scene({ hands: { s1: [NEEDLE, SCISSORS], s2: [stampPatch(3)], s3: [], s4: [] } })
+    const { state: next, events } = ok(
+      transition(state, { type: 'play-needle', patchId: NEEDLE, cell: c('E5') }, { seat: 's1' }),
+    )
+    expect(next.hands['s1']).toEqual([SCISSORS])
+    expect(types(events)).not.toContain('hand-refilled')
+  })
+})
+
+describe('transition: troca de retalho sem casa', () => {
+  it('compra primeiro, depois põe o trocado no cesto; o turno não passa', () => {
+    const state = scene({
+      hands: { s1: [SCISSORS, NEEDLE], s2: [], s3: [], s4: [] },
+      bag: [stampPatch(4)],
+    })
+    const { state: next, events } = ok(
+      transition(state, { type: 'swap', patchId: SCISSORS }, { seat: 's1' }),
+    )
+    expect(next.hands['s1']).toEqual([NEEDLE, stampPatch(4)])
+    expect(next.basket).toEqual([SCISSORS])
+    expect(next.swapped).toBe(true)
+    expect(next.current).toBe('s1')
+    expect(events).toEqual([
+      { type: 'patch-swapped', seat: 's1', patchId: SCISSORS },
+      { type: 'hand-refilled', seat: 's1', count: 1 },
+    ])
+  })
+
+  it('com saco vazio, embaralha o cesto e o trocado não volta na mesma troca', () => {
+    const state = scene({
+      hands: { s1: [SCISSORS, NEEDLE], s2: [], s3: [], s4: [] },
+      basket: [stampPatch(4)],
+    })
+    const { state: next, events } = ok(
+      transition(state, { type: 'swap', patchId: SCISSORS }, { seat: 's1' }),
+    )
+    expect(next.hands['s1']).toEqual([NEEDLE, stampPatch(4)])
+    expect(next.basket).toEqual([SCISSORS])
+    expect(types(events)).toEqual(['bag-reshuffled', 'patch-swapped', 'hand-refilled'])
+  })
+
+  it('se depois da troca nada tem casa, o turno é pulado', () => {
+    const state = scene({
+      hands: { s1: [SCISSORS], s2: [stampPatch(3)], s3: [], s4: [] },
+      bag: [SCISSORS + 1],
+    })
+    const { state: next, events } = ok(
+      transition(state, { type: 'swap', patchId: SCISSORS }, { seat: 's1' }),
+    )
+    expect(types(events)).toEqual(['patch-swapped', 'hand-refilled', 'turn-skipped', 'turn-passed'])
+    expect(next.current).toBe('s2')
+    expect(next.swapped).toBe(false)
+    expect(next.consecutiveSkips).toBe(1)
+  })
+})
+
+describe('transition: pulo e empate', () => {
+  it('pula automaticamente quem não tem jogada (mão vazia)', () => {
+    const state = scene({ hands: { s1: [NEEDLE, SCISSORS], s2: [], s3: [stampPatch(3)], s4: [] } })
+    const { state: next, events } = ok(
+      transition(state, { type: 'play-needle', patchId: NEEDLE, cell: c('E5') }, { seat: 's1' }),
+    )
+    expect(types(events)).toEqual(['button-placed', 'turn-passed', 'turn-skipped', 'turn-passed'])
+    expect(next.current).toBe('s3')
+    expect(next.consecutiveSkips).toBe(1)
+  })
+
+  it('se todos pulam em sequência (uma volta), a partida empata', () => {
+    // s1 joga o último retalho; ninguém mais tem retalho, e o cesto só tem o jogado,
+    // mas ninguém tem retalho "sem casa" para trocar (mãos vazias).
+    const state = scene({ hands: { s1: [NEEDLE], s2: [], s3: [], s4: [] } })
+    const { state: next, events } = ok(
+      transition(state, { type: 'play-needle', patchId: NEEDLE, cell: c('E5') }, { seat: 's1' }),
+    )
+    expect(next.status).toBe('finished')
+    expect(next.result).toEqual({ kind: 'draw' })
+    expect(events.at(-1)).toEqual({ type: 'game-finished', result: { kind: 'draw' } })
+    expect(events.filter((e) => e.type === 'turn-skipped')).toHaveLength(4)
+    expect(actorsOf(next)).toEqual([])
+  })
+})
+
+describe('transition: costuras e vitória', () => {
+  it('com 2 linhas, a 1ª costura não vence', () => {
+    const state = scene({
+      hands: { s1: [patchFor('G3')], s2: [stampPatch(3)], s3: [], s4: [] },
+      buttons: board({ plum: ['C3', 'D3', 'E3', 'F3'] }),
+    })
+    const { state: next, events } = ok(
+      transition(
+        state,
+        { type: 'play-stamp', patchId: patchFor('G3'), cell: c('G3') },
+        { seat: 's1' },
+      ),
+    )
+    expect(next.seams).toEqual([{ team: 'plum', cells: ['C3', 'D3', 'E3', 'F3', 'G3'].map(c) }])
+    expect(events).toContainEqual({
+      type: 'seam-formed',
+      team: 'plum',
+      cells: ['C3', 'D3', 'E3', 'F3', 'G3'].map(c),
+      seams: 1,
+    })
+    expect(next.status).toBe('playing')
+  })
+
+  it('com 2 linhas, a 2ª costura vence na hora', () => {
+    const first = { team: 'plum' as const, cells: ['C8', 'D8', 'E8', 'F8', 'G8'].map(c) }
+    const state = scene({
+      hands: { s1: [patchFor('G3')], s2: [stampPatch(3)], s3: [], s4: [] },
+      buttons: board({ plum: ['C8', 'D8', 'E8', 'F8', 'G8', 'C3', 'D3', 'E3', 'F3'] }),
+      seams: [first],
+    })
+    const { state: next, events } = ok(
+      transition(
+        state,
+        { type: 'play-stamp', patchId: patchFor('G3'), cell: c('G3') },
+        { seat: 's1' },
+      ),
+    )
+    expect(next.status).toBe('finished')
+    expect(next.result).toEqual({ kind: 'win', team: 'plum' })
+    expect(types(events).slice(-2)).toEqual(['seam-formed', 'game-finished'])
+    expect(next.current).toBe('s1')
+  })
+
+  it('com 2 linhas, 9 casas completadas pelo meio vencem de uma vez (2 costuras)', () => {
+    const state = scene({
+      hands: { s1: [patchFor('E3')], s2: [stampPatch(3)], s3: [], s4: [] },
+      buttons: board({ plum: ['A3', 'B3', 'C3', 'D3', 'F3', 'G3', 'H3', 'I3'] }),
+    })
+    const { state: next } = ok(
+      transition(
+        state,
+        { type: 'play-stamp', patchId: patchFor('E3'), cell: c('E3') },
+        { seat: 's1' },
+      ),
+    )
+    expect(next.seams).toHaveLength(2)
+    expect(next.result).toEqual({ kind: 'win', team: 'plum' })
+  })
+
+  it('com 3 linhas, 1 costura vence', () => {
+    const base = start(3, 3, 1, 's1')
+    const state = withState(base, {
+      hands: { s1: [patchFor('G3')], s2: [], s3: [] },
+      buttons: board({ plum: ['C3', 'D3', 'E3', 'F3'] }),
+    })
+    const { state: next } = ok(
+      transition(
+        state,
+        { type: 'play-stamp', patchId: patchFor('G3'), cell: c('G3') },
+        { seat: 's1' },
+      ),
+    )
+    expect(next.result).toEqual({ kind: 'win', team: 'plum' })
+  })
+
+  it('botão travado numa costura não é alvo da Tesoura; o 6º botão é', () => {
+    const seam = { team: 'ivory' as const, cells: ['C3', 'D3', 'E3', 'F3', 'G3'].map(c) }
+    const state = scene({
+      hands: { s1: [SCISSORS], s2: [], s3: [], s4: [] },
+      buttons: board({ ivory: ['C3', 'D3', 'E3', 'F3', 'G3', 'H3'] }),
+      seams: [seam],
+    })
+    expect(playableCells(state, 's1', SCISSORS)).toEqual([c('H3')])
+    expect(
+      transition(state, { type: 'cut', patchId: SCISSORS, cell: c('E3') }, { seat: 's1' }),
+    ).toEqual({ ok: false, reason: 'cell-not-allowed' })
+  })
+})
