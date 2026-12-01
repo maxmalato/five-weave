@@ -1,6 +1,6 @@
 # Relatório da Etapa 2: tapete, bots e simulação
 
-Data: 01/12/2026. Resumo para o dono do projeto, com uma recomendação para cada ponto aberto das regras (seção 11). Os números completos, gerados pela ferramenta, estão em `packages/sim/reports/`:
+Data: 01/12/2026. Resumo para o dono do projeto, com uma recomendação para cada ponto aberto das regras (seção 11). **Decisões do dono do projeto (01/12/2026) na seção 4.** Os números completos, gerados pela ferramenta, estão em `packages/sim/reports/`:
 
 - `simulation-rug-1.md` e `.json`: simulação final (10.000 partidas por cenário, 16 cenários, dados calibrados);
 - `simulation-rug-1-sem-compensacao.md` e `.json`: as mesmas formações desiguais **sem** a compensação de mão, para comparação;
@@ -18,7 +18,7 @@ pnpm --filter @five-weave/sim simulate --games 10000
 - **Bots** ideal, casual e aleatório, que só veem a visão do próprio assento.
 - **Simulação em lote** com 13 formações (iguais e desiguais), o bot ideal contra 2 aleatórios e bots casuais.
 - **Uma calibração nos dados:** compensação de mão para linhas menores (`handCompensation = 0,6`, seção 3).
-- **Checagem na CI:** 1.000 partidas em 3 cenários; quebra o build se uma meta sair do intervalo.
+- **Checagem na CI:** 5.000 partidas em 3 cenários; quebra o build se uma meta sair do intervalo.
 
 ## 2. Resultados (bots ideais, 10.000 partidas por formação)
 
@@ -30,8 +30,9 @@ pnpm --filter @five-weave/sim simulate --games 10000
 | Duração: mediana de 25 a 70 jogadas (1-1-1) | 50 (10% das partidas com até 25; 10% com 86 ou mais) | cumpre |
 | Tesoura: pelo menos 1 uso a cada 3 partidas | cerca de 2,5 por partida | cumpre |
 | Nenhum quadrante com mais de 35% das costuras | 23% a 27% | cumpre |
-| Empates: menos de 0,5% | **1,4% a 5,2%** (casuais: 1,2% a 2,9%) | **fora**: seção 4.1 |
-| Bot ideal contra aleatório vence 90% | **88,6%** (91% das partidas decididas) | **fora**: seção 4.2 |
+| Empates: até 6% com bots ideais (meta nova; era 0,5%) | 1,4% a 5,2% | cumpre (seção 4.1) |
+| Empates: até 3% com bots casuais (meta nova) | 1,2% a 2,9% | cumpre (seção 4.1) |
+| Bot ideal contra 2 aleatórios vence 85% (meta nova; era 90%) | 88,6% (91% das partidas decididas) | cumpre (seção 4.2) |
 
 Outras medidas:
 
@@ -60,9 +61,9 @@ Tamanho da mão por assento (Ameixa / Marfim / Grafite; as formações com as me
 | 3-3-2 | 4 / 4 / 5 | 4-4-2 | 3 / 3 / 5 |
 | 4-4-3 | 3 / 3 / 4 | 4-4-4 | 3 / 3 / 3 |
 
-**Recomendação:** manter 0,6. **Atenção para a Etapa 3:** a tela do celular precisa mostrar mãos de **3 a 14 retalhos** (14 só para quem está sozinho na 4-1-1). Se 14 for demais para a tela, a alternativa é limitar a diferença entre as linhas no lobby (por exemplo, no máximo 2 assentos de diferença: a maior mão cai para 11).
+**Decisão:** manter 0,6, com mãos de até 14 retalhos, sem limitar a diferença entre as linhas. **Para a Etapa 3:** a tela do celular precisa mostrar mãos de **3 a 14 retalhos** (14 só para quem está sozinho na 4-1-1).
 
-## 4. Pontos que precisam da sua decisão
+## 4. Pontos decididos pelo dono do projeto
 
 ### 4.1 Empates (meta de 0,5%)
 
@@ -75,18 +76,18 @@ Tamanho da mão por assento (Ameixa / Marfim / Grafite; as formações com as me
 
 **Opções:**
 
-- **A (recomendo para a v1):** aceitar o empate como resultado raro e trocar a meta por "até 6% com bots ideais na 1-1-1 e até 3% com bots casuais". Conferir nas partidas reais (Etapa 7). A tela de empate já existe nas regras (seção 7).
+- **A (escolhida):** aceitar o empate como resultado raro e trocar a meta por "até 6% com bots ideais e até 3% com bots casuais". Conferir nas partidas reais (Etapa 7). A tela de empate já existe nas regras (seção 7).
 - **B:** criar uma regra nova para o tapete cheio (por exemplo, a partida continua com cortes obrigatórios). Mexe na regra; precisaria de desenho e de nova simulação.
 
 ### 4.2 Meta de habilidade (bot ideal contra aleatório)
 
 **Achado.** A meta "90%" veio do modo de 2 linhas (1 contra 1). Com 3 linhas, o bot ideal enfrenta dois adversários e não consegue bloquear os dois sempre: vence 88,6% (91% das partidas decididas). Mudar os pesos do bot não muda isso (88,4% a 89,3%).
 
-**Recomendação:** trocar a meta por "bot ideal contra 2 aleatórios vence pelo menos 85%". Mostra que habilidade importa muito e corresponde ao jogo de 3 linhas.
+**Decisão:** a meta passa a ser "bot ideal contra 2 aleatórios vence pelo menos 85%". Mostra que habilidade importa muito e corresponde ao jogo de 3 linhas.
 
-### 4.3 Situação das duas metas
+### 4.3 Metas na CI
 
-As duas ficaram marcadas como **"a testar"** em `packages/sim/data/targets.json`: aparecem no relatório como "fora (a testar)", mas não quebram a CI. Com a sua decisão, eu ajusto os valores e tiro a marcação.
+As metas novas estão em `packages/sim/data/targets.json` (empates até 6% com bots ideais, até 3% com casuais; habilidade 85%), sem a marcação "a testar": se saírem do intervalo, quebram a CI. A checagem reduzida da CI usa 5.000 partidas por cenário (com 1.000, a amostra da 1-1-1 dava 6,3% de empates; com 5.000, 5,2%, igual às 10.000).
 
 ## 5. Recomendação para cada ponto aberto (regras, seção 11)
 
@@ -95,9 +96,9 @@ As duas ficaram marcadas como **"a testar"** em `packages/sim/data/targets.json`
 | 1. Segunda costura em 9 casas | Sem efeito: com 1 costura para vencer, a primeira já encerra a partida. Nada a fazer. |
 | 2. Vantagem de quem começa | A linha que começa vence 32% a 35%, dentro da meta. **Nenhuma compensação.** |
 | 3. Temporizador de turno | Não dá para medir com bots (o bot decide na hora). **Manter sem temporizador na v1** e observar nas partidas reais (Etapa 7). |
-| 19. Linhas de tamanhos diferentes | **Compensação de mão 0,6, já aplicada** (seção 3). Decidir se mãos de até 14 retalhos são aceitáveis na tela. |
-| Novo: empates | Decidir entre as opções A e B (seção 4.1). |
-| Novo: meta de habilidade | Decidir a nova meta (seção 4.2). |
+| 19. Linhas de tamanhos diferentes | **Compensação de mão 0,6, aplicada.** Mãos de até 14 retalhos aceitas (decisão). |
+| 20. Empates | **Opção A** (decisão): meta de até 6% (ideais) e 3% (casuais). |
+| 21. Meta de habilidade | **85%** (decisão). |
 
 ## 6. Limites desta simulação
 
