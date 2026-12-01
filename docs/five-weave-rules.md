@@ -6,16 +6,17 @@ Origem da mecânica: jogos de alinhar fichas com cartas ligadas às casas do tab
 
 ## 1. Resumo
 
-O tapete é uma grade de 10 × 10 casas, cada uma com uma **estampa**. Cada pessoa tem na mão alguns **retalhos**, e cada retalho mostra uma estampa. Na sua vez, a pessoa joga um retalho e põe um **botão** da sua **linha** (equipe) numa das duas casas com aquela estampa. Quem ligar **5 botões em fila** (horizontal, vertical ou diagonal) faz uma **costura**. Com 2 linhas, vence quem fizer 2 costuras; com 3 linhas, vence quem fizer 1. Retalhos especiais: a **Agulha** põe um botão em qualquer casa livre e a **Tesoura** corta um botão de outra linha.
+O tapete é uma grade de 10 × 10 casas, cada uma com uma **estampa**. Cada pessoa tem na mão alguns **retalhos**, e cada retalho mostra uma estampa. Na sua vez, a pessoa joga um retalho e põe um **botão** da sua **linha** (equipe) numa das duas casas com aquela estampa. Quem ligar **5 botões em fila** (horizontal, vertical ou diagonal) faz uma **costura**. Sempre há **3 linhas**, e vence a primeira que fizer **1 costura**. Retalhos especiais: a **Agulha** põe um botão em qualquer casa livre e a **Tesoura** corta um botão de outra linha.
 
-A **mesa** (TV, notebook ou tablet) mostra o tapete para todos. Os **celulares** são a mão de cada pessoa: os retalhos aparecem só ali. Duração prevista: 20 a 40 minutos (inicial). De 2 a 12 pessoas (ou bots). Para todas as idades (8+).
+A **mesa** (TV, notebook ou tablet) mostra o tapete para todos. Os **celulares** são a mão de cada pessoa: os retalhos aparecem só ali. Duração prevista: 20 a 40 minutos (inicial). De 3 a 12 jogadores (pessoas ou bots), em 3 linhas de 1 a 4 jogadores cada. Para todas as idades (8+).
 
 ## 2. Decisões fechadas
 
 | Tema | Decisão |
 | --- | --- |
-| Jogadores | 2, 3, 4, 6, 8, 9, 10 ou 12 assentos (pessoa ou bot), com pelo menos 1 pessoa. Seção 4. |
-| Formação | Individual (até 3) ou em linhas de tamanho igual: 2 ou 3 linhas. Seção 4. |
+| Jogadores | **3 a 12 assentos** (pessoa ou bot), com pelo menos 1 pessoa. Com menos de 3 pessoas, bots completam até 3. Seção 4. |
+| Formação | **Sempre 3 linhas** (Ameixa, Marfim e Grafite), cada uma com **1 a 4 assentos**. As linhas podem ter tamanhos diferentes (por exemplo, 2-2-1). Seção 4. |
+| Vez | **Por linha:** Ameixa → Marfim → Grafite → Ameixa…; dentro de cada linha, as pessoas se revezam. Cada linha joga 1 vez por rodada, seja qual for o tamanho dela. Seção 4. |
 | Escopo da v1 | **Mesa + celulares.** A tela grande (TV, notebook ou tablet) mostra o tapete e cada celular é a mão de uma pessoa. Online "cada um em casa" e partida solo contra bots ficam para depois (seção 10). |
 | Tela da mesa | Só em tela grande: menor lado da tela física ≥ 600 px CSS. Tablet conta. Celular nunca, nem deitado. |
 | Informação escondida | Só o **conteúdo das mãos** e a **ordem do saco**. Todo o resto é público: tapete, botões, cesto (retalhos jogados e trocados), quantos retalhos cada pessoa tem e quantos restam no saco. O servidor só envia a cada celular a própria mão. |
@@ -26,12 +27,12 @@ A **mesa** (TV, notebook ou tablet) mostra o tapete para todos. Os **celulares**
 | Borlas | Os 4 cantos valem como botão de qualquer linha, e ninguém pode ocupá-los. |
 | Troca | 1 troca de "retalho sem casa" por turno, antes de jogar. Seção 5. |
 | Reposição | Automática, no fim da jogada. Se o saco esvaziar, o cesto é embaralhado de volta. |
-| Primeira vez | Quem começa é sorteado pelo servidor. Na revanche, o início passa para o assento seguinte. |
-| Bots | Entram na v1. Completam para um número válido de jogadores (5 → 6, 7 → 8, 11 → 12) e substituem quem desconecta. Também são a régua das simulações. |
+| Primeira vez | O servidor sorteia a **linha** que começa (todas com a mesma chance); joga primeiro o 1º assento dela. Na revanche, começa a linha seguinte. |
+| Bots | Entram na v1. São **opcionais**: o grupo decide se completa as linhas com bots (o mínimo é 3 assentos). Também substituem quem desconecta e são a régua das simulações. |
 | Desconexão | Bot assume e todos são avisados. A pessoa volta a qualquer momento e retoma no início do próprio turno. |
 | Dicas | **Sem dicas.** O app não tem chat, sugestão nem dica de jogada, e os bots não dão dica. A regra "não dar dicas à própria linha" faz parte das regras do jogo; como não dá para verificar por voz, é uma combinação de honra do grupo. Cada mão fica só no celular. |
 | Desfazer | Não existe. Toda jogada confirmada vira pública. Para evitar toque errado, a jogada pede confirmação (seção 5). |
-| Dados pessoais | Sem conta, sem chat, sem texto livre. Apelido montado por listas (adjetivo + animal). |
+| Dados pessoais | Sem conta e sem chat. **Nome livre de até 10 caracteres**, que começa preenchido com um apelido sorteado das listas (adjetivo + animal). Proteções na seção 13. |
 | Público | Todas as idades (8+), gratuito, sem compras, sem anúncios, sem rastreadores. |
 
 ## 3. Peças e tapete
@@ -45,7 +46,7 @@ A **mesa** (TV, notebook ou tablet) mostra o tapete para todos. Os **celulares**
 | Símbolos (12) | Círculo, Quadrado, Triângulo, Losango, Pentágono, Hexágono, Octógono, Cruz, Estrela, Brilho, Seta, Coração | formas simples, reconhecíveis a 3 m |
 | Cores (4) | Vermelho, Azul, Amarelo, Verde | tons suaves, com luminosidades diferentes |
 | Ficha | **Botão** | Cor, formato e 4 furinhos. Cada linha tem o seu. |
-| Equipe | **Linha** | **Ameixa** (violeta, botão redondo), **Marfim** (quase branco, botão quadrado arredondado) e **Grafite** (quase preto, botão triangular). |
+| Equipe | **Linha** | Sempre 3: **Ameixa** (violeta, botão redondo), **Marfim** (quase branco, botão quadrado arredondado) e **Grafite** (quase preto, botão triangular). |
 | Carta | **Retalho** | Mostra uma estampa (ou é especial). Só no celular de quem o tem. |
 | Retalho especial | **Agulha** (4) | Vale para qualquer casa livre. |
 | Retalho especial | **Tesoura** (4) | Corta um botão de outra linha que não esteja numa costura. |
@@ -80,23 +81,27 @@ Tapetes novos (outras disposições) ficam para depois da v1.
 
 ## 4. Preparação e formações
 
-Pessoas válidas: **2, 3, 4, 6, 8, 9, 10 e 12**. Com outro número, a mesa oferece completar com bots (5 → 6, 7 → 8, 11 → 12) e explica o motivo do bloqueio.
+Sempre **3 linhas** (Ameixa, Marfim e Grafite), cada uma com **1 a 4 assentos**: de **3 a 12 jogadores** no total. As linhas podem ter tamanhos diferentes (por exemplo, 2-2-1 ou 4-4-1). Bots são opcionais: completam linhas se o grupo quiser, e com menos de 3 pessoas completam até 3.
 
-| Pessoas | Formação | Costuras para vencer | Retalhos na mão |
-| --- | --- | --- | --- |
-| 2 | 2 linhas de 1 | 2 | 7 |
-| 3 | 3 linhas de 1 | 1 | 6 |
-| 4 | 2 linhas de 2 | 2 | 6 |
-| 6 | 2 linhas de 3, ou 3 linhas de 2 | 2, ou 1 | 5 |
-| 8 | 2 linhas de 4 | 2 | 4 |
-| 9 | 3 linhas de 3 | 1 | 4 |
-| 10 | 2 linhas de 5 | 2 | 3 |
-| 12 | 2 linhas de 6, ou 3 linhas de 4 | 2, ou 1 | 3 |
+| Jogadores | Retalhos na mão (inicial) |
+| --- | --- |
+| 3 ou 4 | 6 |
+| 5 ou 6 | 5 |
+| 7, 8 ou 9 | 4 |
+| 10, 11 ou 12 | 3 |
 
-- **Ordem dos assentos:** alternada entre as linhas (A, B, C, A, B, C…). Companheiros de linha não jogam em sequência.
-- **Linhas:** com 2 linhas usam-se Ameixa e Marfim; com 3, as três. Cada pessoa joga com os botões da sua linha.
-- **Quem formou a mesa** (o primeiro celular a entrar) escolhe a formação quando há mais de uma opção, e inicia a partida pelo celular.
-- **Início:** o servidor embaralha o saco com a semente, distribui as mãos e sorteia quem começa.
+- **Costuras para vencer:** 1, em qualquer formação.
+- **Vez por linha:** a vez segue Ameixa → Marfim → Grafite → Ameixa… Quando chega a vez de uma linha, joga a próxima pessoa dela, em revezamento (na ordem em que entraram). Cada linha joga **1 vez por rodada**, seja qual for o tamanho dela; quem está sozinho na linha joga em todas as rodadas. Companheiros de linha nunca jogam em sequência. Exemplo com 2-2-1 (Ana e Bruno; Carla e Diego; Elisa):
+
+  | Rodada | Ameixa | Marfim | Grafite |
+  | --- | --- | --- | --- |
+  | 1 | Ana | Carla | Elisa |
+  | 2 | Bruno | Diego | Elisa |
+  | 3 | Ana | Carla | Elisa |
+
+- **Retalhos na mão:** dependem do total de jogadores (tabela acima). Com mais gente, cada um segura menos, para sobrar saco e para linhas grandes não terem opções demais. Se a simulação mostrar que linhas menores perdem demais, a correção vai nos dados (por exemplo, mão maior para quem está sozinho na linha). **(a testar)**
+- **Quem formou a mesa** (o primeiro celular a entrar) monta as linhas, adiciona bots se quiser e inicia a partida pelo celular.
+- **Início:** o servidor embaralha o saco com a semente, distribui as mãos e sorteia a linha que começa.
 
 ## 5. O turno
 
@@ -111,7 +116,7 @@ Em cada turno, a pessoa da vez faz, **nesta ordem**:
 4. **Repor.** O retalho jogado vai para o cesto e a mão volta ao tamanho inicial com retalhos do saco (automático e privado).
 5. **Conferir costuras.** Se a linha chegou ao número de costuras da partida, ela vence na hora. Senão, passa a vez.
 
-**Sem jogada possível:** se, depois da troca, todos os retalhos da mão não têm jogada possível, o turno é pulado automaticamente, com aviso à mesa. Se **todas as pessoas pularem em sequência** (uma volta completa), a partida termina **empatada** (regras, seção 7). É um caso raríssimo, mas precisa de teste.
+**Sem jogada possível:** se, depois da troca, todos os retalhos da mão não têm jogada possível, o turno é pulado automaticamente, com aviso à mesa. Se **todas as pessoas pularem** desde a última jogada (cada assento teve a vez e não tinha jogada), a partida termina **empatada** (seção 7). É um caso raríssimo, mas precisa de teste.
 
 **Saco vazio:** quando o saco esvazia, o cesto é embaralhado de volta (pelo servidor, com a semente) e vira o novo saco. Os botões do tapete não mudam. O aviso "o saco foi reabastecido" aparece na mesa. Se o saco e o cesto ficarem sem retalhos, a mão não é reposta.
 
@@ -126,33 +131,33 @@ Em cada turno, a pessoa da vez faz, **nesta ordem**:
 **Quantas costuras uma jogada cria.** Para cada reta que passa pelo botão novo, valem as seguintes regras:
 
 1. Só conta uma janela de 5 casas que contenha o botão novo, com todas as casas da linha (botão ou Borla), e que **divida no máximo 1 casa** com cada costura já feita pela mesma linha.
-2. Se mais de uma janela da mesma reta serve, vale **a primeira** (a mais perto do topo ou da esquerda).
+2. Se mais de uma janela da mesma reta serve, vale **a primeira na ordem de leitura** (de cima para baixo e, na mesma altura, da esquerda para a direita). Isso vale igual para todas as direções: na diagonal que desce para a esquerda, vence a janela mais perto do topo.
 3. Se duas janelas da mesma reta dividem só 1 casa entre si (nove casas contínuas, completadas por um botão no meio), valem **as duas**: são 2 costuras.
 4. Retas diferentes se cruzam em um único ponto, então uma jogada pode criar costuras em retas diferentes ao mesmo tempo (por exemplo, completar uma linha e uma coluna).
 
 A Borla pode participar de várias costuras, também de linhas diferentes.
 
-**Vitória.** Depois de cada jogada, se a linha tem pelo menos o número de costuras da partida (2 com 2 linhas, 1 com 3 linhas), ela vence. Não existe empate por vitória simultânea, porque só um botão entra por vez.
+**Vitória.** Depois de cada jogada, se a linha tem pelo menos o número de costuras da partida (**1**), ela vence. Não existe empate por vitória simultânea, porque só um botão entra por vez.
 
-**Exemplo.** Em uma partida de 4 pessoas (2 linhas de 2), a Linha Ameixa tem 4 botões em diagonal e põe o 5º com um retalho. A mesa desenha o fio pelos 5 botões: 1 costura. Falta mais 1. Se depois ela puser um 6º botão na mesma diagonal, a costura continua valendo 1, o 6º botão não trava e uma Tesoura pode cortá-lo.
+**Exemplo.** Em uma partida de 5 pessoas (2-2-1), a Linha Ameixa tem 4 botões em diagonal e põe o 5º com um retalho. A mesa desenha o fio pelos 5 botões: 1 costura, e a Linha Ameixa vence. Antes disso, um 6º botão numa fila de 5 não trava: se uma costura tivesse sido feita e a partida exigisse mais de uma, o 6º botão continuaria cortável.
 
-**Caso raro: 9 botões na mesma reta.** A segunda costura na mesma reta (9 casas contínuas) depende da ordem em que os botões entraram: se a primeira costura travou as 5 casas do meio, a segunda não cabe. Costuras em retas diferentes não têm esse problema. Em simulação de uma reta isolada, a ordem fez perder a segunda costura em cerca de 1 de cada 4 casos de 9 casas (o motor nunca cria costuras a mais que o máximo possível). A frequência no jogo real deve ser medida na Etapa 2 (seção 11, item 1).
+**Caso raro: 9 botões na mesma reta.** A segunda costura na mesma reta (9 casas contínuas) depende da ordem em que os botões entraram: se a primeira costura travou as 5 casas do meio, a segunda não cabe. Costuras em retas diferentes não têm esse problema. Em simulação de uma reta isolada, a ordem fez perder a segunda costura em cerca de 1 de cada 4 casos de 9 casas (o motor nunca cria costuras a mais que o máximo possível). Com 1 costura para vencer, isso não muda o resultado: a primeira costura já vence (seção 11, item 1).
 
 **Consequência técnica:** as costuras ficam no **estado** (cada uma com as 5 casas), porque quais 5 botões travaram depende do que aconteceu antes. As casas travadas são derivadas das costuras. O número de costuras de uma linha **nunca diminui** (propriedade testada).
 
 ## 7. Fim da partida
 
 - **Vitória:** a linha que atingiu o número de costuras. A tela final mostra o fio das costuras, a classificação por costuras e a maior fila de cada linha.
-- **Empate:** quando todos pulam em sequência (seção 5). A tela diz "ninguém tinha jogada" e oferece revanche.
-- **Revanche:** mesma mesa, mesmos assentos e mesma formação, ou trocar as linhas. O início passa para o assento seguinte e o saco é reembaralhado.
+- **Empate:** quando todos pulam desde a última jogada (seção 5). A tela diz "ninguém tinha jogada" e oferece revanche.
+- **Revanche:** mesma mesa, mesmos assentos e mesmas linhas, ou trocar as linhas. Começa a linha seguinte à que começou a partida anterior, e o saco é reembaralhado.
 
 ## 8. Modos de jogo
 
 Na v1 existe um modo: **mesa + celulares**.
 
 - **Mesa:** a tela grande (TV, notebook ou tablet) cria a sala e mostra o código, o endereço curto e um QR. **A tela da mesa só é oferecida quando `Math.min(screen.width, screen.height) ≥ 600`** (tela física, não janela nem orientação). Em celular, a opção não existe, e abrir o endereço da mesa leva à tela de jogador com um aviso curto. É uma barreira de interface, não de segurança. A mesa não precisa de toque nem de teclado: tudo se controla pelos celulares.
-- **Celulares:** cada pessoa entra pelo QR ou pelo código, ganha um apelido (sorteado por listas, com "sortear outro") e vê a própria mão. Tablets e notebooks também podem ser assentos de jogador (a tela de jogador é a do celular), mas um mesmo aparelho não é mesa e jogador ao mesmo tempo.
-- **Lobby:** a mesa lista as linhas e as pessoas. O primeiro celular a entrar é o **anfitrião**: ele escolhe a formação (quando há mais de uma opção), adiciona bots para completar e inicia a partida. Se o anfitrião sair no lobby, o seguinte assume. Entrar só é possível antes de a partida começar; depois, só volta quem já tinha assento.
+- **Aparelho do jogador:** a mão de cada pessoa fica no aparelho dela: celular, tablet ou notebook (a tela de jogador é a mesma). Cada pessoa entra pelo QR ou pelo código, escolhe o nome (até 10 caracteres; começa preenchido com um apelido sorteado, com "sortear outro") e vê a própria mão. Um mesmo aparelho não é mesa e jogador ao mesmo tempo.
+- **Lobby:** a mesa lista as 3 linhas e as pessoas. O primeiro celular a entrar é o **anfitrião**: ele monta as linhas (1 a 4 assentos cada), adiciona bots se o grupo quiser e inicia a partida. O anfitrião pode trocar um nome impróprio por um apelido sorteado. Se o anfitrião sair no lobby, o seguinte assume. Entrar só é possível antes de a partida começar; depois, só volta quem já tinha assento.
 - **Código da sala e QR:** em **qualquer versão** do jogo, o código da sala tem sempre **6 caracteres** (maiúsculas e números, sem os ambíguos 0/O e 1/I/L; confirmar com o `kit`) e, no modo mesa, a tela da mesa **sempre** mostra um **QR** que abre o endereço da sala já com o código, para facilitar a entrada. Dá para digitar o código também. Não há senha separada. O servidor limita tentativas de entrada.
 - **Desconexão:**
   1. A mesa e os celulares são avisados ("Raposa Atenta desconectou, o bot assumiu").
@@ -160,8 +165,8 @@ Na v1 existe um modo: **mesa + celulares**.
   3. A pessoa volta com o código e o token do assento e retoma no início do próprio turno seguinte, nunca no meio do turno de um bot.
   4. O assento não é removido por inatividade.
 - **Mesa desconectada:** a partida continua e os celulares mostram "a mesa saiu do ar". Uma nova tela de mesa pode se reconectar com o token da mesa (guardado no aparelho dela). **(a testar)**
-- **Bots:** completam a linha e substituem quem desconecta. Usam só a informação pública (a visão do próprio assento) e nunca as mãos dos outros nem a ordem do saco. O bot de partida usa a política "casual" por padrão. O bot "ideal" serve às simulações. **(a testar)**
-- **Apelidos:** montados por listas (adjetivo + animal, em PT-BR e EN). Sem texto livre.
+- **Bots:** completam linhas (opcional) e substituem quem desconecta. Usam só a informação pública (a visão do próprio assento) e nunca as mãos dos outros nem a ordem do saco. O bot de partida usa a política "casual" por padrão. O bot "ideal" serve às simulações. **(a testar)**
+- **Nomes:** livres, de até 10 caracteres, com as proteções da seção 13. O campo começa com um apelido sorteado das listas (adjetivo + animal, em PT-BR e EN).
 
 ## 9. Metas de dificuldade e simulação
 
@@ -169,16 +174,17 @@ As metas abaixo são **hipóteses** a validar. Ainda não houve simulação: ela
 
 | Medida | Meta (inicial) |
 | --- | --- |
-| Vantagem de quem joga primeiro (2 linhas, bot ideal contra bot ideal) | taxa de vitória do 1º entre 45% e 55% |
-| Equilíbrio de assentos e de linhas (3 linhas) | nenhuma linha fora de 28% a 39% |
-| Habilidade importa | bot ideal contra bot aleatório vence pelo menos 90% das vezes (2 linhas) |
-| Duração | mediana de 25 a 70 jogadas no total para 4 pessoas (2 linhas de 2); o intervalo por formação é calibrado na Etapa 2 |
+| Vantagem de quem começa (bots ideais) | a linha que começa vence entre 28% e 39% das partidas |
+| Equilíbrio de linhas (bots ideais) | nenhuma linha fora de 28% a 39% |
+| Linhas de tamanhos diferentes (bots ideais) | em formações desiguais (por exemplo 2-2-1, 4-4-1), nenhuma linha fora de 28% a 39% **(a testar)** |
+| Habilidade importa | bot ideal contra dois bots aleatórios vence pelo menos 90% das vezes (1-1-1) |
+| Duração | mediana de 25 a 70 jogadas no total para 3 pessoas (1-1-1); o intervalo por formação é calibrado na Etapa 2 |
 | Empates | menos de 0,5% das partidas |
 | Retalhos sem casa | frequência registrada por fase da partida (sem meta; só para decidir se a troca precisa de ajuste) |
 | Tesoura | pelo menos 1 uso a cada 3 partidas, para não ser peça morta |
 | Tapete | nenhum quadrante concentra mais de 35% das costuras formadas |
 
-Se uma meta falhar, a calibração mexe **nos dados** (tapete, quantidade de Tesouras e Agulhas, tamanho da mão) e nunca no código das regras.
+Se uma meta falhar, a calibração mexe **nos dados** (tapete, quantidade de Tesouras e Agulhas, tamanho da mão, inclusive por tamanho de linha) e nunca no código das regras.
 
 ## 10. Depois da v1
 
@@ -191,8 +197,8 @@ Só começam depois que a v1 estiver finalizada:
 
 ## 11. Pontos em aberto e hipóteses a validar
 
-1. **Segunda costura na mesma reta (9 botões).** O motor trava só 5 botões por costura; a segunda costura de 9 casas depende da ordem dos botões (seção 6). Medir na Etapa 2 com que frequência isso acontece no jogo real; se for relevante, avaliar deixar quem completa a costura escolher qual janela travar.
-2. **Vantagem de quem joga primeiro.** Medir na Etapa 2. Se passar da meta, avaliar uma compensação (por exemplo, o segundo assento começa com uma troca extra) **nos dados**.
+1. ~~**Segunda costura na mesma reta (9 botões).**~~ **Sem efeito (01/12/2026):** com sempre 3 linhas e 1 costura para vencer, a primeira costura já encerra a partida. O motor mantém a regra da seção 6 (dado `seamsToWin`).
+2. **Vantagem de quem começa.** Medir na Etapa 2. Se passar da meta, avaliar uma compensação (por exemplo, as outras linhas começam com uma troca extra) **nos dados**.
 3. **Temporizador de turno.** A v1 não tem. Se partidas travarem em pessoas indecisas, avaliar um aviso suave (sem tirar a vez).
 4. **Internet obrigatória.** A v1 depende de um servidor na internet (mesa e celulares). Jogar sem internet no local não é suportado; avaliar rede local depois da v1.
 5. **Mesa desconectada.** Política descrita na seção 8; testar em TV real.
@@ -204,10 +210,12 @@ Só começam depois que a v1 estiver finalizada:
 11. **Nome público.** "Trama de Cinco" é provisório (alternativas: Fio Cinco, Cinco Contas). Consulta ao INPI e revisão jurídica pelo dono do projeto.
 12. ~~**Agulhas e Tesouras nos dados × `PatchId` fixo.**~~ **Decidido (01/12/2026):** um único campo `patchCounts` nos dados e `PatchId` derivado dele (spec, seções 4 e 7).
 13. ~~**Onde fica `canShowTable`.**~~ **Decidido (01/12/2026):** função pura no `kit`, que recebe `{ width, height }`.
-14. **Uma pessoa e bots na mesa.** A seção 2 pede "pelo menos 1 pessoa" e os bots completam a mesa, mas a partida solo contra bots fica fora da v1 (seção 10). Decidir se a v1 aceita 1 pessoa + 1 bot no modo mesa (lobby, Etapa 4). O motor aceita qualquer formação válida; quem decide é o lobby.
+14. ~~**Uma pessoa e bots na mesa.**~~ **Decidido (01/12/2026):** sempre 3 linhas e no mínimo 3 assentos; 1 pessoa + 2 bots é válido no modo mesa (TV, notebook ou tablet como mesa). Bots são opcionais acima disso.
 15. ~~**`Ctx` de `transition`.**~~ **Decidido (01/12/2026):** o `ctx` traz o assento que enviou a ação (`{ seat }`), que o servidor confere com `actorsOf`.
-16. **Desempate de janelas na diagonal que desce para a esquerda.** A seção 6 diz "a mais perto do topo ou da esquerda". Nas diagonais as duas coisas se opõem: a janela mais perto do topo é a mais à direita. O motor usa "mais perto do topo" para vertical e diagonais, e "mais perto da esquerda" só para a horizontal. Confirmar.
-17. **Idioma do apelido.** O apelido é um par (adjetivo, animal) que pode ser escrito em PT-BR ("Raposa Atenta") ou em inglês ("Watchful Fox"). Se a mesa e os celulares estiverem em idiomas diferentes, a mesma pessoa apareceria com nomes diferentes. Decidir na Etapa 4: um idioma por sala (o da mesa) ou cada aparelho no seu.
+16. ~~**Desempate de janelas na diagonal que desce para a esquerda.**~~ **Decidido (01/12/2026):** vale a primeira janela na ordem de leitura, igual para todas as direções (seção 6).
+17. ~~**Idioma do apelido.**~~ **Decidido (01/12/2026):** o nome é texto livre de até 10 caracteres, igual em todas as telas. O apelido sorteado só preenche o campo no início, no idioma do aparelho da pessoa.
+18. **Nome livre e crianças.** Nome livre pode receber o nome real de uma criança ou uma palavra imprópria, mostrada na TV. Proteções na seção 13; revisar com o advogado (LGPD, art. 14, e ECA Digital).
+19. **Equilíbrio entre linhas de tamanhos diferentes.** Com a vez por linha, todas jogam o mesmo número de turnos, mas uma linha de 1 pessoa sempre joga com a mesma mão, e uma de 4 reveza 4 mãos. Medir na Etapa 2; se pesar, calibrar o tamanho da mão por tamanho de linha **nos dados**.
 
 ## 12. Acessibilidade
 
@@ -219,7 +227,8 @@ Só começam depois que a v1 estiver finalizada:
 
 ## 13. Público, privacidade e conformidade
 
-- Todas as idades (8+), gratuito. Sem conta, sem chat, sem texto livre, sem compras, sem anúncios, sem rastreadores. Só apelidos gerados por listas. Nada de dado pessoal em logs.
+- Todas as idades (8+), gratuito. Sem conta, sem chat, sem compras, sem anúncios, sem rastreadores. Nada de dado pessoal em logs.
+- **Nome do jogador:** o único texto livre do jogo. Até 10 caracteres, só letras, números e espaço; começa preenchido com um apelido sorteado das listas; passa por um filtro de palavras impróprias (PT-BR e EN); o anfitrião pode trocar um nome impróprio por um apelido sorteado; some com a sala (12 h) e nunca vai para log. A tela de entrada sugere não usar o nome completo. Revisar com o advogado (seção 11, item 18).
 - Como o jogo pode ser acessado por crianças, a LGPD (art. 14, tratamento de dados de crianças e adolescentes) e o ECA Digital (Lei 15.211/2025) devem ser revisados pelo dono do projeto com um advogado antes da publicação. Este documento não é parecer jurídico.
 - Tom leve. Visual e textos originais, sem nomes, personagens ou arte de outros jogos.
 - Propriedade intelectual: o nome é provisório e depende do INPI; a disposição do tapete é gerada e validada (seção 3.3); arte, botões, retalhos e sons são originais.
@@ -263,6 +272,7 @@ Só começam depois que a v1 estiver finalizada:
 
 Decisão nova entra no topo, com data e motivo.
 
+- **01/12/2026 — Sempre 3 linhas, vez por linha e nome livre.** (1) **Sempre 3 linhas** (Ameixa, Marfim e Grafite), de **3 a 12 jogadores**, com **1 a 4 assentos por linha** e linhas de tamanhos diferentes permitidas. O modo de 2 linhas deixa de existir. Vence **1 costura**. (2) **Bots opcionais**; com menos de 3 pessoas, completam até 3 (ponto 14). (3) **Vez por linha** (Ameixa → Marfim → Grafite), com revezamento dentro de cada linha: todas as linhas jogam o mesmo número de turnos. (4) O servidor sorteia a **linha** que começa, com chances iguais; na revanche, começa a seguinte. (5) Empate quando todos os assentos pulam desde a última jogada. (6) Mão por total de jogadores (inicial): 6 para 3–4, 5 para 5–6, 4 para 7–9, 3 para 10–12. (7) Desempate de janelas pela **ordem de leitura** (ponto 16). (8) **Nome livre de até 10 caracteres** no lugar do apelido só por listas, com proteções (seção 13; pontos 17 e 18). Motivo: decisão do dono do projeto, para equilibrar mesas com qualquer número de pessoas, com ou sem bots.
 - **01/12/2026 — Etapa 1 (motor e dados).** (1) `PatchId` derivado de `patchCounts` nos dados, sem o campo `specials` repetido (ponto 12). (2) `canShowTable` no `kit` (ponto 13). (3) `ctx = { seat }` (ponto 15). (4) PRNG `sfc32` semeado por `splitmix32`. (5) O motor recebe regras e tapete como dados (`newGame(config, data, seed)`), guarda o tapete no estado e não depende do `content`. (6) Visões com o campo `viewer` (`'table'` ou `'seat'`) e `rugId`. (7) Recusa `invalid-action` para ação mal formada. (8) Tapete **provisório** `rug-dev` gerado com as restrições duras (semente 20261201), até o `rug-1` da Etapa 2. Motivo: manter o motor puro, sem valores fixos no código e com informação escondida por assento.
 - **01/12/2026 — Stack confirmada (Etapa 0).** TypeScript 6.0 estrito (o 7.0 ainda não é suportado pelo typescript-eslint nem pelo svelte-check), Svelte 5 + Vite 8 sem SvelteKit, vite-plugin-pwa (a partir da Etapa 5), pnpm 12 em monorepo com catálogo de versões, Node 24 LTS, Vitest 4.1 (exigido pelo `@cloudflare/vitest-pool-workers`), fast-check, Playwright + axe-core, ESLint + Prettier, Cloudflare Workers + Durable Objects (SQLite, WebSocket Hibernation). Dependências de produção aprovadas para quando forem usadas: **Zod 4** (dados e mensagens; Etapa 1) e **`qrcode-generator`** (QR da mesa; Etapa 4 ou 5). Código da sala com o alfabeto `ABCDEFGHJKMNPQRSTUVWXYZ23456789` (31 caracteres, sem 0/O e 1/I/L). `packages/kit` nasce neste repositório. Licença ainda a definir: pacotes com `"private": true` e `"license": "UNLICENSED"`. Motivo: versões atuais e compatíveis entre si, seguindo a documentação oficial.
 - **01/12/2026 — Decisões do dono do projeto sobre o pacote.** (1) **Apenas 5 botões**: a costura trava só 5 botões; os extras continuam cortáveis; as costuras ficam registradas no estado (seção 6). (2) Tesoura sem alvo vale como "retalho sem casa" e pode ser trocada. (3) Código de sala sempre com 6 caracteres e QR sempre no modo mesa, em qualquer versão. (4) Mesa que cai: a partida continua e os celulares avisam. (5) **Sem dicas**: sem dica de jogada nem sugestão; a regra de não dar dicas à própria linha é combinação de honra.
