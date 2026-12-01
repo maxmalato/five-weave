@@ -42,6 +42,8 @@ interface GameDefinition<State, Action, Event, Config, SeatView, TableView> {
 }
 ```
 
+Neste jogo, `newGame` também recebe os dados (`GameData`: regras e tapete, já validados pelo `content`), porque o motor não depende de nenhum pacote. A `GameDefinition` do jogo é montada no servidor com esses dados (Etapa 4).
+
 Diferença importante em relação ao `village-flood`: aqui existe informação escondida **por assento**. `viewFor(state, seat)` devolve só a mão daquele assento; `viewFor(state, 'table')` não tem mão nenhuma. Nenhuma das duas traz a ordem do saco nem a semente. O servidor só envia o resultado de `viewFor`. O bot recebe a visão do próprio assento, nunca o estado completo.
 
 ## 4. Domínio (`packages/engine`)
@@ -56,9 +58,11 @@ type PatchId = number          // 0..103, uma peça física
 type CellIndex = number        // 0..99 = row * 10 + col (row 0 = linha 1, col 0 = coluna A)
 type SeatId = string
 
-// Retalhos: 0..95 = estampas (patchId = stampId * 2 + copy), 96..99 = Agulhas, 100..103 = Tesouras
+// Retalhos: ids derivados das quantidades dos dados (seção 7): primeiro as estampas
+// (patchId = stampId * stampCopies + copy), depois as Agulhas, depois as Tesouras.
+// Com os valores iniciais: 0..95 estampas, 96..99 Agulhas, 100..103 Tesouras.
 type PatchKind = { kind: 'stamp'; stamp: StampId } | { kind: 'needle' } | { kind: 'scissors' }
-function patchKind(id: PatchId): PatchKind
+function patchKind(id: PatchId, counts: PatchCounts): PatchKind | null
 
 interface RugLayout {           // dado, em packages/content (seção 6)
   id: string                    // 'rug-1'
@@ -72,7 +76,15 @@ interface GameConfig {
   seats: Seat[]                 // já na ordem de jogo (alternada entre as linhas)
   teams: 2 | 3
   rugId: string
+  first?: SeatId                // revanche: quem começa; sem valor, o motor sorteia
 }
+
+interface GameData {            // resolvido pelo chamador a partir do content
+  rules: RulesData
+  rug: RugLayout
+}
+
+interface Ctx { seat: SeatId }  // quem enviou a ação (o servidor confere com actorsOf)
 
 interface Seam {
   team: TeamId
@@ -81,6 +93,9 @@ interface Seam {
 
 interface GameState {
   config: GameConfig
+  rug: RugLayout                // cópia do tapete: o estado é autossuficiente
+  patchCounts: PatchCounts      // dos dados; define os PatchId
+  teams: TeamId[]               // linhas em jogo, na ordem dos dados
   seamsToWin: 1 | 2             // 2 com 2 linhas; 1 com 3 linhas
   buttons: (TeamId | null)[]    // 100 entradas
   seams: Seam[]                 // costuras feitas; nunca diminuem; guardadas no estado
@@ -121,6 +136,7 @@ type GameEvent =
 
 ```ts
 interface PublicView {
+  rugId: string                           // o cliente carrega o tapete do content
   seats: Seat[]; seamsToWin: 1 | 2
   buttons: (TeamId | null)[]
   basket: PatchId[]; bagCount: number
@@ -128,11 +144,12 @@ interface PublicView {
   current: SeatId; swapped: boolean; turn: number
   seams: Seam[]                           // públicas (a mesa desenha o fio)
   locked: CellIndex[]                     // derivado das costuras (só casas com botão)
-  longestRun: Record<TeamId, number>      // maior fila de cada linha (só para exibir; derivado)
+  longestRun: Partial<Record<TeamId, number>>  // linhas em jogo; só para exibir (sem botão = 0)
   status: GameState['status']; result: GameState['result']
 }
-interface TableView extends PublicView {}                       // sem mãos
+interface TableView extends PublicView { viewer: 'table' }     // sem mãos
 interface SeatView extends PublicView {
+  viewer: 'seat'
   me: SeatId
   hand: PatchId[]
   legal: LegalMoves                       // derivado só da própria mão e do tapete
@@ -147,21 +164,22 @@ interface LegalMoves {
 
 ## 5. Regras como funções
 
-Todas puras, sem I/O, sem `Date` e sem `Math.random`. Aleatoriedade só pelo PRNG do estado (por exemplo `mulberry32` ou `sfc32` com a semente; confirmar).
+Todas puras, sem I/O, sem `Date` e sem `Math.random`. Aleatoriedade só pelo PRNG do estado (`sfc32` semeado por `splitmix32`; as funções recebem o estado do PRNG e devolvem o novo).
 
 - `stampOfCell(rug, cell)`, `cellsOfStamp(rug, stamp)` (exatamente 2 casas), `coordOf(cell)` ("C4") e `parseCoord`.
-- `newSeams(rug, buttons, seams, team, cell): Seam[]`: costuras criadas pelo botão posto em `cell`. Para cada uma das 4 direções (linha, coluna e as duas diagonais), considera as janelas de **5 casas** que contêm `cell`, em que toda casa é botão da linha **ou** Borla (`rug.cells[i] === null`) e que dividem **no máximo 1 casa** com cada costura já feita da mesma linha. Em cada direção vale **a primeira janela** (a mais perto do topo ou da esquerda); se houver duas janelas na mesma direção que dividem só 1 casa entre si (9 casas contínuas, botão no meio), valem **as duas**. Direções diferentes podem criar costuras na mesma jogada (dividem só `cell`).
-- `lockedCells(seams): Set<CellIndex>`: casas **com botão** (não Borla) que fazem parte de alguma costura. Só os 5 botões da costura travam; um 6º botão na mesma fila continua cortável. Derivado de `state.seams`.
-- `longestRun(rug, buttons, team): number`: maior fila contínua da linha (a Borla conta como da linha), nas 4 direções. **Só para exibir** ("maior fila 4 de 5"); não decide costura nem vitória.
+- `newSeams(rug, buttons, seams, team, cell): Seam[]`: costuras criadas pelo botão posto em `cell`. Para cada uma das 4 direções (linha, coluna e as duas diagonais), considera as janelas de **5 casas** que contêm `cell`, em que toda casa é botão da linha **ou** Borla (`rug.cells[i] === null`) e que dividem **no máximo 1 casa** com cada costura já feita da mesma linha. Em cada direção vale **a primeira janela** (a mais perto do topo; na horizontal, a mais perto da esquerda; na diagonal que desce para a esquerda, "mais perto do topo" vence, interpretação registrada nas regras, seção 11); se houver duas janelas na mesma direção que dividem só 1 casa entre si (9 casas contínuas, botão no meio), valem **as duas**. Direções diferentes podem criar costuras na mesma jogada (dividem só `cell`).
+- `lockedCells(rug, seams): Set<CellIndex>`: casas **com botão** (não Borla) que fazem parte de alguma costura. Só os 5 botões da costura travam; um 6º botão na mesma fila continua cortável. Derivado de `state.seams`.
+- `longestRun(rug, buttons, team): number`: maior fila contínua da linha (a Borla conta como da linha), nas 4 direções; filas só de Borla não contam (sem botão, 0). **Só para exibir** ("maior fila 4 de 5"); não decide costura nem vitória.
 - `cutTargets(state, team)`: casas com botão de outra linha e que não estão travadas.
 - `playableCells(state, seat, patchId)`: estampa → as casas livres entre as 2 da estampa; Agulha → todas as casas livres (exceto Borlas); Tesoura → `cutTargets`.
-- `isDead(state, patchId)`: sem nenhuma casa jogável (estampa com as 2 casas ocupadas; Agulha sem casa livre; Tesoura sem alvo).
-- `validFormation(players, teams)`: `teams: 2` exige `players ∈ {2,4,6,8,10,12}`; `teams: 3` exige `players ∈ {3,6,9,12}`. `completeWithBots(players)`: 5 → 6, 7 → 8, 11 → 12. `handSizeFor(players)` e `seamsToWinFor(teams)` vêm dos dados (seção 7).
+- `isDead(state, seat, patchId)` (a Tesoura depende da linha do assento): sem nenhuma casa jogável (estampa com as 2 casas ocupadas; Agulha sem casa livre; Tesoura sem alvo).
+- `validFormation(rules, players, teams)`: com os dados iniciais, `teams: 2` exige `players ∈ {2,4,6,8,10,12}`; `teams: 3` exige `players ∈ {3,6,9,12}`. `completeWithBots(rules, players)`: 5 → 6, 7 → 8, 11 → 12. `handSizeFor(rules, players)` e `seamsToWinFor(rules, teams)` vêm dos dados (seção 7).
+- `canShowTable({ width, height })` fica no `packages/kit` (modo mesa), não no motor.
 - `viewFor(state, seat | 'table')`: ver 4.1 e a seção 11 (vazamento).
 
-**`newGame(config, seed)`:** valida a formação; carrega o tapete; monta os 104 retalhos; embaralha o saco com o PRNG; distribui as mãos; sorteia quem começa; devolve o estado e o evento `game-started`.
+**`newGame(config, data, seed)`:** valida a formação, os assentos (ids únicos, nenhum chamado `table`, ordem alternada) e o tapete; monta os retalhos a partir dos dados; embaralha o saco com o PRNG; distribui as mãos; sorteia quem começa (ou usa `config.first`); devolve `{ ok: true, state, events }` com o evento `game-started`, ou `{ ok: false, reason }` com `rug-mismatch`, `invalid-rug`, `invalid-formation`, `invalid-seats` ou `not-enough-patches`.
 
-**`transition(state, action, ctx)`:** devolve `{ ok: true, state, events } | { ok: false, reason }` e **nunca muta a entrada**. Razões: `game-over`, `not-your-turn`, `patch-not-in-hand`, `wrong-patch-kind`, `cell-not-allowed`, `swap-already-used`, `patch-not-dead`, `nothing-to-draw`.
+**`transition(state, action, ctx)`:** devolve `{ ok: true, state, events } | { ok: false, reason }` e **nunca muta a entrada**. Razões: `game-over`, `not-your-turn`, `invalid-action` (formato inválido), `patch-not-in-hand`, `wrong-patch-kind`, `cell-not-allowed`, `swap-already-used`, `patch-not-dead`, `nothing-to-draw`.
 
 Ordem de cada ação:
 
@@ -181,6 +199,7 @@ Ordem de cada ação:
 - **Metas suaves (a testar):** em qualquer fila de 5 casas, no máximo 1 símbolo repetido e no máximo 2 casas da mesma cor; as 2 casas de cada estampa em quadrantes diferentes; mistura parecida de símbolos e cores por quadrante.
 - **Avaliador (`rug:evaluate`):** lista as métricas acima e roda a simulação de equilíbrio (seção 9 das regras). O resultado versionado fica em `packages/sim/reports/`.
 - **Viabilidade conferida (01/12/2026):** um recozimento simulado ingênuo em Python, só como teste de conceito (a disposição gerada foi descartada), achou em cerca de 93 mil trocas uma disposição que cumpre as 3 restrições duras **e** a meta suave 4 (fila de 5 sem símbolo repetido mais de 1 vez e sem mais de 2 casas da mesma cor). As metas 5 e 6 não foram testadas. O gerador real fica para a Etapa 2.
+- **Versão mínima (Etapa 1):** o `rug:generate --id <id> --seed N --out <arquivo>` já existe, só com as restrições duras. Gerou o tapete **provisório** `rug-dev` (semente 20261201), usado até o `rug-1` final, e a fixture de teste do motor (`rug-test`, semente 1).
 - O tapete é carregado por `rugId`. Outros tapetes entram sem mudar o motor.
 
 ## 7. Dados de configuração
@@ -188,17 +207,16 @@ Ordem de cada ação:
 Tudo que as regras marcam **(inicial)** vive em dados validados por schema, não no código:
 
 ```ts
-interface RulesData {
-  patchCounts: { stampCopies: 2; needles: 4; scissors: 4 }
-  handSizeByPlayers: Record<number, number>   // {2:7, 3:6, 4:6, 6:5, 8:4, 9:4, 10:3, 12:3}
+interface RulesData {                          // packages/content/data/rules.json
+  patchCounts: { stampCopies: number; needles: number; scissors: number }  // inicial: 2, 4, 4
+  handSizeByPlayers: Record<string, number>   // {"2":7, "3":6, "4":6, "6":5, "8":4, "9":4, "10":3, "12":3}
   formations: { players: number; teams: 2 | 3; seamsToWin: 1 | 2 }[]
   teamOrder: TeamId[]                          // ['plum','ivory','graphite']
-  specials: { needleCount: number; scissorsCount: number }
 }
 interface BotData { casual: { mistakeRate: number; ignoreThreatRate: number; wasteSpecialRate: number } }
 ```
 
-Textos (PT-BR e EN, i18n desde o início) e listas de apelidos ficam em `packages/content`. `appName` é uma constante única de i18n (nome provisório).
+Textos (PT-BR e EN, i18n desde o início) e listas de apelidos ficam em `packages/content`. Os dados são validados com Zod (`zod/mini`) ao carregar, com regras cruzadas (tamanho de mão para cada formação, retalhos suficientes para as mãos, `seamsToWin` coerente por quantidade de linhas, tapete com as restrições duras). Apelidos: adjetivo + animal, com concordância de gênero em PT-BR ("Raposa Atenta") e adjetivo antes em inglês ("Watchful Fox"). `appName` é uma constante única de i18n (nome provisório).
 
 ## 8. Protocolo e salas
 
