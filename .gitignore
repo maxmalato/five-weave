@@ -1,0 +1,28 @@
+# Dependências e saídas de build
+node_modules/
+dist/
+coverage/
+*.tsbuildinfo
+
+# Cloudflare (gerados localmente)
+.wrangler/
+worker-configuration.d.ts
+
+# Playwright
+test-results/
+playwright-report/
+blob-report/
+
+# Segredos e variáveis locais (nunca versionar)
+.env
+.env.*
+!.env.example
+.dev.vars
+.dev.vars.*
+
+# Sistema e editores
+.DS_Store
+*.log
+.vscode/*
+!.vscode/extensions.json
+.idea/

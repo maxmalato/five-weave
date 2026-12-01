@@ -1,0 +1,10 @@
+# Documentos são escritos à mão (tabelas alinhadas); o Prettier cuida só do código.
+*.md
+docs/
+pnpm-lock.yaml
+dist/
+coverage/
+.wrangler/
+worker-configuration.d.ts
+test-results/
+playwright-report/
