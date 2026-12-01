@@ -88,6 +88,10 @@ As fronteiras da arquitetura são regras do ESLint (`eslint.config.js`): o motor
 
 Para rodar o E2E com um Chromium já instalado (sem `playwright install`), defina `PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH`.
 
+Sandbox de desenvolvimento (Etapa 3; só no `dev`, fora do build de produção): `http://localhost:5173/#/sandbox`. Mostra a mesa e os celulares lado a lado, com o motor em memória no lugar do servidor. Parâmetros: `sizes=2-1-1` (assentos por linha), `humans=2` (quantos são pessoas; o resto é bot), `seed`, `locale=en`, `preset=win|needle|scissors|swap|draw` (partida pronta para testar), `only=table` ou `only=s2` (uma tela só), `delay` (ms antes da jogada do bot) e `autoplay=win`. O E2E tem dois projetos: `smoke` (build de produção) e `sandbox` (servidor de desenvolvimento). Capturas das telas em `docs/screens/`.
+
+O `scripts/check-tv-css.mjs` (no `pnpm lint` e no build do app web) falha se a mesa ou as peças usarem CSS que a Smart TV não entende (`gap` em flexbox, `inset`, `aspect-ratio`, `:is()`, `:where()`, `clip-path`). Nos componentes Svelte, use seletores só de classe: seletor de elemento dentro de outro gera `:where()`. A interface (`apps/web/src`, fora de `src/sandbox/`) não pode importar funções de regra do motor nem os bots (ESLint).
+
 ## Regras de trabalho
 
 - **Siga a documentação oficial** de cada tecnologia (Svelte 5, Vite, vite-plugin-pwa, Cloudflare Workers/Durable Objects, Vitest, Playwright). Evite soluções obsoletas ou depreciadas.

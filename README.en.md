@@ -21,7 +21,7 @@ It runs on phones, tablets, desktops and Smart TVs with a browser, as a PWA.
 
 ## Status
 
-Stage 2 (Rug, bots and simulation): engine, final rug, bots and simulation done and tested, with no screens yet. Simulation report in `docs/simulation-report.md` (in Portuguese). See `docs/ROADMAP.md` (in Portuguese).
+Stage 3 (Screens in a sandbox): table and phone screens done and tested in a development sandbox, with the engine in memory (the server comes in Stage 4). Screenshots in `docs/screens/`. Simulation report in `docs/simulation-report.md` (in Portuguese). See `docs/ROADMAP.md` (in Portuguese).
 
 ## Development
 
@@ -36,6 +36,8 @@ pnpm build       # builds the web app and the server
 pnpm e2e         # end-to-end tests (Playwright + axe-core)
 ```
 
+To see the screens without devices: `pnpm --filter @five-weave/web dev` and open `http://localhost:5173/#/sandbox` (table and phones side by side; development only).
+
 Layout: `packages/engine` (rules engine, pure and deterministic), `content` (texts and validated data), `protocol` (messages), `kit` (rooms), `bots` (ideal, casual and random), `sim` (simulation and rug generator), `apps/web` (Svelte 5 + Vite) and `apps/server` (Cloudflare Workers). CI runs on GitHub Actions on every push.
 
 ## Documentation
@@ -45,6 +47,7 @@ Layout: `packages/engine` (rules engine, pure and deterministic), `content` (tex
 - [Roadmap](docs/ROADMAP.md) (Portuguese)
 - [Simulation report (Stage 2)](docs/simulation-report.md) (Portuguese)
 - [Mockups](docs/mockups/LEIA-ME.md) (Portuguese)
+- [Stage 3 screens](docs/screens/LEIA-ME.md) (Portuguese)
 - [Instructions for Claude Code](CLAUDE.md) (Portuguese)
 
 ## Privacy

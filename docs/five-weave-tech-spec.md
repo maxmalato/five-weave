@@ -316,6 +316,18 @@ heart     M50 84C20 62 12 42 24 28C34 17 46 23 50 34C54 23 66 17 76 28C88 42 80 
 
 A Borla (canto) é um desenho de borla em mostarda sobre o ladrilho. Os mockups usam `clip-path` e `inset` por rapidez; a implementação usa SVG (seção 2).
 
+### 10.2 Como foi implementado (Etapa 3)
+
+- **Mesa em escala:** a tela da mesa é desenhada na base 1280 × 720 e escalada com `transform: scale` (`TableFrame`), sem `aspect-ratio`. O tapete é **um único SVG** (`RugBoard`, `viewBox="-40 -40 1040 1040"`, com as coordenadas A–J e 1–10 nas bordas); cada casa tem rótulo próprio ("Casa H3, livre"). A costura é um fio tracejado creme por cima de um contorno largo, para não depender só de cor.
+- **CSS para Smart TV:** a mesa e as peças não usam `gap`, `inset`, `aspect-ratio`, `:is()`, `:where()` nem `clip-path`. O `scripts/check-tv-css.mjs` confere o CSS do build e os blocos `<style>` da mesa e das peças; roda no `pnpm lint` e no build do app web. Os seletores com escopo do Svelte usam só classes (seletor de elemento dentro de outro gera `:where()`).
+- **Interface sem regra:** o app só lê a visão (`legal`, `upcoming`, `handCounts` etc.) e envia ações. Uma regra do ESLint proíbe importar funções de regra do motor (`newGame`, `transition`, `legalMoves`, `playableCells`, `cutTargets`, `viewFor` etc.) e o pacote de bots fora de `src/sandbox/`.
+- **Confirmação:** toda jogada segue "escolher e depois confirmar"; a troca de retalho sem casa também tem confirmação.
+- **Visão pública:** ganhou `upcoming`, as próximas vezes (cada assento aparece uma vez), calculada pelo motor.
+- **Nome do jogador:** `cleanPlayerName` e `pickNickname` ficam no `content`, para o celular e o servidor usarem a mesma regra.
+- **Fontes e QR:** Fredoka e Nunito pelo `@fontsource` (servidas pelo próprio app); QR pelo `qrcode-generator`, desenhado em SVG.
+- **Sandbox:** `#/sandbox`, só em desenvolvimento (importado por `import.meta.env.DEV`, fora do build de produção). Faz o papel do servidor em memória: guarda o estado, aplica `transition`, entrega `viewFor` a cada tela e move os bots (`botMove`, política casual). Mostra a mesa e os celulares lado a lado; parâmetros no `CLAUDE.md`.
+- **E2E:** dois projetos do Playwright: `smoke` (build de produção, porta 4173) e `sandbox` (servidor de desenvolvimento, porta 5173), com axe-core em todas as telas.
+
 ## 11. Testes
 
 - **Unidade:** `newSeams`, `lockedCells` e `longestRun` (filas de 5 a 10 casas, em cada direção; Borla nos cantos e participando de duas costuras; empate entre janelas = a mais perto do topo/esquerda; 6 botões em fila = 1 costura e o 6º continua cortável; 9 casas completadas pelo botão do meio = 2 costuras; 9 casas em que a primeira costura travou as 5 casas do meio = só 1, e esse caso é documentado como dependência de ordem; costuras em direções diferentes na mesma jogada); `playableCells` e `isDead` para cada tipo de retalho; `cutTargets` (botão travado nunca é alvo; botão da própria linha nunca é alvo); `swap` (só 1 por turno, só retalho sem casa, compra antes de descartar, `nothing-to-draw`); reposição e embaralhamento do cesto; `validTeams` e `botsNeeded` (regras, seção 4); `handSizeFor`; vez por linha com revezamento (2-2-1, 4-1-1, 1-1-1); sorteio da linha que começa; pulo automático e empate quando todos os assentos pulam; `canShowTable` (tabela: 390×844 celular em pé e deitado = não; 768×1024 tablet = sim; 1280×720 notebook = sim; dobrável aberto); coordenadas ("C4" ↔ índice).

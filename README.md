@@ -21,7 +21,7 @@ Roda em celular, tablet, desktop e Smart TV com navegador, como PWA.
 
 ## Situação
 
-Etapa 2 (Tapete, bots e simulação): motor, tapete final, bots e simulação prontos e testados, sem telas ainda. Relatório da simulação em `docs/simulation-report.md`. Veja `docs/ROADMAP.md`.
+Etapa 3 (Telas em sandbox): telas da mesa e do celular prontas e testadas num sandbox de desenvolvimento, com o motor em memória (o servidor vem na Etapa 4). Capturas das telas em `docs/screens/`. Relatório da simulação em `docs/simulation-report.md`. Veja `docs/ROADMAP.md`.
 
 ## Desenvolvimento
 
@@ -36,6 +36,8 @@ pnpm build       # build do app web e do servidor
 pnpm e2e         # testes de ponta a ponta (Playwright + axe-core)
 ```
 
+Para ver as telas sem aparelhos: `pnpm --filter @five-weave/web dev` e abra `http://localhost:5173/#/sandbox` (mesa e celulares lado a lado; só em desenvolvimento).
+
 Estrutura: `packages/engine` (motor de regras, puro e determinístico), `content` (textos e dados validados), `protocol` (mensagens), `kit` (salas), `bots` (ideal, casual e aleatório), `sim` (simulação e gerador do tapete), `apps/web` (Svelte 5 + Vite) e `apps/server` (Cloudflare Workers). A CI roda no GitHub Actions a cada envio.
 
 ## Documentação
@@ -45,6 +47,7 @@ Estrutura: `packages/engine` (motor de regras, puro e determinístico), `content
 - [Roadmap](docs/ROADMAP.md)
 - [Relatório da simulação (Etapa 2)](docs/simulation-report.md)
 - [Mockups](docs/mockups/LEIA-ME.md)
+- [Telas da Etapa 3](docs/screens/LEIA-ME.md)
 - [Instruções para o Claude Code](CLAUDE.md)
 
 ## Privacidade

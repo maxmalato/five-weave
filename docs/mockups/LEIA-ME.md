@@ -17,7 +17,7 @@
 | `NeedleCell.dc.html` | Celular 5: Agulha, passo 2 (escolher a casa) |
 | `Waiting.dc.html` | Celular 6: vez de outra pessoa |
 
-- Telas que **ainda não existem** e devem ser desenhadas na Etapa 3 ou 4: início (criar mesa, entrar), **Tesoura** em 2 passos (só botões cortáveis), troca de retalho sem casa (confirmação), confirmação de jogada, aviso "bot assumiu", aviso "pessoa voltou", "saco reabastecido", "a mesa saiu do ar", empate, aviso de mesa não disponível em celular, montagem das 3 linhas no lobby (linha vazia ou com mais de 4 bloqueada; bots opcionais), nome livre com o apelido sorteado como sugestão, versão do tapete para 12 assentos.
+- Telas que **não existiam** nos mockups (início, Tesoura em 2 passos, troca de retalho sem casa, confirmação de jogada, avisos, empate, aviso de mesa só em tela grande, montagem das 3 linhas no lobby, nome livre com apelido sugerido, mesa com 12 assentos) foram **desenhadas na Etapa 3**. As capturas das telas reais estão em `docs/screens/` (leia `LEIA-ME.md` de lá) e aguardam aprovação do dono do projeto.
 
 ## Os mockups são ilustrativos
 
