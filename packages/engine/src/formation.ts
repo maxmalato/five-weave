@@ -37,9 +37,13 @@ export function handSizeFor(rules: RulesData, players: number): number | null {
 }
 
 /**
- * Retalhos na mão de cada assento: o tamanho pelo total de jogadores mais o bônus pela
- * diferença entre a maior linha e a linha do assento (dos dados). `null` se faltar o tamanho
- * para esse total. Exemplo com 4-1-1: a linha de 4 tem diferença 0; as de 1, diferença 3.
+ * Retalhos na mão de cada assento: o tamanho pelo total de jogadores, mais a compensação das
+ * linhas menores (`handCompensation` dos dados). Uma linha grande segura mais retalhos no
+ * conjunto das mãos; a compensação dá a cada assento de uma linha menor uma parte dessa
+ * diferença. `null` se faltar o tamanho para esse total.
+ *
+ * Exemplo com 2-1-1 (mão 6) e compensação 0,67: a linha de 2 segura 12; a de 1, 6. Cada linha
+ * de 1 ganha round(0,67 × 6 ÷ 1) = 4: mão de 10.
  */
 export function handSizesFor(
   rules: RulesData,
@@ -48,11 +52,12 @@ export function handSizesFor(
   const base = handSizeFor(rules, seats.length)
   if (base === null) return null
   const sizeOf = (team: TeamId) => seats.filter((s) => s.team === team).length
-  const largest = Math.max(...seats.map((s) => sizeOf(s.team)))
+  const largestTotal = Math.max(...seats.map((s) => sizeOf(s.team) * base))
   return Object.fromEntries(
     seats.map((seat) => {
-      const gap = largest - sizeOf(seat.team)
-      return [seat.id, base + (rules.handBonusByGap[String(gap)] ?? 0)]
+      const size = sizeOf(seat.team)
+      const bonus = Math.round((rules.handCompensation * (largestTotal - size * base)) / size)
+      return [seat.id, base + bonus]
     }),
   )
 }

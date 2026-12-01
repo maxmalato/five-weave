@@ -16,7 +16,7 @@ export const rulesSchema = z
       scissors: nonNegativeInt,
     }),
     handSizeByPlayers: z.record(z.string().check(z.regex(/^[1-9]\d*$/)), positiveInt),
-    handBonusByGap: z.record(z.string().check(z.regex(/^\d+$/)), nonNegativeInt),
+    handCompensation: z.number().check(z.minimum(0), z.maximum(2)),
     seamsToWin: positiveInt,
     teamSize: z.strictObject({ min: positiveInt, max: positiveInt }),
     teamOrder: z.array(z.enum(TEAMS)).check(z.length(TEAMS.length)),
@@ -34,7 +34,6 @@ export const rulesSchema = z
       }
       const { min, max } = rules.teamSize
       if (min > max) issue('teamSize: min maior que max.')
-      const bonus = (gap: number) => rules.handBonusByGap[String(gap)] ?? 0
       const total = totalPatches(rules.patchCounts)
       // Toda composição possível das 3 linhas (min a max assentos cada) precisa de mão e de
       // retalhos suficientes para distribuir.
@@ -47,11 +46,13 @@ export const rulesSchema = z
               issue(`Falta o tamanho da mão para ${String(players)} assentos.`)
               continue
             }
-            const largest = Math.max(a, b, c)
-            const dealt = [a, b, c].reduce(
-              (sum, size) => sum + size * (handSize + bonus(largest - size)),
-              0,
-            )
+            const largestTotal = Math.max(a, b, c) * handSize
+            const dealt = [a, b, c].reduce((sum, size) => {
+              const bonus = Math.round(
+                (rules.handCompensation * (largestTotal - size * handSize)) / size,
+              )
+              return sum + size * (handSize + bonus)
+            }, 0)
             if (dealt > total) {
               issue(`Retalhos insuficientes para as linhas ${String(a)}-${String(b)}-${String(c)}.`)
             }

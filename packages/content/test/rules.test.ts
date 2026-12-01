@@ -18,8 +18,8 @@ describe('data/rules.json (valores iniciais das regras)', () => {
     expect(validTeams(rules, [5, 1, 1])).toBe(false)
   })
 
-  it('sem bônus de mão por diferença de tamanho entre linhas (valor inicial)', () => {
-    expect(rules.handBonusByGap).toEqual({ '0': 0, '1': 0, '2': 0, '3': 0 })
+  it('sem compensação de mão para linhas menores (valor inicial)', () => {
+    expect(rules.handCompensation).toBe(0)
   })
 
   it('1 costura para vencer', () => {
@@ -77,14 +77,13 @@ describe('rulesSchema', () => {
     expect(bad((c) => (c['teamOrder'] = ['plum', 'ivory']))).toThrow(/Dados inválidos/)
   })
 
-  it('aceita bônus grande para a linha bem menor quando a conta fecha em toda composição', () => {
-    expect(bad((c) => (c['handBonusByGap'] = { '3': 8 }))).not.toThrow()
+  it('aceita compensação que fecha a conta em toda composição', () => {
+    expect(bad((c) => (c['handCompensation'] = 0.7))).not.toThrow()
   })
 
-  it('recusa bônus que faz faltar retalho em alguma composição', () => {
-    expect(bad((c) => (c['handBonusByGap'] = { '0': 6 }))).toThrow(
-      /insuficientes para as linhas 4-4-4/,
-    )
+  it('recusa compensação negativa ou exagerada', () => {
+    expect(bad((c) => (c['handCompensation'] = -1))).toThrow(/Dados inválidos/)
+    expect(bad((c) => (c['handCompensation'] = 3))).toThrow(/Dados inválidos/)
   })
 
   it('recusa seamsToWin zero', () => {

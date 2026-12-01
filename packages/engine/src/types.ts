@@ -52,11 +52,11 @@ export interface RulesData {
   /** Chave = total de assentos (como texto, por ser JSON). */
   readonly handSizeByPlayers: Readonly<Record<string, number>>
   /**
-   * Retalhos a mais na mão conforme quantos assentos a linha do assento tem A MENOS que a
-   * maior linha da partida (chave "0" a "3"), para equilibrar linhas de tamanhos diferentes
-   * (regras, seção 11, item 19). Sem chave = 0.
+   * Compensação de mão para linhas menores (regras, seção 11, item 19). Cada assento ganha
+   * `round(handCompensation × (retalhos da maior linha − retalhos da sua linha) ÷ assentos da
+   * sua linha)` retalhos a mais, contando as mãos sem bônus. 0 = sem compensação.
    */
-  readonly handBonusByGap: Readonly<Record<string, number>>
+  readonly handCompensation: number
   /** Costuras para vencer (1). */
   readonly seamsToWin: number
   /** Assentos por linha (1 a 4). */

@@ -49,18 +49,19 @@ describe('newGame', () => {
     expect(all.sort((x, y) => x - y)).toEqual(allPatchIds(RULES.patchCounts))
   })
 
-  it('dá retalhos a mais às linhas menores que a maior, conforme os dados', () => {
-    const rules = { ...RULES, handBonusByGap: { '2': 1, '3': 2 } }
+  it('compensa a mão das linhas menores, conforme os dados', () => {
+    const rules = { ...RULES, handCompensation: 0.5 }
     const result = newGame({ seats: makeSeats([4, 2, 1]), rugId: RUG.id }, { rules, rug: RUG }, 1)
     if (!result.ok) throw new Error(result.reason)
-    // 7 jogadores: mão 4; a linha de 2 tem 2 a menos (ganha 1); a de 1 tem 3 a menos (ganha 2).
+    // 7 jogadores: mão 4. Retalhos por linha: 16, 8 e 4.
+    // Linha de 2: round(0,5 × 8 ÷ 2) = 2 → 6. Linha de 1: round(0,5 × 12 ÷ 1) = 6 → 10.
     const bySeat = (team: string) =>
       result.state.config.seats
         .filter((s) => s.team === team)
         .map((s) => result.state.hands[s.id]?.length)
     expect(bySeat('plum')).toEqual([4, 4, 4, 4])
-    expect(bySeat('ivory')).toEqual([5, 5])
-    expect(bySeat('graphite')).toEqual([6])
+    expect(bySeat('ivory')).toEqual([6, 6])
+    expect(bySeat('graphite')).toEqual([10])
   })
 
   it('usa os dados para mão, costuras e linhas', () => {
