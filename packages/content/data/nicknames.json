@@ -237,6 +237,62 @@
         "f": "Forte"
       },
       "en": "Strong"
+    },
+    {
+      "pt": {
+        "m": "Doce",
+        "f": "Doce"
+      },
+      "en": "Sweet"
+    },
+    {
+      "pt": {
+        "m": "Fofo",
+        "f": "Fofa"
+      },
+      "en": "Fluffy"
+    },
+    {
+      "pt": {
+        "m": "Ativo",
+        "f": "Ativa"
+      },
+      "en": "Active"
+    },
+    {
+      "pt": {
+        "m": "Livre",
+        "f": "Livre"
+      },
+      "en": "Free"
+    },
+    {
+      "pt": {
+        "m": "Firme",
+        "f": "Firme"
+      },
+      "en": "Steady"
+    },
+    {
+      "pt": {
+        "m": "Nobre",
+        "f": "Nobre"
+      },
+      "en": "Noble"
+    },
+    {
+      "pt": {
+        "m": "Lindo",
+        "f": "Linda"
+      },
+      "en": "Lovely"
+    },
+    {
+      "pt": {
+        "m": "Bravo",
+        "f": "Brava"
+      },
+      "en": "Daring"
     }
   ],
   "animals": [
@@ -439,6 +495,76 @@
       "pt": "Lagosta",
       "gender": "f",
       "en": "Lobster"
+    },
+    {
+      "pt": "Foca",
+      "gender": "f",
+      "en": "Seal"
+    },
+    {
+      "pt": "Sapo",
+      "gender": "m",
+      "en": "Frog"
+    },
+    {
+      "pt": "Cisne",
+      "gender": "m",
+      "en": "Swan"
+    },
+    {
+      "pt": "Puma",
+      "gender": "m",
+      "en": "Puma"
+    },
+    {
+      "pt": "Corvo",
+      "gender": "m",
+      "en": "Raven"
+    },
+    {
+      "pt": "Galo",
+      "gender": "m",
+      "en": "Rooster"
+    },
+    {
+      "pt": "Grilo",
+      "gender": "m",
+      "en": "Cricket"
+    },
+    {
+      "pt": "Ganso",
+      "gender": "m",
+      "en": "Goose"
+    },
+    {
+      "pt": "Kiwi",
+      "gender": "m",
+      "en": "Kiwi"
+    },
+    {
+      "pt": "Lince",
+      "gender": "m",
+      "en": "Lynx"
+    },
+    {
+      "pt": "Tigre",
+      "gender": "m",
+      "en": "Tiger"
+    },
+    {
+      "pt": "Leão",
+      "gender": "m",
+      "en": "Lion"
+    },
+    {
+      "pt": "Cabra",
+      "gender": "f",
+      "en": "Goat"
+    },
+    {
+      "pt": "Rena",
+      "gender": "f",
+      "en": "Reindeer"
     }
   ]
 }

@@ -43,6 +43,11 @@ const ptBR = {
   lobbyHostNote:
     'Quem criou a mesa monta as linhas e começa pelo celular. A mesa não precisa de toque nem de teclado.',
   lobbyBigHands: 'Linhas menores recebem mais retalhos na mão, para o jogo ficar justo.',
+  lobbyStart: 'Começar a partida',
+  lobbyWaiting: 'Esperando {n} pessoa(s) entrar pelo celular.',
+  lobbyAddBot: 'Adicionar bot',
+  lobbyMove: 'Mudar {name} para a {team}',
+  lobbyRemove: 'Tirar {name}',
 
   // Mesa em jogo
   nowPlays: 'AGORA JOGA',
@@ -103,6 +108,8 @@ const ptBR = {
   joinReroll: 'Sortear outro',
   joinHandHint: 'Este celular é a sua mão. Seus retalhos aparecem só aqui e ninguém mais vê.',
   joinFound: 'Mesa encontrada. {n} pessoas já entraram.',
+  joinFoundOne: 'Mesa encontrada. 1 pessoa já entrou.',
+  joinFoundFirst: 'Mesa encontrada. Você é a primeira pessoa.',
   joinButton: 'Entrar na mesa',
 
   // Celular: minha vez
@@ -150,7 +157,9 @@ const ptBR = {
   regionBottomRight: 'Embaixo, à direita',
   regionRange: 'colunas {cols} · linhas {rows}',
   regionFree: '{n} casas livres',
+  regionFreeOne: '1 casa livre',
   regionTargets: '{n} botões para cortar',
+  regionTargetOne: '1 botão para cortar',
   regionNone: 'Nada aqui',
   chosenCell: 'ESCOLHIDA',
   chosenCellText: 'Casa {cell} · coluna {col}, linha {row}',
@@ -237,6 +246,11 @@ const en: Messages = {
   lobbyHostNote:
     'The host sets up the teams and starts on their phone. The table needs no touch or keyboard.',
   lobbyBigHands: 'Smaller teams get more patches in hand, to keep the game fair.',
+  lobbyStart: 'Start the game',
+  lobbyWaiting: 'Waiting for {n} person(s) to join on their phone.',
+  lobbyAddBot: 'Add a bot',
+  lobbyMove: 'Move {name} to the {team}',
+  lobbyRemove: 'Remove {name}',
 
   nowPlays: 'NOW PLAYING',
   teamsTitle: 'TEAMS · FIRST TO MAKE 1 SEAM WINS',
@@ -294,6 +308,8 @@ const en: Messages = {
   joinHandHint:
     'This phone is your hand. Your patches only show up here, and nobody else sees them.',
   joinFound: 'Table found. {n} people have joined.',
+  joinFoundOne: 'Table found. 1 person has joined.',
+  joinFoundFirst: 'Table found. You are the first one.',
   joinButton: 'Join the table',
 
   yourTurn: 'Your turn, {name}',
@@ -338,7 +354,9 @@ const en: Messages = {
   regionBottomRight: 'Bottom right',
   regionRange: 'columns {cols} · rows {rows}',
   regionFree: '{n} free cells',
+  regionFreeOne: '1 free cell',
   regionTargets: '{n} buttons to cut',
+  regionTargetOne: '1 button to cut',
   regionNone: 'Nothing here',
   chosenCell: 'PICKED',
   chosenCellText: 'Cell {cell} · column {col}, row {row}',
