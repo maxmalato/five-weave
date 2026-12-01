@@ -10,7 +10,7 @@
   },
   "scripts": {
     "test": "vitest run",
-    "lint": "eslint . && prettier --check . && node scripts/check-app-name.mjs",
+    "lint": "eslint . && prettier --check . && node scripts/check-app-name.mjs && node scripts/check-tv-css.mjs",
     "format": "prettier --write .",
     "typecheck": "tsc --noEmit -p tsconfig.json && pnpm -r typecheck",
     "build": "pnpm -r build",

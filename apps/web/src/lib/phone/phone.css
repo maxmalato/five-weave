@@ -1,0 +1,84 @@
+/* Estilos comuns das telas do celular (importados por PhoneScreen). */
+.phone-screen {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  min-height: 100%;
+  padding: 24px 20px;
+  background: #1e2a33;
+  color: #f4ebdd;
+}
+
+.phone-screen h1 {
+  margin: 0;
+  font-family: 'Fredoka', sans-serif;
+  font-weight: 600;
+  font-size: 28px;
+  line-height: 1.1;
+}
+
+.phone-screen .sub {
+  font-size: 16px;
+  color: #b8c4cc;
+}
+
+.phone-screen .kicker {
+  font-size: 14px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  color: #b8c4cc;
+}
+
+.phone-screen .box {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 14px 16px;
+  border-radius: 16px;
+  background: #2a3945;
+}
+
+.phone-screen .box strong {
+  font-size: 18px;
+}
+
+.phone-screen .spacer {
+  flex: 1;
+}
+
+.phone-screen .btn {
+  min-height: 56px;
+  padding: 10px 18px;
+  border-radius: 18px;
+  border: 2px solid #5e7280;
+  background: transparent;
+  font-weight: 800;
+  font-size: 17px;
+  cursor: pointer;
+}
+
+.phone-screen .btn.primary {
+  min-height: 64px;
+  border: 0;
+  background: #e8b04a;
+  color: #1e2a33;
+  font-family: 'Fredoka', sans-serif;
+  font-weight: 600;
+  font-size: 21px;
+  outline: 3px solid #f4ebdd;
+  outline-offset: 3px;
+}
+
+.phone-screen .btn:disabled {
+  opacity: 0.5;
+  outline: none;
+  cursor: not-allowed;
+}
+
+.phone-screen .note {
+  margin: 0;
+  font-size: 14px;
+  text-align: center;
+  color: #b8c4cc;
+}

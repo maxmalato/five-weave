@@ -6,14 +6,20 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "vite build",
+    "build": "vite build && node ../../scripts/check-tv-css.mjs",
     "preview": "vite preview",
     "test": "vitest run",
     "typecheck": "svelte-check --tsconfig ./tsconfig.json --fail-on-warnings",
     "e2e": "playwright test"
   },
   "dependencies": {
-    "@five-weave/content": "workspace:*"
+    "@five-weave/bots": "workspace:*",
+    "@five-weave/content": "workspace:*",
+    "@five-weave/engine": "workspace:*",
+    "@five-weave/kit": "workspace:*",
+    "@fontsource/fredoka": "catalog:",
+    "@fontsource/nunito": "catalog:",
+    "qrcode-generator": "catalog:"
   },
   "devDependencies": {
     "@axe-core/playwright": "catalog:",

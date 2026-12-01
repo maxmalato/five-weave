@@ -1,43 +1,23 @@
 <script lang="ts">
-  import { messages, type Locale } from '@five-weave/content'
+  import { appName, type Locale } from '@five-weave/content'
+  import Home from './lib/Home.svelte'
+  import { I18n, provideI18n } from './lib/i18n.svelte.ts'
 
-  // Página provisória da Etapa 0. As telas do jogo só começam na Etapa 3.
-  const { locale }: { locale: Locale } = $props()
-  const t = $derived(messages[locale])
+  // Tela inicial. Mesa e celular ligados ao servidor chegam na Etapa 4.
+  const props: { locale: Locale } = $props()
+  // O idioma inicial vem do aparelho; depois, a troca é feita no próprio I18n.
+  const initialLocale = () => props.locale
+  const i18n = provideI18n(new I18n(initialLocale()))
+
+  $effect(() => {
+    document.documentElement.lang = i18n.locale
+    document.title = appName
+  })
 </script>
 
-<main>
-  <h1>{t.appName}</h1>
-  <p>{t.tagline}</p>
-  <p class="note">{t.underConstruction}</p>
-</main>
-
-<style>
-  /* Tokens da spec, seção 10.1. Sem `gap` em flexbox nem `inset` (navegadores de Smart TV). */
-  :global(html),
-  :global(body) {
-    margin: 0;
-    min-height: 100%;
-    background: #1e2a33;
-    color: #f4ebdd;
-    font-family: system-ui, sans-serif;
-    font-size: 18px;
-    line-height: 1.5;
-  }
-
-  main {
-    max-width: 40rem;
-    margin: 0 auto;
-    padding: 3rem 1.5rem;
-  }
-
-  h1 {
-    margin: 0 0 1rem;
-    font-size: 2.5rem;
-    line-height: 1.2;
-  }
-
-  .note {
-    color: #dce3e8;
-  }
-</style>
+<Home
+  {appName}
+  screen={typeof window === 'undefined' ? { width: 0, height: 0 } : window.screen}
+  onCreate={() => undefined}
+  onJoin={() => undefined}
+/>
