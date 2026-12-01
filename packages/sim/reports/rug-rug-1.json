@@ -1,0 +1,155 @@
+{
+  "rug": {
+    "id": "rug-1",
+    "seed": 20261201
+  },
+  "hard": [],
+  "metrics": {
+    "closePairs": 0,
+    "neighborSymbolPairs": 0,
+    "windowsSymbolExcess": 0,
+    "windowsHueExcess": 0,
+    "sameQuadrantPairs": 0,
+    "quadrantMixDeviation": 0
+  },
+  "balance": [
+    {
+      "scenario": {
+        "id": "ideal-1-1-1",
+        "sizes": [
+          1,
+          1,
+          1
+        ],
+        "lineup": {
+          "kind": "all",
+          "policy": "ideal"
+        }
+      },
+      "games": 10000,
+      "winRate": {
+        "plum": 0.3174,
+        "ivory": 0.3219,
+        "graphite": 0.3085
+      },
+      "drawRate": 0.0522,
+      "unfinishedRate": 0,
+      "firstTeamWinRate": 0.3252,
+      "heroWinRate": null,
+      "plays": {
+        "median": 50,
+        "p10": 25,
+        "p90": 86
+      },
+      "needlesPerGame": 2.77,
+      "cutsPerGame": 2.404,
+      "swapsPerGame": 2.53,
+      "skipsPerGame": 0.292,
+      "deadTurnRate": {
+        "early": 0.0107,
+        "mid": 0.0106,
+        "late": 0.2394
+      },
+      "quadrantShare": [
+        0.2743,
+        0.2507,
+        0.2429,
+        0.2321
+      ],
+      "drawFinalButtonsMedian": 96,
+      "drawRateAfterLongestRun": 0.049
+    },
+    {
+      "scenario": {
+        "id": "ideal-2-2-2",
+        "sizes": [
+          2,
+          2,
+          2
+        ],
+        "lineup": {
+          "kind": "all",
+          "policy": "ideal"
+        }
+      },
+      "games": 10000,
+      "winRate": {
+        "plum": 0.3199,
+        "ivory": 0.3223,
+        "graphite": 0.3279
+      },
+      "drawRate": 0.0299,
+      "unfinishedRate": 0,
+      "firstTeamWinRate": 0.326,
+      "heroWinRate": null,
+      "plays": {
+        "median": 45,
+        "p10": 22,
+        "p90": 80
+      },
+      "needlesPerGame": 2.965,
+      "cutsPerGame": 2.615,
+      "swapsPerGame": 3.089,
+      "skipsPerGame": 0.458,
+      "deadTurnRate": {
+        "early": 0.0101,
+        "mid": 0.0138,
+        "late": 0.3799
+      },
+      "quadrantShare": [
+        0.2639,
+        0.2538,
+        0.2504,
+        0.2319
+      ],
+      "drawFinalButtonsMedian": 96,
+      "drawRateAfterLongestRun": 0.0283
+    },
+    {
+      "scenario": {
+        "id": "ideal-4-4-4",
+        "sizes": [
+          4,
+          4,
+          4
+        ],
+        "lineup": {
+          "kind": "all",
+          "policy": "ideal"
+        }
+      },
+      "games": 10000,
+      "winRate": {
+        "plum": 0.323,
+        "ivory": 0.3258,
+        "graphite": 0.3347
+      },
+      "drawRate": 0.0165,
+      "unfinishedRate": 0,
+      "firstTeamWinRate": 0.3441,
+      "heroWinRate": null,
+      "plays": {
+        "median": 45,
+        "p10": 23,
+        "p90": 77
+      },
+      "needlesPerGame": 2.962,
+      "cutsPerGame": 2.573,
+      "swapsPerGame": 2.846,
+      "skipsPerGame": 0.697,
+      "deadTurnRate": {
+        "early": 0.0067,
+        "mid": 0.0146,
+        "late": 0.3621
+      },
+      "quadrantShare": [
+        0.261,
+        0.255,
+        0.2537,
+        0.2303
+      ],
+      "drawFinalButtonsMedian": 96,
+      "drawRateAfterLongestRun": 0.0156
+    }
+  ]
+}

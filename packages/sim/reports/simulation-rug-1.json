@@ -1,0 +1,1495 @@
+{
+  "meta": {
+    "rugId": "rug-1",
+    "rugSeed": 20261201,
+    "gamesPerScenario": 10000,
+    "baseSeed": 1,
+    "rulesFile": "packages/content/data/rules.json",
+    "botsFile": "packages/content/data/bots.json"
+  },
+  "summaries": [
+    {
+      "scenario": {
+        "id": "ideal-1-1-1",
+        "sizes": [
+          1,
+          1,
+          1
+        ],
+        "lineup": {
+          "kind": "all",
+          "policy": "ideal"
+        }
+      },
+      "games": 10000,
+      "winRate": {
+        "plum": 0.3174,
+        "ivory": 0.3219,
+        "graphite": 0.3085
+      },
+      "drawRate": 0.0522,
+      "unfinishedRate": 0,
+      "firstTeamWinRate": 0.3252,
+      "heroWinRate": null,
+      "plays": {
+        "median": 50,
+        "p10": 25,
+        "p90": 86
+      },
+      "needlesPerGame": 2.77,
+      "cutsPerGame": 2.404,
+      "swapsPerGame": 2.53,
+      "skipsPerGame": 0.292,
+      "deadTurnRate": {
+        "early": 0.0107,
+        "mid": 0.0106,
+        "late": 0.2394
+      },
+      "quadrantShare": [
+        0.2743,
+        0.2507,
+        0.2429,
+        0.2321
+      ],
+      "drawFinalButtonsMedian": 96,
+      "drawRateAfterLongestRun": 0.049
+    },
+    {
+      "scenario": {
+        "id": "ideal-2-1-1",
+        "sizes": [
+          2,
+          1,
+          1
+        ],
+        "lineup": {
+          "kind": "all",
+          "policy": "ideal"
+        }
+      },
+      "games": 10000,
+      "winRate": {
+        "plum": 0.332,
+        "ivory": 0.3175,
+        "graphite": 0.3196
+      },
+      "drawRate": 0.0309,
+      "unfinishedRate": 0,
+      "firstTeamWinRate": 0.3284,
+      "heroWinRate": null,
+      "plays": {
+        "median": 41,
+        "p10": 19,
+        "p90": 76
+      },
+      "needlesPerGame": 3.003,
+      "cutsPerGame": 2.555,
+      "swapsPerGame": 3.31,
+      "skipsPerGame": 0.307,
+      "deadTurnRate": {
+        "early": 0.0161,
+        "mid": 0.0155,
+        "late": 0.4588
+      },
+      "quadrantShare": [
+        0.2671,
+        0.2574,
+        0.2493,
+        0.2262
+      ],
+      "drawFinalButtonsMedian": 96,
+      "drawRateAfterLongestRun": 0.0291
+    },
+    {
+      "scenario": {
+        "id": "ideal-2-2-1",
+        "sizes": [
+          2,
+          2,
+          1
+        ],
+        "lineup": {
+          "kind": "all",
+          "policy": "ideal"
+        }
+      },
+      "games": 10000,
+      "winRate": {
+        "plum": 0.3301,
+        "ivory": 0.3405,
+        "graphite": 0.2973
+      },
+      "drawRate": 0.0321,
+      "unfinishedRate": 0,
+      "firstTeamWinRate": 0.3344,
+      "heroWinRate": null,
+      "plays": {
+        "median": 45,
+        "p10": 22,
+        "p90": 79
+      },
+      "needlesPerGame": 2.919,
+      "cutsPerGame": 2.547,
+      "swapsPerGame": 3.009,
+      "skipsPerGame": 0.428,
+      "deadTurnRate": {
+        "early": 0.0112,
+        "mid": 0.0138,
+        "late": 0.3702
+      },
+      "quadrantShare": [
+        0.2626,
+        0.2516,
+        0.2519,
+        0.2339
+      ],
+      "drawFinalButtonsMedian": 96,
+      "drawRateAfterLongestRun": 0.0304
+    },
+    {
+      "scenario": {
+        "id": "ideal-2-2-2",
+        "sizes": [
+          2,
+          2,
+          2
+        ],
+        "lineup": {
+          "kind": "all",
+          "policy": "ideal"
+        }
+      },
+      "games": 10000,
+      "winRate": {
+        "plum": 0.3199,
+        "ivory": 0.3223,
+        "graphite": 0.3279
+      },
+      "drawRate": 0.0299,
+      "unfinishedRate": 0,
+      "firstTeamWinRate": 0.326,
+      "heroWinRate": null,
+      "plays": {
+        "median": 45,
+        "p10": 22,
+        "p90": 80
+      },
+      "needlesPerGame": 2.965,
+      "cutsPerGame": 2.615,
+      "swapsPerGame": 3.089,
+      "skipsPerGame": 0.458,
+      "deadTurnRate": {
+        "early": 0.0101,
+        "mid": 0.0138,
+        "late": 0.3799
+      },
+      "quadrantShare": [
+        0.2639,
+        0.2538,
+        0.2504,
+        0.2319
+      ],
+      "drawFinalButtonsMedian": 96,
+      "drawRateAfterLongestRun": 0.0283
+    },
+    {
+      "scenario": {
+        "id": "ideal-3-1-1",
+        "sizes": [
+          3,
+          1,
+          1
+        ],
+        "lineup": {
+          "kind": "all",
+          "policy": "ideal"
+        }
+      },
+      "games": 10000,
+      "winRate": {
+        "plum": 0.3408,
+        "ivory": 0.3229,
+        "graphite": 0.3115
+      },
+      "drawRate": 0.0248,
+      "unfinishedRate": 0,
+      "firstTeamWinRate": 0.34,
+      "heroWinRate": null,
+      "plays": {
+        "median": 40,
+        "p10": 18,
+        "p90": 74
+      },
+      "needlesPerGame": 3.119,
+      "cutsPerGame": 2.627,
+      "swapsPerGame": 3.68,
+      "skipsPerGame": 0.419,
+      "deadTurnRate": {
+        "early": 0.0167,
+        "mid": 0.0185,
+        "late": 0.5422
+      },
+      "quadrantShare": [
+        0.2628,
+        0.264,
+        0.2431,
+        0.2301
+      ],
+      "drawFinalButtonsMedian": 96,
+      "drawRateAfterLongestRun": 0.0237
+    },
+    {
+      "scenario": {
+        "id": "ideal-3-2-1",
+        "sizes": [
+          3,
+          2,
+          1
+        ],
+        "lineup": {
+          "kind": "all",
+          "policy": "ideal"
+        }
+      },
+      "games": 10000,
+      "winRate": {
+        "plum": 0.3199,
+        "ivory": 0.3512,
+        "graphite": 0.3096
+      },
+      "drawRate": 0.0193,
+      "unfinishedRate": 0,
+      "firstTeamWinRate": 0.3353,
+      "heroWinRate": null,
+      "plays": {
+        "median": 39,
+        "p10": 18,
+        "p90": 71
+      },
+      "needlesPerGame": 3.13,
+      "cutsPerGame": 2.647,
+      "swapsPerGame": 3.351,
+      "skipsPerGame": 0.371,
+      "deadTurnRate": {
+        "early": 0.0149,
+        "mid": 0.0196,
+        "late": 0.5572
+      },
+      "quadrantShare": [
+        0.2589,
+        0.2595,
+        0.2526,
+        0.2291
+      ],
+      "drawFinalButtonsMedian": 96,
+      "drawRateAfterLongestRun": 0.0185
+    },
+    {
+      "scenario": {
+        "id": "ideal-3-3-1",
+        "sizes": [
+          3,
+          3,
+          1
+        ],
+        "lineup": {
+          "kind": "all",
+          "policy": "ideal"
+        }
+      },
+      "games": 10000,
+      "winRate": {
+        "plum": 0.3184,
+        "ivory": 0.3292,
+        "graphite": 0.3296
+      },
+      "drawRate": 0.0228,
+      "unfinishedRate": 0,
+      "firstTeamWinRate": 0.3408,
+      "heroWinRate": null,
+      "plays": {
+        "median": 43,
+        "p10": 21,
+        "p90": 77
+      },
+      "needlesPerGame": 2.966,
+      "cutsPerGame": 2.563,
+      "swapsPerGame": 3.155,
+      "skipsPerGame": 0.526,
+      "deadTurnRate": {
+        "early": 0.0112,
+        "mid": 0.0149,
+        "late": 0.4188
+      },
+      "quadrantShare": [
+        0.2613,
+        0.2661,
+        0.2404,
+        0.2323
+      ],
+      "drawFinalButtonsMedian": 96,
+      "drawRateAfterLongestRun": 0.0223
+    },
+    {
+      "scenario": {
+        "id": "ideal-3-3-3",
+        "sizes": [
+          3,
+          3,
+          3
+        ],
+        "lineup": {
+          "kind": "all",
+          "policy": "ideal"
+        }
+      },
+      "games": 10000,
+      "winRate": {
+        "plum": 0.3226,
+        "ivory": 0.3289,
+        "graphite": 0.3275
+      },
+      "drawRate": 0.021,
+      "unfinishedRate": 0,
+      "firstTeamWinRate": 0.3329,
+      "heroWinRate": null,
+      "plays": {
+        "median": 43,
+        "p10": 21,
+        "p90": 75
+      },
+      "needlesPerGame": 3.011,
+      "cutsPerGame": 2.631,
+      "swapsPerGame": 2.968,
+      "skipsPerGame": 0.556,
+      "deadTurnRate": {
+        "early": 0.0087,
+        "mid": 0.0155,
+        "late": 0.4145
+      },
+      "quadrantShare": [
+        0.2599,
+        0.2502,
+        0.2584,
+        0.2315
+      ],
+      "drawFinalButtonsMedian": 96,
+      "drawRateAfterLongestRun": 0.0207
+    },
+    {
+      "scenario": {
+        "id": "ideal-4-1-1",
+        "sizes": [
+          4,
+          1,
+          1
+        ],
+        "lineup": {
+          "kind": "all",
+          "policy": "ideal"
+        }
+      },
+      "games": 10000,
+      "winRate": {
+        "plum": 0.3006,
+        "ivory": 0.348,
+        "graphite": 0.3369
+      },
+      "drawRate": 0.0145,
+      "unfinishedRate": 0,
+      "firstTeamWinRate": 0.3372,
+      "heroWinRate": null,
+      "plays": {
+        "median": 37,
+        "p10": 17,
+        "p90": 70
+      },
+      "needlesPerGame": 3.388,
+      "cutsPerGame": 2.783,
+      "swapsPerGame": 4.097,
+      "skipsPerGame": 0.403,
+      "deadTurnRate": {
+        "early": 0.0203,
+        "mid": 0.0268,
+        "late": 0.7199
+      },
+      "quadrantShare": [
+        0.2613,
+        0.2479,
+        0.2526,
+        0.2382
+      ],
+      "drawFinalButtonsMedian": 96,
+      "drawRateAfterLongestRun": 0.0138
+    },
+    {
+      "scenario": {
+        "id": "ideal-4-2-1",
+        "sizes": [
+          4,
+          2,
+          1
+        ],
+        "lineup": {
+          "kind": "all",
+          "policy": "ideal"
+        }
+      },
+      "games": 10000,
+      "winRate": {
+        "plum": 0.3199,
+        "ivory": 0.3191,
+        "graphite": 0.345
+      },
+      "drawRate": 0.016,
+      "unfinishedRate": 0,
+      "firstTeamWinRate": 0.3368,
+      "heroWinRate": null,
+      "plays": {
+        "median": 40,
+        "p10": 19,
+        "p90": 74
+      },
+      "needlesPerGame": 3.103,
+      "cutsPerGame": 2.629,
+      "swapsPerGame": 3.435,
+      "skipsPerGame": 0.501,
+      "deadTurnRate": {
+        "early": 0.0134,
+        "mid": 0.0182,
+        "late": 0.5233
+      },
+      "quadrantShare": [
+        0.2608,
+        0.2572,
+        0.2546,
+        0.2275
+      ],
+      "drawFinalButtonsMedian": 96,
+      "drawRateAfterLongestRun": 0.0153
+    },
+    {
+      "scenario": {
+        "id": "ideal-4-2-2",
+        "sizes": [
+          4,
+          2,
+          2
+        ],
+        "lineup": {
+          "kind": "all",
+          "policy": "ideal"
+        }
+      },
+      "games": 10000,
+      "winRate": {
+        "plum": 0.3386,
+        "ivory": 0.324,
+        "graphite": 0.3226
+      },
+      "drawRate": 0.0148,
+      "unfinishedRate": 0,
+      "firstTeamWinRate": 0.3413,
+      "heroWinRate": null,
+      "plays": {
+        "median": 41,
+        "p10": 20,
+        "p90": 73
+      },
+      "needlesPerGame": 3.111,
+      "cutsPerGame": 2.67,
+      "swapsPerGame": 3.263,
+      "skipsPerGame": 0.502,
+      "deadTurnRate": {
+        "early": 0.0112,
+        "mid": 0.0183,
+        "late": 0.5101
+      },
+      "quadrantShare": [
+        0.2575,
+        0.2531,
+        0.2567,
+        0.2327
+      ],
+      "drawFinalButtonsMedian": 96,
+      "drawRateAfterLongestRun": 0.0144
+    },
+    {
+      "scenario": {
+        "id": "ideal-4-4-1",
+        "sizes": [
+          4,
+          4,
+          1
+        ],
+        "lineup": {
+          "kind": "all",
+          "policy": "ideal"
+        }
+      },
+      "games": 10000,
+      "winRate": {
+        "plum": 0.3156,
+        "ivory": 0.3177,
+        "graphite": 0.3529
+      },
+      "drawRate": 0.0138,
+      "unfinishedRate": 0,
+      "firstTeamWinRate": 0.3464,
+      "heroWinRate": null,
+      "plays": {
+        "median": 40,
+        "p10": 19,
+        "p90": 72
+      },
+      "needlesPerGame": 3.157,
+      "cutsPerGame": 2.646,
+      "swapsPerGame": 3.353,
+      "skipsPerGame": 0.542,
+      "deadTurnRate": {
+        "early": 0.0126,
+        "mid": 0.0189,
+        "late": 0.5379
+      },
+      "quadrantShare": [
+        0.2537,
+        0.2593,
+        0.2486,
+        0.2384
+      ],
+      "drawFinalButtonsMedian": 96,
+      "drawRateAfterLongestRun": 0.0131
+    },
+    {
+      "scenario": {
+        "id": "ideal-4-4-4",
+        "sizes": [
+          4,
+          4,
+          4
+        ],
+        "lineup": {
+          "kind": "all",
+          "policy": "ideal"
+        }
+      },
+      "games": 10000,
+      "winRate": {
+        "plum": 0.323,
+        "ivory": 0.3258,
+        "graphite": 0.3347
+      },
+      "drawRate": 0.0165,
+      "unfinishedRate": 0,
+      "firstTeamWinRate": 0.3441,
+      "heroWinRate": null,
+      "plays": {
+        "median": 45,
+        "p10": 23,
+        "p90": 77
+      },
+      "needlesPerGame": 2.962,
+      "cutsPerGame": 2.573,
+      "swapsPerGame": 2.846,
+      "skipsPerGame": 0.697,
+      "deadTurnRate": {
+        "early": 0.0067,
+        "mid": 0.0146,
+        "late": 0.3621
+      },
+      "quadrantShare": [
+        0.261,
+        0.255,
+        0.2537,
+        0.2303
+      ],
+      "drawFinalButtonsMedian": 96,
+      "drawRateAfterLongestRun": 0.0156
+    },
+    {
+      "scenario": {
+        "id": "skill-1-1-1",
+        "sizes": [
+          1,
+          1,
+          1
+        ],
+        "lineup": {
+          "kind": "hero",
+          "hero": "ideal",
+          "rest": "random"
+        }
+      },
+      "games": 10000,
+      "winRate": {
+        "plum": 0.3249,
+        "ivory": 0.3235,
+        "graphite": 0.3236
+      },
+      "drawRate": 0.028,
+      "unfinishedRate": 0,
+      "firstTeamWinRate": 0.3231,
+      "heroWinRate": 0.8862,
+      "plays": {
+        "median": 53,
+        "p10": 26,
+        "p90": 85
+      },
+      "needlesPerGame": 2.872,
+      "cutsPerGame": 2.409,
+      "swapsPerGame": 2.453,
+      "skipsPerGame": 0.187,
+      "deadTurnRate": {
+        "early": 0.0131,
+        "mid": 0.0185,
+        "late": 0.1865
+      },
+      "quadrantShare": [
+        0.256,
+        0.2597,
+        0.2645,
+        0.2197
+      ],
+      "drawFinalButtonsMedian": 95,
+      "drawRateAfterLongestRun": 0.0261
+    },
+    {
+      "scenario": {
+        "id": "casual-1-1-1",
+        "sizes": [
+          1,
+          1,
+          1
+        ],
+        "lineup": {
+          "kind": "all",
+          "policy": "casual"
+        }
+      },
+      "games": 10000,
+      "winRate": {
+        "plum": 0.3135,
+        "ivory": 0.3312,
+        "graphite": 0.3263
+      },
+      "drawRate": 0.029,
+      "unfinishedRate": 0,
+      "firstTeamWinRate": 0.3332,
+      "heroWinRate": null,
+      "plays": {
+        "median": 48,
+        "p10": 26,
+        "p90": 79
+      },
+      "needlesPerGame": 2.69,
+      "cutsPerGame": 2.306,
+      "swapsPerGame": 1.881,
+      "skipsPerGame": 0.178,
+      "deadTurnRate": {
+        "early": 0.0115,
+        "mid": 0.0131,
+        "late": 0.1965
+      },
+      "quadrantShare": [
+        0.2665,
+        0.2538,
+        0.2533,
+        0.2263
+      ],
+      "drawFinalButtonsMedian": 95,
+      "drawRateAfterLongestRun": 0.0274
+    },
+    {
+      "scenario": {
+        "id": "casual-2-2-2",
+        "sizes": [
+          2,
+          2,
+          2
+        ],
+        "lineup": {
+          "kind": "all",
+          "policy": "casual"
+        }
+      },
+      "games": 10000,
+      "winRate": {
+        "plum": 0.3322,
+        "ivory": 0.3314,
+        "graphite": 0.3242
+      },
+      "drawRate": 0.0122,
+      "unfinishedRate": 0,
+      "firstTeamWinRate": 0.3368,
+      "heroWinRate": null,
+      "plays": {
+        "median": 44,
+        "p10": 23,
+        "p90": 71
+      },
+      "needlesPerGame": 2.848,
+      "cutsPerGame": 2.456,
+      "swapsPerGame": 1.947,
+      "skipsPerGame": 0.217,
+      "deadTurnRate": {
+        "early": 0.0109,
+        "mid": 0.017,
+        "late": 0.3041
+      },
+      "quadrantShare": [
+        0.259,
+        0.2569,
+        0.2547,
+        0.2294
+      ],
+      "drawFinalButtonsMedian": 96,
+      "drawRateAfterLongestRun": 0.0119
+    }
+  ],
+  "checks": [
+    {
+      "target": "vitórias da linha plum",
+      "scenario": "ideal-1-1-1",
+      "value": 0.3174,
+      "expected": "28.0% a 39.0%",
+      "ok": true,
+      "provisional": false
+    },
+    {
+      "target": "vitórias da linha ivory",
+      "scenario": "ideal-1-1-1",
+      "value": 0.3219,
+      "expected": "28.0% a 39.0%",
+      "ok": true,
+      "provisional": false
+    },
+    {
+      "target": "vitórias da linha graphite",
+      "scenario": "ideal-1-1-1",
+      "value": 0.3085,
+      "expected": "28.0% a 39.0%",
+      "ok": true,
+      "provisional": false
+    },
+    {
+      "target": "vitórias da linha que começa",
+      "scenario": "ideal-1-1-1",
+      "value": 0.3252,
+      "expected": "28.0% a 39.0%",
+      "ok": true,
+      "provisional": false
+    },
+    {
+      "target": "empates",
+      "scenario": "ideal-1-1-1",
+      "value": 0.0522,
+      "expected": "até 0.5%",
+      "ok": false,
+      "provisional": true
+    },
+    {
+      "target": "Tesouras por partida",
+      "scenario": "ideal-1-1-1",
+      "value": 2.404,
+      "expected": "pelo menos 0.334",
+      "ok": true,
+      "provisional": false
+    },
+    {
+      "target": "maior fatia de costuras num quadrante",
+      "scenario": "ideal-1-1-1",
+      "value": 0.2743,
+      "expected": "até 35.0%",
+      "ok": true,
+      "provisional": false
+    },
+    {
+      "target": "mediana de jogadas",
+      "scenario": "ideal-1-1-1",
+      "value": 50,
+      "expected": "25 a 70",
+      "ok": true,
+      "provisional": false
+    },
+    {
+      "target": "vitórias da linha plum",
+      "scenario": "ideal-2-1-1",
+      "value": 0.332,
+      "expected": "28.0% a 39.0%",
+      "ok": true,
+      "provisional": true
+    },
+    {
+      "target": "vitórias da linha ivory",
+      "scenario": "ideal-2-1-1",
+      "value": 0.3175,
+      "expected": "28.0% a 39.0%",
+      "ok": true,
+      "provisional": true
+    },
+    {
+      "target": "vitórias da linha graphite",
+      "scenario": "ideal-2-1-1",
+      "value": 0.3196,
+      "expected": "28.0% a 39.0%",
+      "ok": true,
+      "provisional": true
+    },
+    {
+      "target": "vitórias da linha que começa",
+      "scenario": "ideal-2-1-1",
+      "value": 0.3284,
+      "expected": "28.0% a 39.0%",
+      "ok": true,
+      "provisional": false
+    },
+    {
+      "target": "empates",
+      "scenario": "ideal-2-1-1",
+      "value": 0.0309,
+      "expected": "até 0.5%",
+      "ok": false,
+      "provisional": true
+    },
+    {
+      "target": "Tesouras por partida",
+      "scenario": "ideal-2-1-1",
+      "value": 2.555,
+      "expected": "pelo menos 0.334",
+      "ok": true,
+      "provisional": false
+    },
+    {
+      "target": "maior fatia de costuras num quadrante",
+      "scenario": "ideal-2-1-1",
+      "value": 0.2671,
+      "expected": "até 35.0%",
+      "ok": true,
+      "provisional": false
+    },
+    {
+      "target": "vitórias da linha plum",
+      "scenario": "ideal-2-2-1",
+      "value": 0.3301,
+      "expected": "28.0% a 39.0%",
+      "ok": true,
+      "provisional": true
+    },
+    {
+      "target": "vitórias da linha ivory",
+      "scenario": "ideal-2-2-1",
+      "value": 0.3405,
+      "expected": "28.0% a 39.0%",
+      "ok": true,
+      "provisional": true
+    },
+    {
+      "target": "vitórias da linha graphite",
+      "scenario": "ideal-2-2-1",
+      "value": 0.2973,
+      "expected": "28.0% a 39.0%",
+      "ok": true,
+      "provisional": true
+    },
+    {
+      "target": "vitórias da linha que começa",
+      "scenario": "ideal-2-2-1",
+      "value": 0.3344,
+      "expected": "28.0% a 39.0%",
+      "ok": true,
+      "provisional": false
+    },
+    {
+      "target": "empates",
+      "scenario": "ideal-2-2-1",
+      "value": 0.0321,
+      "expected": "até 0.5%",
+      "ok": false,
+      "provisional": true
+    },
+    {
+      "target": "Tesouras por partida",
+      "scenario": "ideal-2-2-1",
+      "value": 2.547,
+      "expected": "pelo menos 0.334",
+      "ok": true,
+      "provisional": false
+    },
+    {
+      "target": "maior fatia de costuras num quadrante",
+      "scenario": "ideal-2-2-1",
+      "value": 0.2626,
+      "expected": "até 35.0%",
+      "ok": true,
+      "provisional": false
+    },
+    {
+      "target": "vitórias da linha plum",
+      "scenario": "ideal-2-2-2",
+      "value": 0.3199,
+      "expected": "28.0% a 39.0%",
+      "ok": true,
+      "provisional": false
+    },
+    {
+      "target": "vitórias da linha ivory",
+      "scenario": "ideal-2-2-2",
+      "value": 0.3223,
+      "expected": "28.0% a 39.0%",
+      "ok": true,
+      "provisional": false
+    },
+    {
+      "target": "vitórias da linha graphite",
+      "scenario": "ideal-2-2-2",
+      "value": 0.3279,
+      "expected": "28.0% a 39.0%",
+      "ok": true,
+      "provisional": false
+    },
+    {
+      "target": "vitórias da linha que começa",
+      "scenario": "ideal-2-2-2",
+      "value": 0.326,
+      "expected": "28.0% a 39.0%",
+      "ok": true,
+      "provisional": false
+    },
+    {
+      "target": "empates",
+      "scenario": "ideal-2-2-2",
+      "value": 0.0299,
+      "expected": "até 0.5%",
+      "ok": false,
+      "provisional": true
+    },
+    {
+      "target": "Tesouras por partida",
+      "scenario": "ideal-2-2-2",
+      "value": 2.615,
+      "expected": "pelo menos 0.334",
+      "ok": true,
+      "provisional": false
+    },
+    {
+      "target": "maior fatia de costuras num quadrante",
+      "scenario": "ideal-2-2-2",
+      "value": 0.2639,
+      "expected": "até 35.0%",
+      "ok": true,
+      "provisional": false
+    },
+    {
+      "target": "vitórias da linha plum",
+      "scenario": "ideal-3-1-1",
+      "value": 0.3408,
+      "expected": "28.0% a 39.0%",
+      "ok": true,
+      "provisional": true
+    },
+    {
+      "target": "vitórias da linha ivory",
+      "scenario": "ideal-3-1-1",
+      "value": 0.3229,
+      "expected": "28.0% a 39.0%",
+      "ok": true,
+      "provisional": true
+    },
+    {
+      "target": "vitórias da linha graphite",
+      "scenario": "ideal-3-1-1",
+      "value": 0.3115,
+      "expected": "28.0% a 39.0%",
+      "ok": true,
+      "provisional": true
+    },
+    {
+      "target": "vitórias da linha que começa",
+      "scenario": "ideal-3-1-1",
+      "value": 0.34,
+      "expected": "28.0% a 39.0%",
+      "ok": true,
+      "provisional": false
+    },
+    {
+      "target": "empates",
+      "scenario": "ideal-3-1-1",
+      "value": 0.0248,
+      "expected": "até 0.5%",
+      "ok": false,
+      "provisional": true
+    },
+    {
+      "target": "Tesouras por partida",
+      "scenario": "ideal-3-1-1",
+      "value": 2.627,
+      "expected": "pelo menos 0.334",
+      "ok": true,
+      "provisional": false
+    },
+    {
+      "target": "maior fatia de costuras num quadrante",
+      "scenario": "ideal-3-1-1",
+      "value": 0.264,
+      "expected": "até 35.0%",
+      "ok": true,
+      "provisional": false
+    },
+    {
+      "target": "vitórias da linha plum",
+      "scenario": "ideal-3-2-1",
+      "value": 0.3199,
+      "expected": "28.0% a 39.0%",
+      "ok": true,
+      "provisional": true
+    },
+    {
+      "target": "vitórias da linha ivory",
+      "scenario": "ideal-3-2-1",
+      "value": 0.3512,
+      "expected": "28.0% a 39.0%",
+      "ok": true,
+      "provisional": true
+    },
+    {
+      "target": "vitórias da linha graphite",
+      "scenario": "ideal-3-2-1",
+      "value": 0.3096,
+      "expected": "28.0% a 39.0%",
+      "ok": true,
+      "provisional": true
+    },
+    {
+      "target": "vitórias da linha que começa",
+      "scenario": "ideal-3-2-1",
+      "value": 0.3353,
+      "expected": "28.0% a 39.0%",
+      "ok": true,
+      "provisional": false
+    },
+    {
+      "target": "empates",
+      "scenario": "ideal-3-2-1",
+      "value": 0.0193,
+      "expected": "até 0.5%",
+      "ok": false,
+      "provisional": true
+    },
+    {
+      "target": "Tesouras por partida",
+      "scenario": "ideal-3-2-1",
+      "value": 2.647,
+      "expected": "pelo menos 0.334",
+      "ok": true,
+      "provisional": false
+    },
+    {
+      "target": "maior fatia de costuras num quadrante",
+      "scenario": "ideal-3-2-1",
+      "value": 0.2595,
+      "expected": "até 35.0%",
+      "ok": true,
+      "provisional": false
+    },
+    {
+      "target": "vitórias da linha plum",
+      "scenario": "ideal-3-3-1",
+      "value": 0.3184,
+      "expected": "28.0% a 39.0%",
+      "ok": true,
+      "provisional": true
+    },
+    {
+      "target": "vitórias da linha ivory",
+      "scenario": "ideal-3-3-1",
+      "value": 0.3292,
+      "expected": "28.0% a 39.0%",
+      "ok": true,
+      "provisional": true
+    },
+    {
+      "target": "vitórias da linha graphite",
+      "scenario": "ideal-3-3-1",
+      "value": 0.3296,
+      "expected": "28.0% a 39.0%",
+      "ok": true,
+      "provisional": true
+    },
+    {
+      "target": "vitórias da linha que começa",
+      "scenario": "ideal-3-3-1",
+      "value": 0.3408,
+      "expected": "28.0% a 39.0%",
+      "ok": true,
+      "provisional": false
+    },
+    {
+      "target": "empates",
+      "scenario": "ideal-3-3-1",
+      "value": 0.0228,
+      "expected": "até 0.5%",
+      "ok": false,
+      "provisional": true
+    },
+    {
+      "target": "Tesouras por partida",
+      "scenario": "ideal-3-3-1",
+      "value": 2.563,
+      "expected": "pelo menos 0.334",
+      "ok": true,
+      "provisional": false
+    },
+    {
+      "target": "maior fatia de costuras num quadrante",
+      "scenario": "ideal-3-3-1",
+      "value": 0.2661,
+      "expected": "até 35.0%",
+      "ok": true,
+      "provisional": false
+    },
+    {
+      "target": "vitórias da linha plum",
+      "scenario": "ideal-3-3-3",
+      "value": 0.3226,
+      "expected": "28.0% a 39.0%",
+      "ok": true,
+      "provisional": false
+    },
+    {
+      "target": "vitórias da linha ivory",
+      "scenario": "ideal-3-3-3",
+      "value": 0.3289,
+      "expected": "28.0% a 39.0%",
+      "ok": true,
+      "provisional": false
+    },
+    {
+      "target": "vitórias da linha graphite",
+      "scenario": "ideal-3-3-3",
+      "value": 0.3275,
+      "expected": "28.0% a 39.0%",
+      "ok": true,
+      "provisional": false
+    },
+    {
+      "target": "vitórias da linha que começa",
+      "scenario": "ideal-3-3-3",
+      "value": 0.3329,
+      "expected": "28.0% a 39.0%",
+      "ok": true,
+      "provisional": false
+    },
+    {
+      "target": "empates",
+      "scenario": "ideal-3-3-3",
+      "value": 0.021,
+      "expected": "até 0.5%",
+      "ok": false,
+      "provisional": true
+    },
+    {
+      "target": "Tesouras por partida",
+      "scenario": "ideal-3-3-3",
+      "value": 2.631,
+      "expected": "pelo menos 0.334",
+      "ok": true,
+      "provisional": false
+    },
+    {
+      "target": "maior fatia de costuras num quadrante",
+      "scenario": "ideal-3-3-3",
+      "value": 0.2599,
+      "expected": "até 35.0%",
+      "ok": true,
+      "provisional": false
+    },
+    {
+      "target": "vitórias da linha plum",
+      "scenario": "ideal-4-1-1",
+      "value": 0.3006,
+      "expected": "28.0% a 39.0%",
+      "ok": true,
+      "provisional": true
+    },
+    {
+      "target": "vitórias da linha ivory",
+      "scenario": "ideal-4-1-1",
+      "value": 0.348,
+      "expected": "28.0% a 39.0%",
+      "ok": true,
+      "provisional": true
+    },
+    {
+      "target": "vitórias da linha graphite",
+      "scenario": "ideal-4-1-1",
+      "value": 0.3369,
+      "expected": "28.0% a 39.0%",
+      "ok": true,
+      "provisional": true
+    },
+    {
+      "target": "vitórias da linha que começa",
+      "scenario": "ideal-4-1-1",
+      "value": 0.3372,
+      "expected": "28.0% a 39.0%",
+      "ok": true,
+      "provisional": false
+    },
+    {
+      "target": "empates",
+      "scenario": "ideal-4-1-1",
+      "value": 0.0145,
+      "expected": "até 0.5%",
+      "ok": false,
+      "provisional": true
+    },
+    {
+      "target": "Tesouras por partida",
+      "scenario": "ideal-4-1-1",
+      "value": 2.783,
+      "expected": "pelo menos 0.334",
+      "ok": true,
+      "provisional": false
+    },
+    {
+      "target": "maior fatia de costuras num quadrante",
+      "scenario": "ideal-4-1-1",
+      "value": 0.2613,
+      "expected": "até 35.0%",
+      "ok": true,
+      "provisional": false
+    },
+    {
+      "target": "vitórias da linha plum",
+      "scenario": "ideal-4-2-1",
+      "value": 0.3199,
+      "expected": "28.0% a 39.0%",
+      "ok": true,
+      "provisional": true
+    },
+    {
+      "target": "vitórias da linha ivory",
+      "scenario": "ideal-4-2-1",
+      "value": 0.3191,
+      "expected": "28.0% a 39.0%",
+      "ok": true,
+      "provisional": true
+    },
+    {
+      "target": "vitórias da linha graphite",
+      "scenario": "ideal-4-2-1",
+      "value": 0.345,
+      "expected": "28.0% a 39.0%",
+      "ok": true,
+      "provisional": true
+    },
+    {
+      "target": "vitórias da linha que começa",
+      "scenario": "ideal-4-2-1",
+      "value": 0.3368,
+      "expected": "28.0% a 39.0%",
+      "ok": true,
+      "provisional": false
+    },
+    {
+      "target": "empates",
+      "scenario": "ideal-4-2-1",
+      "value": 0.016,
+      "expected": "até 0.5%",
+      "ok": false,
+      "provisional": true
+    },
+    {
+      "target": "Tesouras por partida",
+      "scenario": "ideal-4-2-1",
+      "value": 2.629,
+      "expected": "pelo menos 0.334",
+      "ok": true,
+      "provisional": false
+    },
+    {
+      "target": "maior fatia de costuras num quadrante",
+      "scenario": "ideal-4-2-1",
+      "value": 0.2608,
+      "expected": "até 35.0%",
+      "ok": true,
+      "provisional": false
+    },
+    {
+      "target": "vitórias da linha plum",
+      "scenario": "ideal-4-2-2",
+      "value": 0.3386,
+      "expected": "28.0% a 39.0%",
+      "ok": true,
+      "provisional": true
+    },
+    {
+      "target": "vitórias da linha ivory",
+      "scenario": "ideal-4-2-2",
+      "value": 0.324,
+      "expected": "28.0% a 39.0%",
+      "ok": true,
+      "provisional": true
+    },
+    {
+      "target": "vitórias da linha graphite",
+      "scenario": "ideal-4-2-2",
+      "value": 0.3226,
+      "expected": "28.0% a 39.0%",
+      "ok": true,
+      "provisional": true
+    },
+    {
+      "target": "vitórias da linha que começa",
+      "scenario": "ideal-4-2-2",
+      "value": 0.3413,
+      "expected": "28.0% a 39.0%",
+      "ok": true,
+      "provisional": false
+    },
+    {
+      "target": "empates",
+      "scenario": "ideal-4-2-2",
+      "value": 0.0148,
+      "expected": "até 0.5%",
+      "ok": false,
+      "provisional": true
+    },
+    {
+      "target": "Tesouras por partida",
+      "scenario": "ideal-4-2-2",
+      "value": 2.67,
+      "expected": "pelo menos 0.334",
+      "ok": true,
+      "provisional": false
+    },
+    {
+      "target": "maior fatia de costuras num quadrante",
+      "scenario": "ideal-4-2-2",
+      "value": 0.2575,
+      "expected": "até 35.0%",
+      "ok": true,
+      "provisional": false
+    },
+    {
+      "target": "vitórias da linha plum",
+      "scenario": "ideal-4-4-1",
+      "value": 0.3156,
+      "expected": "28.0% a 39.0%",
+      "ok": true,
+      "provisional": true
+    },
+    {
+      "target": "vitórias da linha ivory",
+      "scenario": "ideal-4-4-1",
+      "value": 0.3177,
+      "expected": "28.0% a 39.0%",
+      "ok": true,
+      "provisional": true
+    },
+    {
+      "target": "vitórias da linha graphite",
+      "scenario": "ideal-4-4-1",
+      "value": 0.3529,
+      "expected": "28.0% a 39.0%",
+      "ok": true,
+      "provisional": true
+    },
+    {
+      "target": "vitórias da linha que começa",
+      "scenario": "ideal-4-4-1",
+      "value": 0.3464,
+      "expected": "28.0% a 39.0%",
+      "ok": true,
+      "provisional": false
+    },
+    {
+      "target": "empates",
+      "scenario": "ideal-4-4-1",
+      "value": 0.0138,
+      "expected": "até 0.5%",
+      "ok": false,
+      "provisional": true
+    },
+    {
+      "target": "Tesouras por partida",
+      "scenario": "ideal-4-4-1",
+      "value": 2.646,
+      "expected": "pelo menos 0.334",
+      "ok": true,
+      "provisional": false
+    },
+    {
+      "target": "maior fatia de costuras num quadrante",
+      "scenario": "ideal-4-4-1",
+      "value": 0.2593,
+      "expected": "até 35.0%",
+      "ok": true,
+      "provisional": false
+    },
+    {
+      "target": "vitórias da linha plum",
+      "scenario": "ideal-4-4-4",
+      "value": 0.323,
+      "expected": "28.0% a 39.0%",
+      "ok": true,
+      "provisional": false
+    },
+    {
+      "target": "vitórias da linha ivory",
+      "scenario": "ideal-4-4-4",
+      "value": 0.3258,
+      "expected": "28.0% a 39.0%",
+      "ok": true,
+      "provisional": false
+    },
+    {
+      "target": "vitórias da linha graphite",
+      "scenario": "ideal-4-4-4",
+      "value": 0.3347,
+      "expected": "28.0% a 39.0%",
+      "ok": true,
+      "provisional": false
+    },
+    {
+      "target": "vitórias da linha que começa",
+      "scenario": "ideal-4-4-4",
+      "value": 0.3441,
+      "expected": "28.0% a 39.0%",
+      "ok": true,
+      "provisional": false
+    },
+    {
+      "target": "empates",
+      "scenario": "ideal-4-4-4",
+      "value": 0.0165,
+      "expected": "até 0.5%",
+      "ok": false,
+      "provisional": true
+    },
+    {
+      "target": "Tesouras por partida",
+      "scenario": "ideal-4-4-4",
+      "value": 2.573,
+      "expected": "pelo menos 0.334",
+      "ok": true,
+      "provisional": false
+    },
+    {
+      "target": "maior fatia de costuras num quadrante",
+      "scenario": "ideal-4-4-4",
+      "value": 0.261,
+      "expected": "até 35.0%",
+      "ok": true,
+      "provisional": false
+    },
+    {
+      "target": "bot ideal contra 2 aleatórios",
+      "scenario": "skill-1-1-1",
+      "value": 0.8862,
+      "expected": "pelo menos 90.0%",
+      "ok": false,
+      "provisional": true
+    }
+  ]
+}
