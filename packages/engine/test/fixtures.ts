@@ -19,6 +19,7 @@ export const RULES: RulesData = {
     '11': 3,
     '12': 3,
   },
+  handBonusByTeamSize: { '1': 0, '2': 0, '3': 0, '4': 0 },
   seamsToWin: 1,
   teamSize: { min: 1, max: 4 },
   teamOrder: ['plum', 'ivory', 'graphite'],

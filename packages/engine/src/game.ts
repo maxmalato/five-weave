@@ -1,5 +1,5 @@
 import { CELL_COUNT } from './constants.ts'
-import { handSizeFor, membersOf, teamCounts, validTeams } from './formation.ts'
+import { handSizesFor, membersOf, teamCounts, validTeams } from './formation.ts'
 import { canDraw, isDead, isStuck, playableCells, teamOf } from './moves.ts'
 import { allPatchIds, patchKind, totalPatches } from './patches.ts'
 import { createRng, nextInt, shuffle } from './rng.ts'
@@ -112,7 +112,7 @@ function drawOne(d: Draft, events: GameEvent[]): PatchId | null {
 function refill(d: Draft, seat: SeatId, events: GameEvent[]): void {
   const hand = d.hands[seat] ?? []
   let count = 0
-  while (hand.length < d.handSize) {
+  while (hand.length < (d.handSizes[seat] ?? 0)) {
     const patchId = drawOne(d, events)
     if (patchId === null) break
     hand.push(patchId)
@@ -178,14 +178,14 @@ export function newGame(config: GameConfig, data: GameData, seed: number): NewGa
   const { rules, rug } = data
   if (rug.id !== config.rugId) return { ok: false, reason: 'rug-mismatch' }
   if (validateRugLayout(rug).length > 0) return { ok: false, reason: 'invalid-rug' }
-  const players = config.seats.length
   const teams = [...rules.teamOrder]
   if (!validSeats(config, teams)) return { ok: false, reason: 'invalid-seats' }
-  const handSize = handSizeFor(rules, players)
-  if (!validTeams(rules, teamCounts(rules, config.seats)) || handSize === null) {
+  const handSizes = handSizesFor(rules, config.seats)
+  if (!validTeams(rules, teamCounts(rules, config.seats)) || handSizes === null) {
     return { ok: false, reason: 'invalid-formation' }
   }
-  if (handSize * players > totalPatches(rules.patchCounts)) {
+  const dealt = Object.values(handSizes).reduce((a, b) => a + b, 0)
+  if (dealt > totalPatches(rules.patchCounts)) {
     return { ok: false, reason: 'not-enough-patches' }
   }
 
@@ -194,7 +194,10 @@ export function newGame(config: GameConfig, data: GameData, seed: number): NewGa
   rng = shuffled.rng
   const bag = shuffled.value
   const hands: Record<SeatId, PatchId[]> = {}
-  for (const seat of config.seats) hands[seat.id] = bag.splice(bag.length - handSize, handSize)
+  for (const seat of config.seats) {
+    const size = handSizes[seat.id] ?? 0
+    hands[seat.id] = bag.splice(bag.length - size, size)
+  }
 
   let firstTeam = config.firstTeam
   if (firstTeam === undefined) {
@@ -219,7 +222,7 @@ export function newGame(config: GameConfig, data: GameData, seed: number): NewGa
     teams,
     firstTeam,
     seamsToWin: rules.seamsToWin,
-    handSize,
+    handSizes,
     buttons: new Array<TeamId | null>(CELL_COUNT).fill(null),
     seams: [],
     bag,

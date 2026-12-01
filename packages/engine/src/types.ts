@@ -51,6 +51,11 @@ export interface RulesData {
   readonly patchCounts: PatchCounts
   /** Chave = total de assentos (como texto, por ser JSON). */
   readonly handSizeByPlayers: Readonly<Record<string, number>>
+  /**
+   * Retalhos a mais na mão por tamanho da linha do assento (chave "1" a "4"), para equilibrar
+   * linhas de tamanhos diferentes (regras, seção 11, item 19). Sem chave = 0.
+   */
+  readonly handBonusByTeamSize: Readonly<Record<string, number>>
   /** Costuras para vencer (1). */
   readonly seamsToWin: number
   /** Assentos por linha (1 a 4). */
@@ -101,7 +106,8 @@ export interface GameState {
   /** Linha que começou a partida (para a revanche). */
   readonly firstTeam: TeamId
   readonly seamsToWin: number
-  readonly handSize: number
+  /** Tamanho da mão de cada assento (total de jogadores + bônus pelo tamanho da linha). */
+  readonly handSizes: Readonly<Record<SeatId, number>>
   /** 100 entradas. */
   readonly buttons: readonly (TeamId | null)[]
   /** Costuras feitas; nunca diminuem. */

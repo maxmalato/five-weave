@@ -32,7 +32,7 @@ function scene(changes: Partial<Parameters<typeof withState>[1]> = {}): GameStat
   // [2, 1, 1]: s1 Ameixa, s2 Marfim, s3 Grafite, s4 Ameixa; começa a Ameixa (s1).
   const base = start([2, 1, 1], 1, 'plum')
   return withState(base, {
-    handSize: 3,
+    handSizes: { s1: 3, s2: 3, s3: 3, s4: 3 },
     hands: { s1: [], s2: [], s3: [], s4: [] },
     bag: [],
     basket: [],
@@ -49,11 +49,25 @@ describe('newGame', () => {
     expect(all.sort((x, y) => x - y)).toEqual(allPatchIds(RULES.patchCounts))
   })
 
+  it('dá retalhos a mais pelo tamanho da linha, conforme os dados', () => {
+    const rules = { ...RULES, handBonusByTeamSize: { '1': 2, '2': 1 } }
+    const result = newGame({ seats: makeSeats([4, 2, 1]), rugId: RUG.id }, { rules, rug: RUG }, 1)
+    if (!result.ok) throw new Error(result.reason)
+    // 7 jogadores: mão 4; linha de 2 ganha 1; linha de 1 ganha 2; linha de 4, nada.
+    const bySeat = (team: string) =>
+      result.state.config.seats
+        .filter((s) => s.team === team)
+        .map((s) => result.state.hands[s.id]?.length)
+    expect(bySeat('plum')).toEqual([4, 4, 4, 4])
+    expect(bySeat('ivory')).toEqual([5, 5])
+    expect(bySeat('graphite')).toEqual([6])
+  })
+
   it('usa os dados para mão, costuras e linhas', () => {
-    expect(start([1, 1, 1]).handSize).toBe(6)
-    expect(start([2, 2, 1]).handSize).toBe(5)
-    expect(start([3, 3, 3]).handSize).toBe(4)
-    expect(start([4, 4, 4]).handSize).toBe(3)
+    expect(start([1, 1, 1]).handSizes).toEqual({ s1: 6, s2: 6, s3: 6 })
+    expect(Object.values(start([2, 2, 1]).handSizes)).toEqual([5, 5, 5, 5, 5])
+    expect(Object.values(start([3, 3, 3]).handSizes).every((n) => n === 4)).toBe(true)
+    expect(Object.values(start([4, 4, 4]).handSizes).every((n) => n === 3)).toBe(true)
     expect(start([1, 1, 1]).seamsToWin).toBe(1)
     expect(start([1, 1, 1]).teams).toEqual(['plum', 'ivory', 'graphite'])
   })
@@ -145,7 +159,7 @@ describe('vez por linha (regras, seção 4)', () => {
     const base = start(sizes, 1, 'plum')
     const ids = base.config.seats.map((x) => x.id)
     let state = withState(base, {
-      handSize: 1,
+      handSizes: Object.fromEntries(ids.map((id) => [id, 1])),
       hands: Object.fromEntries(ids.map((id) => [id, [NEEDLE]])),
       bag: Array.from({ length: 90 }, (_, k) => k),
       basket: [],
@@ -314,7 +328,7 @@ describe('transition: jogadas', () => {
   it('reposição com saco vazio: embaralha o cesto ANTES de pôr o retalho jogado nele', () => {
     const state = scene({
       hands: { s1: [NEEDLE], s2: [stampPatch(3)], s3: [], s4: [] },
-      handSize: 1,
+      handSizes: { s1: 1, s2: 1, s3: 1, s4: 1 },
       basket: [stampPatch(9)],
     })
     const { state: next, events } = ok(

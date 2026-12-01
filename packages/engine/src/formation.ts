@@ -36,6 +36,24 @@ export function handSizeFor(rules: RulesData, players: number): number | null {
   return rules.handSizeByPlayers[String(players)] ?? null
 }
 
+/**
+ * Retalhos na mão de cada assento: o tamanho pelo total de jogadores mais o bônus pelo
+ * tamanho da linha do assento (dos dados). `null` se faltar o tamanho para esse total.
+ */
+export function handSizesFor(
+  rules: RulesData,
+  seats: readonly Seat[],
+): Record<string, number> | null {
+  const base = handSizeFor(rules, seats.length)
+  if (base === null) return null
+  return Object.fromEntries(
+    seats.map((seat) => {
+      const teamSize = seats.filter((s) => s.team === seat.team).length
+      return [seat.id, base + (rules.handBonusByTeamSize[String(teamSize)] ?? 0)]
+    }),
+  )
+}
+
 /** Membros da linha, na ordem do revezamento. */
 export const membersOf = (seats: readonly Seat[], team: TeamId): Seat[] =>
   seats.filter((s) => s.team === team)

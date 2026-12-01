@@ -18,6 +18,10 @@ describe('data/rules.json (valores iniciais das regras)', () => {
     expect(validTeams(rules, [5, 1, 1])).toBe(false)
   })
 
+  it('sem bônus de mão por tamanho de linha (valor inicial)', () => {
+    expect(rules.handBonusByTeamSize).toEqual({ '1': 0, '2': 0, '3': 0, '4': 0 })
+  })
+
   it('1 costura para vencer', () => {
     expect(rules.seamsToWin).toBe(1)
   })
