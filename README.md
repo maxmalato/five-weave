@@ -21,7 +21,22 @@ Roda em celular, tablet, desktop e Smart TV com navegador, como PWA.
 
 ## Situação
 
-Em planejamento. Veja `docs/ROADMAP.md`.
+Etapa 0 (Fundação): monorepo configurado, ainda sem regras de jogo. Veja `docs/ROADMAP.md`.
+
+## Desenvolvimento
+
+Requisitos: Node 24 LTS e pnpm 12.
+
+```bash
+pnpm install     # instala as dependências
+pnpm lint        # ESLint, Prettier e checagem do nome provisório
+pnpm typecheck   # tipos (TypeScript estrito)
+pnpm test        # testes (Vitest)
+pnpm build       # build do app web e do servidor
+pnpm e2e         # testes de ponta a ponta (Playwright + axe-core)
+```
+
+Estrutura: `packages/engine` (motor de regras), `content` (textos e dados), `protocol` (mensagens), `kit` (salas), `bots`, `sim` (simulação), `apps/web` (Svelte 5 + Vite) e `apps/server` (Cloudflare Workers). A CI roda no GitHub Actions a cada envio.
 
 ## Documentação
 

@@ -21,7 +21,22 @@ It runs on phones, tablets, desktops and Smart TVs with a browser, as a PWA.
 
 ## Status
 
-In planning. See `docs/ROADMAP.md` (in Portuguese).
+Stage 0 (Foundation): monorepo set up, no game rules yet. See `docs/ROADMAP.md` (in Portuguese).
+
+## Development
+
+Requirements: Node 24 LTS and pnpm 12.
+
+```bash
+pnpm install     # installs the dependencies
+pnpm lint        # ESLint, Prettier and the provisional-name check
+pnpm typecheck   # types (strict TypeScript)
+pnpm test        # tests (Vitest)
+pnpm build       # builds the web app and the server
+pnpm e2e         # end-to-end tests (Playwright + axe-core)
+```
+
+Layout: `packages/engine` (rules engine), `content` (texts and data), `protocol` (messages), `kit` (rooms), `bots`, `sim` (simulation), `apps/web` (Svelte 5 + Vite) and `apps/server` (Cloudflare Workers). CI runs on GitHub Actions on every push.
 
 ## Documentation
 
