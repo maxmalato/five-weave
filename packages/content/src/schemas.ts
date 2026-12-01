@@ -16,15 +16,8 @@ export const rulesSchema = z
       scissors: nonNegativeInt,
     }),
     handSizeByPlayers: z.record(z.string().check(z.regex(/^[1-9]\d*$/)), positiveInt),
-    formations: z
-      .array(
-        z.strictObject({
-          players: positiveInt,
-          teams: z.union([z.literal(2), z.literal(3)]),
-          seamsToWin: z.union([z.literal(1), z.literal(2)]),
-        }),
-      )
-      .check(z.minLength(1)),
+    seamsToWin: positiveInt,
+    teamSize: z.strictObject({ min: positiveInt, max: positiveInt }),
     teamOrder: z.array(z.enum(TEAMS)).check(z.length(TEAMS.length)),
   })
   .check(
@@ -33,23 +26,15 @@ export const rulesSchema = z
       if (new Set(rules.teamOrder).size !== rules.teamOrder.length) {
         issue('teamOrder tem linhas repetidas.')
       }
-      const seen = new Set<string>()
-      const seamsByTeams = new Map<number, number>()
-      for (const f of rules.formations) {
-        const key = `${String(f.players)}/${String(f.teams)}`
-        if (seen.has(key)) issue(`Formação repetida: ${key}.`)
-        seen.add(key)
-        if (f.players % f.teams !== 0) issue(`Linhas de tamanhos diferentes: ${key}.`)
-        const previous = seamsByTeams.get(f.teams)
-        if (previous !== undefined && previous !== f.seamsToWin) {
-          issue(`seamsToWin diferente para ${String(f.teams)} linhas.`)
-        }
-        seamsByTeams.set(f.teams, f.seamsToWin)
-        const handSize = rules.handSizeByPlayers[String(f.players)]
+      const { min, max } = rules.teamSize
+      if (min > max) issue('teamSize: min maior que max.')
+      // Todo total de assentos possível (3 × min até 3 × max) precisa de um tamanho de mão.
+      for (let players = TEAMS.length * min; players <= TEAMS.length * max; players++) {
+        const handSize = rules.handSizeByPlayers[String(players)]
         if (handSize === undefined) {
-          issue(`Falta o tamanho da mão para ${String(f.players)} assentos.`)
-        } else if (handSize * f.players > totalPatches(rules.patchCounts)) {
-          issue(`Retalhos insuficientes para ${String(f.players)} mãos de ${String(handSize)}.`)
+          issue(`Falta o tamanho da mão para ${String(players)} assentos.`)
+        } else if (handSize * players > totalPatches(rules.patchCounts)) {
+          issue(`Retalhos insuficientes para ${String(players)} mãos de ${String(handSize)}.`)
         }
       }
     }),

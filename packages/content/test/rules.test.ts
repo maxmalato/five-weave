@@ -1,4 +1,4 @@
-import { totalPatches, validFormation } from '@five-weave/engine'
+import { maxPlayers, minPlayers, totalPatches, validTeams } from '@five-weave/engine'
 import { describe, expect, it } from 'vitest'
 import { parseData, rules, rulesSchema } from '../src/index.ts'
 
@@ -8,31 +8,33 @@ describe('data/rules.json (valores iniciais das regras)', () => {
     expect(totalPatches(rules.patchCounts)).toBe(104)
   })
 
+  it('sempre 3 linhas, de 1 a 4 assentos cada: 3 a 12 jogadores', () => {
+    expect(rules.teamOrder).toEqual(['plum', 'ivory', 'graphite'])
+    expect(rules.teamSize).toEqual({ min: 1, max: 4 })
+    expect(minPlayers(rules)).toBe(3)
+    expect(maxPlayers(rules)).toBe(12)
+    expect(validTeams(rules, [2, 2, 1])).toBe(true)
+    expect(validTeams(rules, [4, 4, 1])).toBe(true)
+    expect(validTeams(rules, [5, 1, 1])).toBe(false)
+  })
+
+  it('1 costura para vencer', () => {
+    expect(rules.seamsToWin).toBe(1)
+  })
+
   it('tamanhos de mão da tabela das regras (seção 4)', () => {
     expect(rules.handSizeByPlayers).toEqual({
-      '2': 7,
       '3': 6,
       '4': 6,
+      '5': 5,
       '6': 5,
+      '7': 4,
       '8': 4,
       '9': 4,
       '10': 3,
+      '11': 3,
       '12': 3,
     })
-  })
-
-  it('formações da tabela das regras (seção 4)', () => {
-    const two = [2, 4, 6, 8, 10, 12]
-    const three = [3, 6, 9, 12]
-    for (let players = 1; players <= 13; players++) {
-      expect(validFormation(rules, players, 2)).toBe(two.includes(players))
-      expect(validFormation(rules, players, 3)).toBe(three.includes(players))
-    }
-    for (const f of rules.formations) expect(f.seamsToWin).toBe(f.teams === 2 ? 2 : 1)
-  })
-
-  it('ordem das linhas: Ameixa, Marfim, Grafite', () => {
-    expect(rules.teamOrder).toEqual(['plum', 'ivory', 'graphite'])
   })
 })
 
@@ -43,18 +45,21 @@ describe('rulesSchema', () => {
     return () => parseData(rulesSchema, copy, 'teste')
   }
 
-  it('recusa campo desconhecido', () => {
+  it('aceita os dados atuais', () => {
+    expect(bad(() => undefined)).not.toThrow()
+  })
+
+  it('recusa campo desconhecido (inclusive os antigos formations e specials)', () => {
+    expect(bad((c) => (c['formations'] = []))).toThrow(/Dados inválidos/)
     expect(bad((c) => (c['specials'] = {}))).toThrow(/Dados inválidos/)
   })
 
-  it('recusa formação sem tamanho de mão', () => {
-    expect(bad((c) => (c['handSizeByPlayers'] = { '2': 7 }))).toThrow(/tamanho da mão/)
+  it('recusa total de assentos sem tamanho de mão', () => {
+    expect(bad((c) => (c['handSizeByPlayers'] = { '3': 6 }))).toThrow(/tamanho da mão/)
   })
 
-  it('recusa linhas de tamanhos diferentes', () => {
-    expect(bad((c) => (c['formations'] = [{ players: 4, teams: 3, seamsToWin: 1 }]))).toThrow(
-      /tamanhos diferentes/,
-    )
+  it('recusa teamSize com min maior que max', () => {
+    expect(bad((c) => (c['teamSize'] = { min: 3, max: 2 }))).toThrow(/min maior que max/)
   })
 
   it('recusa retalhos insuficientes para as mãos', () => {
@@ -63,7 +68,12 @@ describe('rulesSchema', () => {
     )
   })
 
-  it('recusa linha repetida', () => {
+  it('recusa linha repetida ou fora da lista', () => {
     expect(bad((c) => (c['teamOrder'] = ['plum', 'plum', 'ivory']))).toThrow(/repetidas/)
+    expect(bad((c) => (c['teamOrder'] = ['plum', 'ivory']))).toThrow(/Dados inválidos/)
+  })
+
+  it('recusa seamsToWin zero', () => {
+    expect(bad((c) => (c['seamsToWin'] = 0))).toThrow(/Dados inválidos/)
   })
 })

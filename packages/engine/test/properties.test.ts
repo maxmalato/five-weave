@@ -8,6 +8,7 @@ import {
   colOf,
   isTassel,
   lockedCells,
+  membersOf,
   rowOf,
   transition,
   type Action,
@@ -15,9 +16,9 @@ import {
   type Seam,
 } from '../src/index.ts'
 import { RUG, RULES } from './fixtures.ts'
-import { deepFreeze, legalActions, randomPlayout } from './playout.ts'
+import { deepFreeze, legalActions, randomPlayout, teamSizes } from './playout.ts'
 
-const formation = fc.constantFrom(...RULES.formations)
+const formation = teamSizes
 const seed = fc.integer()
 const RUNS = { numRuns: 30 }
 
@@ -164,6 +165,37 @@ describe('propriedades do motor (fast-check)', () => {
           expect(transition(after, first, { seat: other })).toEqual({
             ok: false,
             reason: 'not-your-turn',
+          })
+        }
+      }),
+      RUNS,
+    )
+  })
+
+  it('vez por linha: Ameixa → Marfim → Grafite, com revezamento dentro de cada linha', () => {
+    fc.assert(
+      fc.property(formation, seed, seed, (f, s, p) => {
+        const playout = randomPlayout(f, s, p, 150)
+        const { config, teams } = playout.start
+        const teamOf = (seat: string) => config.seats.find((x) => x.id === seat)?.team
+        const turns = [
+          playout.start.current,
+          ...playout.steps.flatMap((step) =>
+            step.events.flatMap((e) => (e.type === 'turn-passed' ? [e.next] : [])),
+          ),
+        ]
+        turns.forEach((seat, i) => {
+          const team = teamOf(seat)
+          if (i === 0 || team === undefined) return
+          const previous = teamOf(turns[i - 1] ?? '')
+          const expected = teams[(teams.indexOf(previous ?? 'plum') + 1) % teams.length]
+          expect(team).toBe(expected)
+        })
+        for (const team of teams) {
+          const members = membersOf(config.seats, team).map((x) => x.id)
+          const own = turns.filter((seat) => teamOf(seat) === team)
+          own.forEach((seat, k) => {
+            expect(seat).toBe(members[k % members.length])
           })
         }
       }),

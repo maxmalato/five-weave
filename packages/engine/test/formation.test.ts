@@ -1,83 +1,70 @@
 import { describe, expect, it } from 'vitest'
 import {
-  completeWithBots,
-  formationsFor,
+  botsNeeded,
   handSizeFor,
-  seamsToWinFor,
-  teamsFor,
-  validFormation,
+  maxPlayers,
+  minPlayers,
+  teamCounts,
+  validTeams,
 } from '../src/index.ts'
 import { RULES } from './fixtures.ts'
+import { makeSeats } from './helpers.ts'
 
-describe('formações (regras, seção 4)', () => {
-  it.each([2, 4, 6, 8, 10, 12])('%i assentos em 2 linhas é válido', (players) => {
-    expect(validFormation(RULES, players, 2)).toBe(true)
+describe('linhas (regras, seção 4)', () => {
+  it('sempre 3 linhas, de 3 a 12 jogadores', () => {
+    expect(minPlayers(RULES)).toBe(3)
+    expect(maxPlayers(RULES)).toBe(12)
   })
 
-  it.each([3, 6, 9, 12])('%i assentos em 3 linhas é válido', (players) => {
-    expect(validFormation(RULES, players, 3)).toBe(true)
+  it.each([
+    [1, 1, 1],
+    [2, 2, 1],
+    [4, 4, 1],
+    [3, 2, 2],
+    [4, 4, 4],
+    [1, 2, 3],
+  ])('%i-%i-%i é válido (linhas de tamanhos diferentes)', (a, b, c) => {
+    expect(validTeams(RULES, [a, b, c])).toBe(true)
+  })
+
+  it.each([[[0, 1, 1]], [[5, 1, 1]], [[1, 1]], [[1, 1, 1, 1]], [[1.5, 1, 1]]])(
+    '%j é inválido',
+    (counts) => {
+      expect(validTeams(RULES, counts)).toBe(false)
+    },
+  )
+
+  it('conta os assentos de cada linha na ordem dos dados', () => {
+    expect(teamCounts(RULES, makeSeats([2, 2, 1]))).toEqual([2, 2, 1])
+    expect(teamCounts(RULES, makeSeats([4, 1, 3]))).toEqual([4, 1, 3])
   })
 
   it.each([
     [1, 2],
-    [3, 2],
-    [5, 2],
-    [7, 2],
-    [2, 3],
-    [4, 3],
-    [8, 3],
-    [11, 2],
-    [13, 2],
-  ])('%i assentos em %i linhas é inválido', (players, teams) => {
-    expect(validFormation(RULES, players, teams)).toBe(false)
-  })
-
-  it('6 e 12 assentos têm duas formações', () => {
-    expect(formationsFor(RULES, 6).map((f) => f.teams)).toEqual([2, 3])
-    expect(formationsFor(RULES, 12).map((f) => f.teams)).toEqual([2, 3])
-    expect(formationsFor(RULES, 8).map((f) => f.teams)).toEqual([2])
+    [2, 1],
+    [3, 0],
+    [7, 0],
+  ])('com %i pessoa(s), faltam %i bot(s) para o mínimo', (humans, bots) => {
+    expect(botsNeeded(RULES, humans)).toBe(bots)
   })
 
   it.each([
-    [1, 2],
-    [2, 2],
-    [5, 6],
-    [7, 8],
-    [11, 12],
-    [12, 12],
-  ])('completa %i pessoas com bots até %i assentos', (players, seats) => {
-    expect(completeWithBots(RULES, players)).toBe(seats)
-  })
-
-  it('não completa acima de 12', () => {
-    expect(completeWithBots(RULES, 13)).toBeNull()
-  })
-
-  it.each([
-    [2, 7],
     [3, 6],
     [4, 6],
+    [5, 5],
     [6, 5],
+    [7, 4],
     [8, 4],
     [9, 4],
     [10, 3],
+    [11, 3],
     [12, 3],
-  ])('mão de %i assentos tem %i retalhos', (players, size) => {
+  ])('mão de %i jogadores tem %i retalhos', (players, size) => {
     expect(handSizeFor(RULES, players)).toBe(size)
   })
 
   it('não inventa tamanho de mão', () => {
-    expect(handSizeFor(RULES, 5)).toBeNull()
-  })
-
-  it('costuras para vencer: 2 com 2 linhas, 1 com 3 linhas', () => {
-    expect(seamsToWinFor(RULES, 2)).toBe(2)
-    expect(seamsToWinFor(RULES, 3)).toBe(1)
-    expect(seamsToWinFor(RULES, 4)).toBeNull()
-  })
-
-  it('com 2 linhas usa Ameixa e Marfim; com 3, as três', () => {
-    expect(teamsFor(RULES, 2)).toEqual(['plum', 'ivory'])
-    expect(teamsFor(RULES, 3)).toEqual(['plum', 'ivory', 'graphite'])
+    expect(handSizeFor(RULES, 2)).toBeNull()
+    expect(handSizeFor(RULES, 13)).toBeNull()
   })
 })

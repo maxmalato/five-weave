@@ -25,26 +25,40 @@ export function board(entries: Partial<Record<TeamId, string[]>>): (TeamId | nul
   return buttons
 }
 
-const NICKNAMES = ['Raposa Atenta', 'Capivara Serena', 'Pardal Valente', 'Coruja Sabida']
+const NAMES = ['Ana', 'Bruno', 'Carla', 'Diego', 'Elisa', 'Fábio']
+const TEAMS: readonly TeamId[] = ['plum', 'ivory', 'graphite']
 
-/** Assentos fictícios, na ordem alternada entre as linhas. */
-export function makeSeats(players: number, teams: 2 | 3): Seat[] {
-  const order: TeamId[] = ['plum', 'ivory', 'graphite']
-  return Array.from({ length: players }, (_, i) => ({
-    id: `s${String(i + 1)}`,
-    team: order[i % teams] ?? 'plum',
-    kind: i === 0 ? 'human' : 'bot',
-    nickname: NICKNAMES[i % NICKNAMES.length] ?? 'Raposa Atenta',
-  }))
+/** Tamanhos das 3 linhas (Ameixa, Marfim, Grafite). */
+export type Sizes = readonly [number, number, number]
+
+/**
+ * Assentos fictícios. Os ids seguem a ordem natural da vez: com [2, 2, 1] →
+ * s1 Ameixa, s2 Marfim, s3 Grafite, s4 Ameixa, s5 Marfim.
+ */
+export function makeSeats(sizes: Sizes): Seat[] {
+  const seats: Seat[] = []
+  for (let round = 0; round < Math.max(...sizes); round++) {
+    TEAMS.forEach((team, t) => {
+      if (round < (sizes[t] ?? 0)) {
+        const n = seats.length
+        seats.push({
+          id: `s${String(n + 1)}`,
+          team,
+          kind: n === 0 ? 'human' : 'bot',
+          nickname: NAMES[n % NAMES.length] ?? 'Ana',
+        })
+      }
+    })
+  }
+  return seats
 }
 
 /** Partida nova com o tapete e as regras de teste. */
-export function start(players = 4, teams: 2 | 3 = 2, seed = 1, first?: string): GameState {
+export function start(sizes: Sizes = [1, 1, 1], seed = 1, firstTeam?: TeamId): GameState {
   const config = {
-    seats: makeSeats(players, teams),
-    teams,
+    seats: makeSeats(sizes),
     rugId: RUG.id,
-    ...(first === undefined ? {} : { first }),
+    ...(firstTeam === undefined ? {} : { firstTeam }),
   }
   const result = newGame(config, { rules: RULES, rug: RUG }, seed)
   if (!result.ok) throw new Error(`newGame falhou: ${result.reason}`)

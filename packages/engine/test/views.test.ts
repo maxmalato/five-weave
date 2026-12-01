@@ -7,9 +7,8 @@ import {
   type SeatView,
   type TableView,
 } from '../src/index.ts'
-import { RULES } from './fixtures.ts'
 import { board, c, start, withState } from './helpers.ts'
-import { randomPlayout } from './playout.ts'
+import { randomPlayout, teamSizes } from './playout.ts'
 
 const PUBLIC_KEYS = [
   'basket',
@@ -88,7 +87,7 @@ export function assertPublicEvents(events: readonly GameEvent[], after: GameStat
 
 describe('viewFor', () => {
   it('a mesa não recebe nenhuma mão', () => {
-    const state = start(4, 2, 3)
+    const state = start([2, 1, 1], 3)
     const table = viewFor(state, 'table')
     expect(table.viewer).toBe('table')
     expect('hand' in table).toBe(false)
@@ -98,7 +97,7 @@ describe('viewFor', () => {
   })
 
   it('cada assento recebe só a própria mão', () => {
-    const state = start(4, 2, 3)
+    const state = start([2, 1, 1], 3)
     const view = viewFor(state, 's2')
     expect(view.hand).toEqual(state.hands['s2'])
     expect(view.legal.patches.map((p) => p.patchId)).toEqual(state.hands['s2'])
@@ -110,17 +109,17 @@ describe('viewFor', () => {
 
   it('locked e longestRun são derivados do estado', () => {
     const seam = { team: 'plum' as const, cells: ['A1', 'B1', 'C1', 'D1', 'E1'].map(c) }
-    const state = withState(start(4, 2, 3), {
+    const state = withState(start([2, 1, 1], 3), {
       buttons: board({ plum: ['B1', 'C1', 'D1', 'E1', 'F1'], ivory: ['C5', 'D5'] }),
       seams: [seam],
     })
     const view = viewFor(state, 'table')
     expect(view.locked).toEqual(['B1', 'C1', 'D1', 'E1'].map(c))
-    expect(view.longestRun).toEqual({ plum: 6, ivory: 2 })
+    expect(view.longestRun).toEqual({ plum: 6, ivory: 2, graphite: 0 })
   })
 
   it('a visão é uma cópia: alterá-la não muda o estado', () => {
-    const state = start(4, 2, 3)
+    const state = start([2, 1, 1], 3)
     const view = viewFor(state, 's1') as unknown as { hand: number[]; buttons: unknown[] }
     view.hand.push(999)
     view.buttons[0] = 'plum'
@@ -132,19 +131,14 @@ describe('viewFor', () => {
 describe('vazamento (spec, seção 11)', () => {
   it('nenhuma visão vaza mão alheia, ordem do saco ou PRNG, em partidas aleatórias', () => {
     fc.assert(
-      fc.property(
-        fc.constantFrom(...RULES.formations),
-        fc.integer(),
-        fc.integer(),
-        (formation, seed, pickSeed) => {
-          const playout = randomPlayout(formation, seed, pickSeed, 60)
-          assertNoLeak(playout.start)
-          for (const step of playout.steps) {
-            assertNoLeak(step.after)
-            assertPublicEvents(step.events, step.after)
-          }
-        },
-      ),
+      fc.property(teamSizes, fc.integer(), fc.integer(), (sizes, seed, pickSeed) => {
+        const playout = randomPlayout(sizes, seed, pickSeed, 60)
+        assertNoLeak(playout.start)
+        for (const step of playout.steps) {
+          assertNoLeak(step.after)
+          assertPublicEvents(step.events, step.after)
+        }
+      }),
       { numRuns: 25 },
     )
   })

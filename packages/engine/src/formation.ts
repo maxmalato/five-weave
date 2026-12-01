@@ -1,41 +1,41 @@
-import type { Formation, RulesData, TeamId } from './types.ts'
+import type { RulesData, Seat, TeamId } from './types.ts'
 
-/** A formação dos dados para esta quantidade de assentos e de linhas, se existir. */
-export function findFormation(
-  rules: RulesData,
-  players: number,
-  teams: number,
-): Formation | undefined {
-  return rules.formations.find((f) => f.players === players && f.teams === teams)
+/** Menor total de assentos: 3 linhas × o mínimo por linha (3). */
+export const minPlayers = (rules: RulesData): number => rules.teamOrder.length * rules.teamSize.min
+
+/** Maior total de assentos: 3 linhas × o máximo por linha (12). */
+export const maxPlayers = (rules: RulesData): number => rules.teamOrder.length * rules.teamSize.max
+
+/** Assentos de cada linha, na ordem dos dados. */
+export function teamCounts(rules: RulesData, seats: readonly Seat[]): number[] {
+  return rules.teamOrder.map((team) => seats.filter((s) => s.team === team).length)
 }
-
-/** A quantidade de assentos e de linhas forma uma partida válida? */
-export const validFormation = (rules: RulesData, players: number, teams: number): boolean =>
-  findFormation(rules, players, teams) !== undefined
-
-/** Formações possíveis para esta quantidade de assentos (6 e 12 têm duas). */
-export const formationsFor = (rules: RulesData, players: number): Formation[] =>
-  rules.formations.filter((f) => f.players === players)
 
 /**
- * Menor quantidade válida de assentos que comporta `players` pessoas (5 → 6, 7 → 8,
- * 11 → 12). Quantidades válidas ficam iguais. `null` quando não cabe em nenhuma formação.
+ * As linhas formam uma partida válida? Sempre as 3 linhas, cada uma com o mínimo e o máximo
+ * de assentos dos dados (1 a 4), e um tamanho de mão para o total de assentos.
  */
-export function completeWithBots(rules: RulesData, players: number): number | null {
-  const sizes = rules.formations.map((f) => f.players).filter((n) => n >= players)
-  return sizes.length === 0 ? null : Math.min(...sizes)
+export function validTeams(rules: RulesData, counts: readonly number[]): boolean {
+  if (counts.length !== rules.teamOrder.length) return false
+  const { min, max } = rules.teamSize
+  if (!counts.every((n) => Number.isInteger(n) && n >= min && n <= max)) return false
+  return (
+    handSizeFor(
+      rules,
+      counts.reduce((a, b) => a + b, 0),
+    ) !== null
+  )
 }
 
-/** Retalhos na mão para esta quantidade de assentos, ou `null` se não houver nos dados. */
+/** Bots necessários para chegar ao mínimo de assentos (com 1 pessoa: 2 bots). */
+export const botsNeeded = (rules: RulesData, humans: number): number =>
+  Math.max(0, minPlayers(rules) - humans)
+
+/** Retalhos na mão para este total de assentos, ou `null` se não houver nos dados. */
 export function handSizeFor(rules: RulesData, players: number): number | null {
   return rules.handSizeByPlayers[String(players)] ?? null
 }
 
-/** Costuras para vencer com esta quantidade de linhas (dos dados). */
-export function seamsToWinFor(rules: RulesData, teams: number): 1 | 2 | null {
-  return rules.formations.find((f) => f.teams === teams)?.seamsToWin ?? null
-}
-
-/** Linhas em jogo, na ordem dos dados (com 2 linhas: Ameixa e Marfim). */
-export const teamsFor = (rules: RulesData, teams: number): TeamId[] =>
-  rules.teamOrder.slice(0, teams)
+/** Membros da linha, na ordem do revezamento. */
+export const membersOf = (seats: readonly Seat[], team: TeamId): Seat[] =>
+  seats.filter((s) => s.team === team)

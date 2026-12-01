@@ -1,3 +1,4 @@
+import fc from 'fast-check'
 import {
   createRng,
   legalMoves,
@@ -6,13 +7,19 @@ import {
   patchKind,
   transition,
   type Action,
-  type Formation,
   type GameEvent,
   type GameState,
   type SeatId,
 } from '../src/index.ts'
 import { RUG, RULES } from './fixtures.ts'
-import { makeSeats } from './helpers.ts'
+import { makeSeats, type Sizes } from './helpers.ts'
+
+/** Tamanhos aleatórios das 3 linhas (1 a 4 cada). */
+export const teamSizes = fc.tuple(
+  fc.integer({ min: 1, max: 4 }),
+  fc.integer({ min: 1, max: 4 }),
+  fc.integer({ min: 1, max: 4 }),
+)
 
 /** Todas as ações que `legalMoves` oferece ao assento (troca e jogadas). */
 export function legalActions(state: GameState, seat: SeatId): Action[] {
@@ -50,16 +57,12 @@ export interface Playout {
  * Para no fim da partida ou depois de `maxSteps` ações.
  */
 export function randomPlayout(
-  formation: Formation,
+  sizes: Sizes,
   seed: number,
   pickSeed: number,
   maxSteps: number,
 ): Playout {
-  const config = {
-    seats: makeSeats(formation.players, formation.teams),
-    teams: formation.teams,
-    rugId: RUG.id,
-  }
+  const config = { seats: makeSeats(sizes), rugId: RUG.id }
   const created = newGame(config, { rules: RULES, rug: RUG }, seed)
   if (!created.ok) throw new Error(created.reason)
   let state = created.state

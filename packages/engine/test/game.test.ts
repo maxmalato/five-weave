@@ -12,6 +12,7 @@ import {
   type GameState,
   type TransitionResult,
 } from '../src/index.ts'
+import type { GameConfig } from '../src/index.ts'
 import { RUG, RULES } from './fixtures.ts'
 import { NEEDLE, SCISSORS, board, c, makeSeats, stampPatch, start, withState } from './helpers.ts'
 
@@ -26,9 +27,10 @@ function ok(result: TransitionResult): { state: GameState; events: readonly Game
 /** PatchId de estampa para a casa (1ª cópia). */
 const patchFor = (coord: string) => stampPatch(stampOfCell(RUG, c(coord)) ?? -1)
 
-/** Estado de 4 assentos (s1/s3 Ameixa, s2/s4 Marfim), vez de s1, mão e saco montados. */
+/** Estado de 4 assentos (s1/s4 Ameixa, s2 Marfim, s3 Grafite), vez de s1, mão e saco montados. */
 function scene(changes: Partial<Parameters<typeof withState>[1]> = {}): GameState {
-  const base = start(4, 2, 1, 's1')
+  // [2, 1, 1]: s1 Ameixa, s2 Marfim, s3 Grafite, s4 Ameixa; começa a Ameixa (s1).
+  const base = start([2, 1, 1], 1, 'plum')
   return withState(base, {
     handSize: 3,
     hands: { s1: [], s2: [], s3: [], s4: [] },
@@ -40,7 +42,7 @@ function scene(changes: Partial<Parameters<typeof withState>[1]> = {}): GameStat
 
 describe('newGame', () => {
   it('distribui as mãos, deixa o resto no saco e conserva os 104 retalhos', () => {
-    const state = start(4, 2, 7)
+    const state = start([2, 1, 1], 7)
     for (const seat of ['s1', 's2', 's3', 's4']) expect(state.hands[seat]).toHaveLength(6)
     expect(state.bag).toHaveLength(104 - 24)
     const all = [...state.bag, ...state.basket, ...Object.values(state.hands).flat()]
@@ -48,60 +50,145 @@ describe('newGame', () => {
   })
 
   it('usa os dados para mão, costuras e linhas', () => {
-    expect(start(2, 2).handSize).toBe(7)
-    expect(start(2, 2).seamsToWin).toBe(2)
-    expect(start(3, 3).seamsToWin).toBe(1)
-    expect(start(3, 3).teams).toEqual(['plum', 'ivory', 'graphite'])
-    expect(start(12, 2).handSize).toBe(3)
+    expect(start([1, 1, 1]).handSize).toBe(6)
+    expect(start([2, 2, 1]).handSize).toBe(5)
+    expect(start([3, 3, 3]).handSize).toBe(4)
+    expect(start([4, 4, 4]).handSize).toBe(3)
+    expect(start([1, 1, 1]).seamsToWin).toBe(1)
+    expect(start([1, 1, 1]).teams).toEqual(['plum', 'ivory', 'graphite'])
   })
 
   it('é determinístico: mesma semente, mesmo estado', () => {
-    expect(start(6, 3, 99)).toEqual(start(6, 3, 99))
-    expect(start(6, 3, 99).bag).not.toEqual(start(6, 3, 100).bag)
+    expect(start([2, 2, 2], 99)).toEqual(start([2, 2, 2], 99))
+    expect(start([2, 2, 2], 99).bag).not.toEqual(start([2, 2, 2], 100).bag)
   })
 
-  it('sorteia quem começa (varia com a semente) e emite game-started', () => {
-    const firsts = new Set(Array.from({ length: 40 }, (_, seed) => start(4, 2, seed).current))
-    expect(firsts.size).toBeGreaterThan(1)
-    const result = newGame({ seats: makeSeats(4, 2), teams: 2, rugId: RUG.id }, DATA, 3)
+  it('sorteia a LINHA que começa (todas aparecem) e começa pelo 1º assento dela', () => {
+    const firsts = new Map<string, number>()
+    for (let seed = 0; seed < 300; seed++) {
+      const state = start([4, 4, 1], seed)
+      firsts.set(state.firstTeam, (firsts.get(state.firstTeam) ?? 0) + 1)
+      // O 1º assento de cada linha em makeSeats([4, 4, 1]): s1, s2, s3.
+      expect(state.current).toBe({ plum: 's1', ivory: 's2', graphite: 's3' }[state.firstTeam])
+    }
+    // Chances iguais por linha, mesmo com a Grafite tendo 1 assento e as outras 4.
+    for (const count of firsts.values()) expect(count).toBeGreaterThan(70)
+    expect(firsts.size).toBe(3)
+  })
+
+  it('emite game-started com quem começa', () => {
+    const result = newGame({ seats: makeSeats([1, 1, 1]), rugId: RUG.id }, DATA, 3)
     expect(result.ok && result.events).toEqual([
       { type: 'game-started', first: result.ok ? result.state.current : '' },
     ])
   })
 
-  it('na revanche, começa quem for indicado', () => {
-    expect(start(4, 2, 5, 's3').current).toBe('s3')
+  it('na revanche, começa a linha indicada', () => {
+    const state = start([2, 2, 1], 5, 'graphite')
+    expect(state.firstTeam).toBe('graphite')
+    expect(state.current).toBe('s3')
   })
 
   it.each([
     ['rug-mismatch', { rugId: 'rug-outro' }],
-    ['invalid-formation', { seats: makeSeats(5, 2) }],
-    ['invalid-formation', { seats: makeSeats(4, 3), teams: 3 as const }],
-    ['invalid-seats', { seats: [...makeSeats(4, 2)].reverse() }],
-    ['invalid-seats', { seats: makeSeats(4, 2).map((s) => ({ ...s, id: 'x' })) }],
+    ['invalid-formation', { seats: makeSeats([2, 2, 1]).filter((s) => s.team !== 'graphite') }],
+    [
+      'invalid-formation',
+      { seats: makeSeats([4, 4, 1]).map((s) => ({ ...s, team: 'plum' as const })) },
+    ],
+    [
+      'invalid-formation',
+      {
+        seats: [
+          ...makeSeats([4, 1, 1]),
+          { id: 'x', team: 'plum' as const, kind: 'bot' as const, nickname: 'Fábio' },
+        ],
+      },
+    ],
+    ['invalid-seats', { seats: makeSeats([2, 1, 1]).map((s) => ({ ...s, id: 'x' })) }],
     [
       'invalid-seats',
-      { seats: makeSeats(2, 2).map((s, i) => (i === 0 ? { ...s, id: 'table' } : s)) },
+      { seats: makeSeats([1, 1, 1]).map((s, i) => (i === 0 ? { ...s, id: 'table' } : s)) },
     ],
-    ['invalid-seats', { first: 's9' }],
+    [
+      'invalid-seats',
+      { seats: makeSeats([1, 1, 1]).map((s, i) => (i === 0 ? { ...s, id: '' } : s)) },
+    ],
+    ['invalid-seats', { firstTeam: 'gold' }],
   ])('recusa com %s', (reason, changes) => {
-    const config = { seats: makeSeats(4, 2), teams: 2 as const, rugId: RUG.id, ...changes }
+    const config = { seats: makeSeats([2, 1, 1]), rugId: RUG.id, ...changes } as GameConfig
     expect(newGame(config, DATA, 1)).toEqual({ ok: false, reason })
   })
 
   it('recusa tapete inválido', () => {
     const rug = { ...RUG, cells: RUG.cells.map((v, i) => (i === 1 ? null : v)) }
-    const config = { seats: makeSeats(4, 2), teams: 2 as const, rugId: RUG.id }
+    const config = { seats: makeSeats([1, 1, 1]), rugId: RUG.id }
     expect(newGame(config, { rules: RULES, rug }, 1)).toEqual({ ok: false, reason: 'invalid-rug' })
   })
 
   it('recusa quando os retalhos não bastam para as mãos', () => {
     const rules = { ...RULES, patchCounts: { stampCopies: 0, needles: 2, scissors: 2 } }
-    const config = { seats: makeSeats(4, 2), teams: 2 as const, rugId: RUG.id }
+    const config = { seats: makeSeats([2, 1, 1]), rugId: RUG.id }
     expect(newGame(config, { rules, rug: RUG }, 1)).toEqual({
       ok: false,
       reason: 'not-enough-patches',
     })
+  })
+})
+
+describe('vez por linha (regras, seção 4)', () => {
+  /**
+   * Cada assento joga uma Agulha por vez, em casas espalhadas (sem formar 5 em fila), e a mão
+   * volta a ter uma Agulha depois da jogada. Devolve quem jogou, em ordem.
+   */
+  function playOrder(sizes: Parameters<typeof start>[0], turns: number): string[] {
+    const base = start(sizes, 1, 'plum')
+    const ids = base.config.seats.map((x) => x.id)
+    let state = withState(base, {
+      handSize: 1,
+      hands: Object.fromEntries(ids.map((id) => [id, [NEEDLE]])),
+      bag: Array.from({ length: 90 }, (_, k) => k),
+      basket: [],
+    })
+    const spread = Array.from({ length: 100 }, (_, k) => k).filter(
+      (k) => (Math.floor(k / 10) + (k % 10) * 3) % 5 === 0 && ![0, 9, 90, 99].includes(k),
+    )
+    const order: string[] = []
+    for (let t = 0; t < turns; t++) {
+      const seat = state.current
+      order.push(seat)
+      const cell = spread.find((k) => state.buttons[k] === null) ?? -1
+      state = ok(transition(state, { type: 'play-needle', patchId: NEEDLE, cell }, { seat })).state
+      state = withState(state, { hands: { ...state.hands, [seat]: [NEEDLE] } })
+    }
+    return order
+  }
+
+  it('2-2-1: cada linha joga 1 vez por rodada; quem está sozinho joga todas', () => {
+    // s1 Ameixa, s2 Marfim, s3 Grafite, s4 Ameixa, s5 Marfim.
+    expect(playOrder([2, 2, 1], 9)).toEqual(['s1', 's2', 's3', 's4', 's5', 's3', 's1', 's2', 's3'])
+  })
+
+  it('4-1-1: a linha de 4 reveza os 4; as outras jogam em todas as rodadas', () => {
+    // s1 Ameixa, s2 Marfim, s3 Grafite, s4 Ameixa, s5 Ameixa, s6 Ameixa.
+    expect(playOrder([4, 1, 1], 12)).toEqual([
+      's1',
+      's2',
+      's3',
+      's4',
+      's2',
+      's3',
+      's5',
+      's2',
+      's3',
+      's6',
+      's2',
+      's3',
+    ])
+  })
+
+  it('1-1-1: rodízio simples', () => {
+    expect(playOrder([1, 1, 1], 6)).toEqual(['s1', 's2', 's3', 's1', 's2', 's3'])
   })
 })
 
@@ -298,7 +385,7 @@ describe('transition: troca de retalho sem casa', () => {
     expect(types(events)).toEqual(['patch-swapped', 'hand-refilled', 'turn-skipped', 'turn-passed'])
     expect(next.current).toBe('s2')
     expect(next.swapped).toBe(false)
-    expect(next.consecutiveSkips).toBe(1)
+    expect(next.skipped).toEqual(['s1'])
   })
 })
 
@@ -310,10 +397,10 @@ describe('transition: pulo e empate', () => {
     )
     expect(types(events)).toEqual(['button-placed', 'turn-passed', 'turn-skipped', 'turn-passed'])
     expect(next.current).toBe('s3')
-    expect(next.consecutiveSkips).toBe(1)
+    expect(next.skipped).toEqual(['s2'])
   })
 
-  it('se todos pulam em sequência (uma volta), a partida empata', () => {
+  it('se todos os assentos pulam desde a última jogada, a partida empata', () => {
     // s1 joga o último retalho; ninguém mais tem retalho, e o cesto só tem o jogado,
     // mas ninguém tem retalho "sem casa" para trocar (mãos vazias).
     const state = scene({ hands: { s1: [NEEDLE], s2: [], s3: [], s4: [] } })
@@ -323,14 +410,19 @@ describe('transition: pulo e empate', () => {
     expect(next.status).toBe('finished')
     expect(next.result).toEqual({ kind: 'draw' })
     expect(events.at(-1)).toEqual({ type: 'game-finished', result: { kind: 'draw' } })
-    expect(events.filter((e) => e.type === 'turn-skipped')).toHaveLength(4)
+    // Vez por linha com 2-1-1: s2 (Marfim), s3 (Grafite), s4 (Ameixa), s2, s3, s1.
+    // Só depois de s1 todos os 4 assentos foram pulados.
+    expect(
+      events.filter((e) => e.type === 'turn-skipped').map((e) => 'seat' in e && e.seat),
+    ).toEqual(['s2', 's3', 's4', 's2', 's3', 's1'])
     expect(actorsOf(next)).toEqual([])
   })
 })
 
 describe('transition: costuras e vitória', () => {
-  it('com 2 linhas, a 1ª costura não vence', () => {
+  it('com seamsToWin = 2 nos dados, a 1ª costura não vence', () => {
     const state = scene({
+      seamsToWin: 2,
       hands: { s1: [patchFor('G3')], s2: [stampPatch(3)], s3: [], s4: [] },
       buttons: board({ plum: ['C3', 'D3', 'E3', 'F3'] }),
     })
@@ -351,12 +443,13 @@ describe('transition: costuras e vitória', () => {
     expect(next.status).toBe('playing')
   })
 
-  it('com 2 linhas, a 2ª costura vence na hora', () => {
+  it('com seamsToWin = 2 nos dados, a 2ª costura vence na hora', () => {
     const first = { team: 'plum' as const, cells: ['C8', 'D8', 'E8', 'F8', 'G8'].map(c) }
     const state = scene({
       hands: { s1: [patchFor('G3')], s2: [stampPatch(3)], s3: [], s4: [] },
       buttons: board({ plum: ['C8', 'D8', 'E8', 'F8', 'G8', 'C3', 'D3', 'E3', 'F3'] }),
       seams: [first],
+      seamsToWin: 2,
     })
     const { state: next, events } = ok(
       transition(
@@ -371,8 +464,9 @@ describe('transition: costuras e vitória', () => {
     expect(next.current).toBe('s1')
   })
 
-  it('com 2 linhas, 9 casas completadas pelo meio vencem de uma vez (2 costuras)', () => {
+  it('com seamsToWin = 2, 9 casas completadas pelo meio vencem de uma vez (2 costuras)', () => {
     const state = scene({
+      seamsToWin: 2,
       hands: { s1: [patchFor('E3')], s2: [stampPatch(3)], s3: [], s4: [] },
       buttons: board({ plum: ['A3', 'B3', 'C3', 'D3', 'F3', 'G3', 'H3', 'I3'] }),
     })
@@ -387,8 +481,8 @@ describe('transition: costuras e vitória', () => {
     expect(next.result).toEqual({ kind: 'win', team: 'plum' })
   })
 
-  it('com 3 linhas, 1 costura vence', () => {
-    const base = start(3, 3, 1, 's1')
+  it('1 costura vence (valor inicial)', () => {
+    const base = start([1, 1, 1], 1, 'plum')
     const state = withState(base, {
       hands: { s1: [patchFor('G3')], s2: [], s3: [] },
       buttons: board({ plum: ['C3', 'D3', 'E3', 'F3'] }),

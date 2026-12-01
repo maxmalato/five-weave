@@ -40,18 +40,22 @@ export interface PatchCounts {
   readonly scissors: number
 }
 
-export interface Formation {
-  readonly players: number
-  readonly teams: 2 | 3
-  readonly seamsToWin: 1 | 2
+/** Quantidade de assentos por linha. */
+export interface TeamSizeLimits {
+  readonly min: number
+  readonly max: number
 }
 
 /** Valores de regra que podem ser calibrados (spec, seção 7). Validados no content. */
 export interface RulesData {
   readonly patchCounts: PatchCounts
-  /** Chave = quantidade de assentos (como texto, por ser JSON). */
+  /** Chave = total de assentos (como texto, por ser JSON). */
   readonly handSizeByPlayers: Readonly<Record<string, number>>
-  readonly formations: readonly Formation[]
+  /** Costuras para vencer (1). */
+  readonly seamsToWin: number
+  /** Assentos por linha (1 a 4). */
+  readonly teamSize: TeamSizeLimits
+  /** As 3 linhas, na ordem da vez (Ameixa → Marfim → Grafite). */
   readonly teamOrder: readonly TeamId[]
 }
 
@@ -63,12 +67,14 @@ export interface Seat {
 }
 
 export interface GameConfig {
-  /** Já na ordem de jogo (alternada entre as linhas). */
+  /**
+   * Assentos de todas as linhas. Dentro de cada linha, a ordem da lista é a ordem do
+   * revezamento (a ordem em que as pessoas entraram).
+   */
   readonly seats: readonly Seat[]
-  readonly teams: 2 | 3
   readonly rugId: string
-  /** Quem começa (revanche). Sem valor, o motor sorteia. */
-  readonly first?: SeatId
+  /** Linha que começa (revanche: a seguinte). Sem valor, o motor sorteia. */
+  readonly firstTeam?: TeamId
 }
 
 /** Dados resolvidos pelo chamador (servidor, sandbox, simulação) a partir do content. */
@@ -90,9 +96,11 @@ export interface GameState {
   /** O tapete em uso (cópia do dado, para o estado ser autossuficiente). */
   readonly rug: RugLayout
   readonly patchCounts: PatchCounts
-  /** Linhas em jogo, na ordem dos dados. */
+  /** As linhas, na ordem da vez (dos dados). */
   readonly teams: readonly TeamId[]
-  readonly seamsToWin: 1 | 2
+  /** Linha que começou a partida (para a revanche). */
+  readonly firstTeam: TeamId
+  readonly seamsToWin: number
   readonly handSize: number
   /** 100 entradas. */
   readonly buttons: readonly (TeamId | null)[]
@@ -105,9 +113,12 @@ export interface GameState {
   /** ESCONDIDO: cada mão só vai para o próprio assento. */
   readonly hands: Readonly<Record<SeatId, readonly PatchId[]>>
   readonly current: SeatId
+  /** Quem joga na próxima vez de cada linha (revezamento dentro da linha). */
+  readonly nextInTeam: Readonly<Record<TeamId, SeatId>>
   /** Já trocou neste turno. */
   readonly swapped: boolean
-  readonly consecutiveSkips: number
+  /** Assentos pulados desde a última jogada (todos pulados = empate). */
+  readonly skipped: readonly SeatId[]
   readonly turn: number
   readonly status: 'playing' | 'finished'
   readonly result: GameResult | null
@@ -196,7 +207,7 @@ export interface LegalMoves {
 export interface PublicView {
   readonly rugId: string
   readonly seats: readonly Seat[]
-  readonly seamsToWin: 1 | 2
+  readonly seamsToWin: number
   readonly buttons: readonly (TeamId | null)[]
   readonly basket: readonly PatchId[]
   readonly bagCount: number

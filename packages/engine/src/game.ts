@@ -1,5 +1,5 @@
 import { CELL_COUNT } from './constants.ts'
-import { findFormation, handSizeFor, teamsFor } from './formation.ts'
+import { handSizeFor, membersOf, teamCounts, validTeams } from './formation.ts'
 import { canDraw, isDead, isStuck, playableCells, teamOf } from './moves.ts'
 import { allPatchIds, patchKind, totalPatches } from './patches.ts'
 import { createRng, nextInt, shuffle } from './rng.ts'
@@ -26,7 +26,15 @@ import { at } from './util.ts'
 /** Cópia mutável do estado, usada só dentro de uma transição (a entrada nunca muda). */
 interface Draft extends Omit<
   GameState,
-  'buttons' | 'seams' | 'bag' | 'basket' | 'hands' | 'current' | 'swapped'
+  | 'buttons'
+  | 'seams'
+  | 'bag'
+  | 'basket'
+  | 'hands'
+  | 'current'
+  | 'swapped'
+  | 'nextInTeam'
+  | 'skipped'
 > {
   buttons: (TeamId | null)[]
   seams: Seam[]
@@ -34,8 +42,9 @@ interface Draft extends Omit<
   basket: PatchId[]
   hands: Record<SeatId, PatchId[]>
   current: SeatId
+  nextInTeam: Record<TeamId, SeatId>
   swapped: boolean
-  consecutiveSkips: number
+  skipped: SeatId[]
   turn: number
   status: GameState['status']
   result: GameResult | null
@@ -50,16 +59,31 @@ function draftOf(state: GameState): Draft {
     bag: [...state.bag],
     basket: [...state.basket],
     hands: Object.fromEntries(Object.entries(state.hands).map(([seat, hand]) => [seat, [...hand]])),
+    nextInTeam: { ...state.nextInTeam },
+    skipped: [...state.skipped],
   }
 }
 
 const reject = (reason: RejectReason): TransitionResult => ({ ok: false, reason })
 
-/** Próximo assento na ordem de jogo (alternada entre as linhas). */
-function nextSeat(state: GameState): SeatId {
-  const seats = state.config.seats
-  const index = seats.findIndex((s) => s.id === state.current)
-  return at(seats, (index + 1) % seats.length).id
+/** O membro seguinte da linha, em revezamento (volta ao primeiro depois do último). */
+function memberAfter(state: Pick<GameState, 'config'>, team: TeamId, seat: SeatId): SeatId {
+  const members = membersOf(state.config.seats, team)
+  const index = members.findIndex((s) => s.id === seat)
+  return at(members, (index + 1) % members.length).id
+}
+
+/**
+ * Passa a vez para a linha seguinte (Ameixa → Marfim → Grafite → Ameixa…) e, dentro dela,
+ * para quem é o próximo do revezamento. Cada linha joga 1 vez por rodada, seja qual for o
+ * tamanho dela.
+ */
+function passToNextTeam(d: Draft): void {
+  const team = teamOf(d, d.current)
+  const nextTeam = at(d.teams, (d.teams.indexOf(team) + 1) % d.teams.length)
+  const seat = d.nextInTeam[nextTeam]
+  d.current = seat
+  d.nextInTeam[nextTeam] = memberAfter(d, nextTeam, seat)
 }
 
 function finish(d: Draft, result: GameResult, events: GameEvent[]): void {
@@ -105,12 +129,12 @@ function takeFromHand(d: Draft, seat: SeatId, patchId: PatchId): void {
 }
 
 /**
- * Passa a vez e pula, em sequência, quem não tem jogada. Se todos pularem em sequência (uma
- * volta completa), a partida termina empatada.
+ * Passa a vez e pula, em sequência, quem não tem jogada. Se todos os assentos pularem desde a
+ * última jogada, a partida termina empatada.
  */
 function advance(d: Draft, events: GameEvent[]): void {
   for (;;) {
-    d.current = nextSeat(d)
+    passToNextTeam(d)
     d.swapped = false
     d.turn += 1
     events.push({ type: 'turn-passed', next: d.current })
@@ -122,8 +146,8 @@ function advance(d: Draft, events: GameEvent[]): void {
 /** Pula o assento da vez. Devolve `true` se a partida acabou empatada. */
 function skip(d: Draft, events: GameEvent[]): boolean {
   events.push({ type: 'turn-skipped', seat: d.current })
-  d.consecutiveSkips += 1
-  if (d.consecutiveSkips >= d.config.seats.length) {
+  if (!d.skipped.includes(d.current)) d.skipped.push(d.current)
+  if (d.skipped.length >= d.config.seats.length) {
     finish(d, { kind: 'draw' }, events)
     return true
   }
@@ -132,7 +156,7 @@ function skip(d: Draft, events: GameEvent[]): boolean {
 
 /** Fim de uma jogada (botão posto ou cortado): zera os pulos e passa a vez. */
 function endTurn(d: Draft, events: GameEvent[]): void {
-  d.consecutiveSkips = 0
+  d.skipped = []
   advance(d, events)
 }
 
@@ -140,13 +164,14 @@ function validSeats(config: GameConfig, teams: readonly TeamId[]): boolean {
   const ids = config.seats.map((s) => s.id)
   if (new Set(ids).size !== ids.length) return false
   if (ids.some((id) => id.length === 0 || id === 'table')) return false
-  if (!config.seats.every((seat, i) => seat.team === teams[i % teams.length])) return false
-  return config.first === undefined || ids.includes(config.first)
+  if (!config.seats.every((seat) => teams.includes(seat.team))) return false
+  return config.firstTeam === undefined || teams.includes(config.firstTeam)
 }
 
 /**
- * Começa uma partida: valida a formação e os assentos, monta os retalhos, embaralha o saco com
- * a semente, distribui as mãos e sorteia quem começa (ou usa `config.first`, na revanche).
+ * Começa uma partida: valida as linhas e os assentos, monta os retalhos, embaralha o saco com
+ * a semente, distribui as mãos e sorteia a linha que começa, com chances iguais (ou usa
+ * `config.firstTeam`, na revanche). Joga primeiro o 1º assento dessa linha.
  * Os dados (regras e tapete) vêm do chamador, já validados pelo content.
  */
 export function newGame(config: GameConfig, data: GameData, seed: number): NewGameResult {
@@ -154,13 +179,12 @@ export function newGame(config: GameConfig, data: GameData, seed: number): NewGa
   if (rug.id !== config.rugId) return { ok: false, reason: 'rug-mismatch' }
   if (validateRugLayout(rug).length > 0) return { ok: false, reason: 'invalid-rug' }
   const players = config.seats.length
-  const formation = findFormation(rules, players, config.teams)
+  const teams = [...rules.teamOrder]
+  if (!validSeats(config, teams)) return { ok: false, reason: 'invalid-seats' }
   const handSize = handSizeFor(rules, players)
-  if (formation === undefined || handSize === null) {
+  if (!validTeams(rules, teamCounts(rules, config.seats)) || handSize === null) {
     return { ok: false, reason: 'invalid-formation' }
   }
-  const teams = teamsFor(rules, config.teams)
-  if (!validSeats(config, teams)) return { ok: false, reason: 'invalid-seats' }
   if (handSize * players > totalPatches(rules.patchCounts)) {
     return { ok: false, reason: 'not-enough-patches' }
   }
@@ -172,19 +196,29 @@ export function newGame(config: GameConfig, data: GameData, seed: number): NewGa
   const hands: Record<SeatId, PatchId[]> = {}
   for (const seat of config.seats) hands[seat.id] = bag.splice(bag.length - handSize, handSize)
 
-  let first = config.first
-  if (first === undefined) {
-    const drawn = nextInt(rng, players)
+  let firstTeam = config.firstTeam
+  if (firstTeam === undefined) {
+    const drawn = nextInt(rng, teams.length)
     rng = drawn.rng
-    first = at(config.seats, drawn.value).id
+    firstTeam = at(teams, drawn.value)
   }
+  const first = at(membersOf(config.seats, firstTeam), 0).id
+  const nextInTeam = Object.fromEntries(
+    teams.map((team) => [
+      team,
+      team === firstTeam
+        ? memberAfter({ config }, team, first)
+        : at(membersOf(config.seats, team), 0).id,
+    ]),
+  ) as Record<TeamId, SeatId>
 
   const d: Draft = {
     config,
     rug,
     patchCounts: rules.patchCounts,
     teams,
-    seamsToWin: formation.seamsToWin,
+    firstTeam,
+    seamsToWin: rules.seamsToWin,
     handSize,
     buttons: new Array<TeamId | null>(CELL_COUNT).fill(null),
     seams: [],
@@ -192,8 +226,9 @@ export function newGame(config: GameConfig, data: GameData, seed: number): NewGa
     basket: [],
     hands,
     current: first,
+    nextInTeam,
     swapped: false,
-    consecutiveSkips: 0,
+    skipped: [],
     turn: 1,
     status: 'playing',
     result: null,

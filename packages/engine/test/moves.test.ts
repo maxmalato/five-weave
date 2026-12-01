@@ -13,7 +13,7 @@ import {
 import { RUG } from './fixtures.ts'
 import { NEEDLE, SCISSORS, board, c, stampPatch, start, withState } from './helpers.ts'
 
-const base = start(4, 2, 1, 's1') // s1 e s3: Ameixa; s2 e s4: Marfim
+const base = start([2, 1, 1], 1, 'plum') // s1 e s4: Ameixa; s2: Marfim; s3: Grafite
 const [a, b] = cellsOfStamp(RUG, 0) as [number, number]
 
 describe('playableCells e isDead', () => {
