@@ -18,8 +18,8 @@ describe('data/rules.json (valores iniciais das regras)', () => {
     expect(validTeams(rules, [5, 1, 1])).toBe(false)
   })
 
-  it('sem compensação de mão para linhas menores (valor inicial)', () => {
-    expect(rules.handCompensation).toBe(0)
+  it('compensação de mão para linhas menores calibrada na Etapa 2 (0,6)', () => {
+    expect(rules.handCompensation).toBe(0.6)
   })
 
   it('1 costura para vencer', () => {

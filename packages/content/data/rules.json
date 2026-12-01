@@ -12,7 +12,7 @@
     "11": 3,
     "12": 3
   },
-  "handCompensation": 0,
+  "handCompensation": 0.6,
   "seamsToWin": 1,
   "teamSize": { "min": 1, "max": 4 },
   "teamOrder": ["plum", "ivory", "graphite"]
