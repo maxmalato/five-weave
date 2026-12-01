@@ -4,7 +4,7 @@ Instruções para o Claude Code neste repositório. Leia antes de qualquer taref
 
 ## O projeto
 
-Trama de Cinco (`five-weave`): jogo de **alinhar 5 botões** para o navegador, de 2 a 12 assentos (pessoas ou bots), no modo **mesa + celulares**: uma tela grande (TV, notebook ou tablet) mostra o tapete e cada celular é a mão de uma pessoa. Tema têxtil: tapete (10 × 10 estampas), botões, retalhos (cartas), Agulha (vale para qualquer casa livre), Tesoura (corta um botão de outra linha) e costura (5 botões em fila). Com 2 linhas (equipes) vence quem fizer 2 costuras; com 3 linhas, 1. Roda em celular, tablet, desktop e Smart TV com navegador, como PWA. Todas as idades (8+).
+Trama de Cinco (`five-weave`): jogo de **alinhar 5 botões** para o navegador, de 3 a 12 assentos (pessoas ou bots), sempre em **3 linhas** de 1 a 4 assentos, no modo **mesa + celulares**: uma tela grande (TV, notebook ou tablet) mostra o tapete e cada celular é a mão de uma pessoa. Tema têxtil: tapete (10 × 10 estampas), botões, retalhos (cartas), Agulha (vale para qualquer casa livre), Tesoura (corta um botão de outra linha) e costura (5 botões em fila). Vence a primeira linha que fizer 1 costura. A vez passa **por linha** (Ameixa → Marfim → Grafite), com revezamento dentro de cada linha, para linhas de tamanhos diferentes jogarem o mesmo número de turnos. Roda em celular, tablet, desktop e Smart TV com navegador, como PWA. Todas as idades (8+).
 
 - Regras: `docs/five-weave-rules.md`.
 - Especificação técnica: `docs/five-weave-tech-spec.md`.
@@ -45,7 +45,7 @@ Respostas ao dono do projeto em PT-BR.
 Arquitetura limpa: dependências apontam para dentro (UI e servidor dependem do motor; o motor não depende de ninguém).
 
 - `packages/engine`: motor de regras em TypeScript puro. `transition(state, action, ctx)` é pura e devolve `{ ok, state, events, reason }`. Sem APIs de navegador ou da Cloudflare, sem I/O. Aleatoriedade só por PRNG com semente (nunca `Math.random`). Costuras ficam **registradas no estado** (`seams`, cada uma com exatamente 5 casas); os botões travados são derivados delas. Só os 5 botões da costura travam; os extras na mesma fila continuam cortáveis.
-- `packages/content`: símbolos, cores, tapete `rug-1`, textos PT-BR e EN, listas de apelidos.
+- `packages/content`: símbolos, cores, tapete `rug-1`, textos PT-BR e EN, listas de apelidos (sugestão de nome).
 - `packages/protocol`: tipos das mensagens cliente/servidor.
 - `packages/kit`: salas, assentos, reconexão, limites e modo mesa, **agnóstico de jogo** (só conhece `GameDefinition`). Vem do `senhorio-web` e do `village-flood`.
 - `packages/bots`: `botMove` (políticas ideal, casual e aleatória), funções puras, **só sobre `SeatView`**.
@@ -83,7 +83,7 @@ pnpm --filter @five-weave/sim simulate      # simulação com bots (fora do pnpm
 pnpm --filter @five-weave/sim rug:evaluate  # métricas do tapete
 ```
 
-Dados do jogo: `packages/content/data/rules.json` (valores de regra), `data/nicknames.json` (apelidos) e `rugs/*.json` (tapetes gerados; o `rug-dev` é **provisório**). Todos validados com Zod (`zod/mini`) ao carregar. O motor recebe regras e tapete como dados: `newGame(config, { rules, rug }, seed)`.
+Dados do jogo: `packages/content/data/rules.json` (valores de regra), `data/nicknames.json` (apelidos que sugerem o nome) e `rugs/*.json` (tapetes gerados; o `rug-dev` é **provisório**). Todos validados com Zod (`zod/mini`) ao carregar. O motor recebe regras e tapete como dados: `newGame(config, { rules, rug }, seed)`.
 
 Pacotes: `@five-weave/engine`, `content`, `protocol`, `kit`, `bots`, `sim`, `web` e `server`. As versões das dependências ficam no catálogo do `pnpm-workspace.yaml` (use `"catalog:"` nos `package.json`). O pnpm bloqueia versões publicadas há menos de 1 dia e scripts de instalação fora da lista `allowBuilds`: não desligue essas proteções.
 
@@ -117,7 +117,8 @@ Para rodar o E2E com um Chromium já instalado (sem `playwright install`), defin
 - O servidor é a única fonte da verdade: valida `actorsOf` e toda ação antes de aplicar. O cliente nunca é confiável.
 - Token de assento (e de mesa) guardado apenas como hash (SHA-256). Limite de 40 mensagens por 10 s por conexão. Limite de tentativas de entrada em sala (código de 6 caracteres). Sala expira em 12 h.
 - Princípio do menor privilégio em permissões, tokens e acessos.
-- Jogo para todas as idades: sem conta, sem chat, sem texto livre, só apelidos gerados por listas, sem compras, sem anúncios, sem rastreadores, sem analytics (LGPD). Nada de dado pessoal em logs.
+- Jogo para todas as idades: sem conta, sem chat, sem compras, sem anúncios, sem rastreadores, sem analytics (LGPD). Nada de dado pessoal em logs.
+- **Nome do jogador:** único texto livre do jogo. Até 10 caracteres (letras, números e espaço), validado no servidor, com filtro de palavras impróprias, começando com um apelido sorteado; o anfitrião pode trocar um nome impróprio; some com a sala e nunca vai para log (regras, seção 13).
 - Exemplos e testes com dados fictícios (nomes sugeridos: Ana, Bruno, Carla, Diego, Elisa, Fábio; apelidos como "Raposa Atenta"; endereços de exemplo `example.com`).
 - LGPD (dados de crianças) e ECA Digital: o dono do projeto revisa com um advogado antes da publicação. Não afirme conformidade jurídica; registre dúvidas.
 

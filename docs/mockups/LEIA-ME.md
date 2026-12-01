@@ -17,7 +17,7 @@
 | `NeedleCell.dc.html` | Celular 5: Agulha, passo 2 (escolher a casa) |
 | `Waiting.dc.html` | Celular 6: vez de outra pessoa |
 
-- Telas que **ainda não existem** e devem ser desenhadas na Etapa 3 ou 4: início (criar mesa, entrar), **Tesoura** em 2 passos (só botões cortáveis), troca de retalho sem casa (confirmação), confirmação de jogada, aviso "bot assumiu", aviso "pessoa voltou", "saco reabastecido", "a mesa saiu do ar", empate, aviso de mesa não disponível em celular, formação inválida (5, 7 ou 11 pessoas) com opção de bot, versão do tapete para 12 assentos.
+- Telas que **ainda não existem** e devem ser desenhadas na Etapa 3 ou 4: início (criar mesa, entrar), **Tesoura** em 2 passos (só botões cortáveis), troca de retalho sem casa (confirmação), confirmação de jogada, aviso "bot assumiu", aviso "pessoa voltou", "saco reabastecido", "a mesa saiu do ar", empate, aviso de mesa não disponível em celular, montagem das 3 linhas no lobby (linha vazia ou com mais de 4 bloqueada; bots opcionais), nome livre com o apelido sorteado como sugestão, versão do tapete para 12 assentos.
 
 ## Os mockups são ilustrativos
 
@@ -29,8 +29,8 @@ O caso dos mockups (3 linhas de 2 pessoas, uma partida em andamento) ilustra o *
 | Código da mesa de exemplo ("K7P4QX"). | O código tem **6 caracteres**, do `packages/kit`, e o QR aparece **sempre** no lobby da mesa. |
 | QR de exemplo (padrão pseudoaleatório) e endereço `trama.example/entrar`. | O QR é gerado pela biblioteca aprovada, com o endereço real da mesa. |
 | Logo em SVG inline nos cabeçalhos. | O logo vem de `docs/brand/` (provisório). |
-| Nomes "Raposa Atenta", "Capivara Serena", "Bot Pardal" etc. | Exemplos. No jogo, apelidos montados por listas. |
-| "5 pessoas: falta 1 para fechar 3 linhas de 2." | Aparece quando a formação é inválida (5, 7 ou 11 pessoas). O texto vem das regras de formação. |
+| Nomes "Raposa Atenta", "Capivara Serena", "Bot Pardal" etc. | Exemplos. No jogo, nome livre de até 10 caracteres, que começa com um apelido sorteado. |
+| "5 pessoas: falta 1 para fechar 3 linhas de 2." | **Desatualizado:** linhas de tamanhos diferentes são válidas (por exemplo 2-2-1, regras, seção 4). O lobby só bloqueia linha vazia ou com mais de 4 assentos. |
 | Chips do tapete e a "maior fila" ilustrativos; no mockup de fim, Marfim com fila de 4 e Ameixa com 5 em diagonal. | Tudo derivado do estado: botões, `seams` guardadas e `longestRun`. |
 | Mesa mostra "Linha Ameixa: maior fila 4 de 5". | `longestRun` só serve para exibir (a costura vem de `state.seams`). Com a Borla, a fila conta a Borla como botão da linha. |
 | Fio da costura desenhado por uma `div` girada. | `SeamThread` em SVG, por cima das casas da costura. |

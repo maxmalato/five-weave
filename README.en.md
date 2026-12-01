@@ -2,7 +2,7 @@
 
 [Versão em português](README.md)
 
-A browser game about lining up 5 buttons, for 2 to 12 people (or bots), 20 to 40 minutes, for all ages (8+). The big screen (TV, notebook or tablet) is the **rug**, and each phone is a person's **hand**: the patches only appear there. Whoever links 5 buttons in a row makes a **seam** (only those 5 buttons get locked). With 2 teams, the first to make 2 seams wins; with 3 teams, 1.
+A browser game about lining up 5 buttons, for 3 to 12 players (people or bots) in 3 teams, 20 to 40 minutes, for all ages (8+). The big screen (TV, notebook or tablet) is the **rug**, and each phone is a person's **hand**: the patches only appear there. Whoever links 5 buttons in a row makes a **seam** (only those 5 buttons get locked). The first team to make 1 seam wins. Turns go team by team, so teams of different sizes play the same number of times.
 
 It runs on phones, tablets, desktops and Smart TVs with a browser, as a PWA.
 
@@ -13,7 +13,7 @@ It runs on phones, tablets, desktops and Smart TVs with a browser, as a PWA.
 - On your turn, play a patch and put a button on one of the two cells with the same stamp.
 - **Needle:** works on any free cell. **Scissors:** cuts a button from another team.
 - The 4 corners (Tassels) count for every team.
-- Teams: Plum, Ivory and Graphite.
+- Always 3 teams (Plum, Ivory and Graphite), with 1 to 4 players each. Bots are optional.
 
 ## Mode
 
@@ -48,7 +48,7 @@ Layout: `packages/engine` (rules engine, pure and deterministic), `content` (tex
 
 ## Privacy
 
-No accounts, no chat, no hints, no free text, no ads and no trackers. Nicknames are generated from lists.
+No accounts, no chat, no hints, no ads and no trackers. The only free text is the player's name (up to 10 characters, filtered), which is deleted with the room.
 
 ## License
 

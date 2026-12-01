@@ -6,9 +6,9 @@ Valores marcados **(inicial)** e regras marcadas **(a testar)** no documento de 
 
 ## 1. Objetivos e fora de escopo (v1)
 
-Objetivos: jogo de alinhar botões para 2 a 12 assentos (pessoas ou bots), no modo **mesa + celulares**: uma tela grande (TV, notebook ou tablet) mostra o tapete e cada celular é a mão de uma pessoa. PWA para celular, tablet, desktop e navegador de Smart TV. Um tapete fixo (disposição gerada e validada), 12 símbolos × 4 cores, retalhos, Agulha e Tesoura, costuras, bots (ideal, casual, aleatório) e simulação em lote.
+Objetivos: jogo de alinhar botões para 3 a 12 assentos (pessoas ou bots), sempre em 3 linhas de 1 a 4 assentos,, no modo **mesa + celulares**: uma tela grande (TV, notebook ou tablet) mostra o tapete e cada celular é a mão de uma pessoa. PWA para celular, tablet, desktop e navegador de Smart TV. Um tapete fixo (disposição gerada e validada), 12 símbolos × 4 cores, retalhos, Agulha e Tesoura, costuras, bots (ideal, casual, aleatório) e simulação em lote.
 
-Fora de escopo da v1: contas, ranking, chat, texto livre, dicas ou sugestões de jogada, online "cada um em casa" (tabuleiro e mão no mesmo aparelho), partida solo contra bots, vários tapetes, temporizador de turno, compras e anúncios (seções 12 e 13).
+Fora de escopo da v1: contas, ranking, chat, texto livre além do nome do jogador (até 10 caracteres), dicas ou sugestões de jogada, online "cada um em casa" (tabuleiro e mão no mesmo aparelho), partida solo contra bots, vários tapetes, temporizador de turno, compras e anúncios (seções 12 e 13).
 
 ## 2. Stack proposta
 
@@ -22,7 +22,7 @@ TypeScript estrito, Svelte 5, Vite, `vite-plugin-pwa` (Workbox), pnpm monorepo, 
 apps/web            Svelte 5 PWA (tela da mesa, tela do jogador, sandbox de desenvolvimento)
 apps/server         Worker + Durable Object (sala)
 packages/engine     regras puras, tapete, costuras, PRNG (sem I/O)
-packages/content    símbolos, cores, tapete rug-1, textos PT-BR e EN, listas de apelidos
+packages/content    símbolos, cores, tapete rug-1, textos PT-BR e EN, listas de apelidos (sugestão de nome)
 packages/protocol   tipos de mensagem cliente/servidor
 packages/kit        salas, assentos, reconexão, limites, modo mesa (agnóstico de jogo)
 packages/bots       botMove e as políticas ideal, casual e aleatória
@@ -70,13 +70,12 @@ interface RugLayout {           // dado, em packages/content (seção 6)
   cells: (StampId | null)[]     // 100 entradas; null = Borla (cantos)
 }
 
-interface Seat { id: SeatId; team: TeamId; kind: 'human' | 'bot'; nickname: string }
+interface Seat { id: SeatId; team: TeamId; kind: 'human' | 'bot'; nickname: string }  // nome livre, até 10 caracteres (validado no servidor)
 
 interface GameConfig {
-  seats: Seat[]                 // já na ordem de jogo (alternada entre as linhas)
-  teams: 2 | 3
+  seats: Seat[]                 // as 3 linhas; dentro de cada linha, a ordem é a do revezamento
   rugId: string
-  first?: SeatId                // revanche: quem começa; sem valor, o motor sorteia
+  firstTeam?: TeamId            // revanche: a linha que começa; sem valor, o motor sorteia a linha
 }
 
 interface GameData {            // resolvido pelo chamador a partir do content
@@ -95,8 +94,9 @@ interface GameState {
   config: GameConfig
   rug: RugLayout                // cópia do tapete: o estado é autossuficiente
   patchCounts: PatchCounts      // dos dados; define os PatchId
-  teams: TeamId[]               // linhas em jogo, na ordem dos dados
-  seamsToWin: 1 | 2             // 2 com 2 linhas; 1 com 3 linhas
+  teams: TeamId[]               // as 3 linhas, na ordem da vez (dos dados)
+  firstTeam: TeamId             // linha que começou (para a revanche)
+  seamsToWin: number            // 1 (dos dados)
   buttons: (TeamId | null)[]    // 100 entradas
   seams: Seam[]                 // costuras feitas; nunca diminuem; guardadas no estado
   bag: PatchId[]                // ordem escondida
@@ -105,7 +105,8 @@ interface GameState {
   handSize: number
   current: SeatId
   swapped: boolean              // já trocou neste turno
-  consecutiveSkips: number
+  nextInTeam: Record<TeamId, SeatId>  // quem joga na próxima vez de cada linha (revezamento)
+  skipped: SeatId[]             // assentos pulados desde a última jogada (todos = empate)
   turn: number
   status: 'playing' | 'finished'
   result: { kind: 'win'; team: TeamId } | { kind: 'draw' } | null
@@ -137,7 +138,7 @@ type GameEvent =
 ```ts
 interface PublicView {
   rugId: string                           // o cliente carrega o tapete do content
-  seats: Seat[]; seamsToWin: 1 | 2
+  seats: Seat[]; seamsToWin: number
   buttons: (TeamId | null)[]
   basket: PatchId[]; bagCount: number
   handCounts: Record<SeatId, number>
@@ -173,11 +174,11 @@ Todas puras, sem I/O, sem `Date` e sem `Math.random`. Aleatoriedade só pelo PRN
 - `cutTargets(state, team)`: casas com botão de outra linha e que não estão travadas.
 - `playableCells(state, seat, patchId)`: estampa → as casas livres entre as 2 da estampa; Agulha → todas as casas livres (exceto Borlas); Tesoura → `cutTargets`.
 - `isDead(state, seat, patchId)` (a Tesoura depende da linha do assento): sem nenhuma casa jogável (estampa com as 2 casas ocupadas; Agulha sem casa livre; Tesoura sem alvo).
-- `validFormation(rules, players, teams)`: com os dados iniciais, `teams: 2` exige `players ∈ {2,4,6,8,10,12}`; `teams: 3` exige `players ∈ {3,6,9,12}`. `completeWithBots(rules, players)`: 5 → 6, 7 → 8, 11 → 12. `handSizeFor(rules, players)` e `seamsToWinFor(rules, teams)` vêm dos dados (seção 7).
+- `validTeams(rules, counts)`: sempre as 3 linhas, cada uma com `teamSize.min` a `teamSize.max` assentos (1 a 4), e um tamanho de mão para o total. `teamCounts(rules, seats)`, `minPlayers` (3), `maxPlayers` (12), `botsNeeded(rules, humans)` (com 1 pessoa, 2 bots) e `handSizeFor(rules, players)` vêm dos dados (seção 7). `membersOf(seats, team)` dá a ordem do revezamento.
 - `canShowTable({ width, height })` fica no `packages/kit` (modo mesa), não no motor.
 - `viewFor(state, seat | 'table')`: ver 4.1 e a seção 11 (vazamento).
 
-**`newGame(config, data, seed)`:** valida a formação, os assentos (ids únicos, nenhum chamado `table`, ordem alternada) e o tapete; monta os retalhos a partir dos dados; embaralha o saco com o PRNG; distribui as mãos; sorteia quem começa (ou usa `config.first`); devolve `{ ok: true, state, events }` com o evento `game-started`, ou `{ ok: false, reason }` com `rug-mismatch`, `invalid-rug`, `invalid-formation`, `invalid-seats` ou `not-enough-patches`.
+**`newGame(config, data, seed)`:** valida as linhas (3, de 1 a 4 assentos cada), os assentos (ids únicos, nenhum chamado `table`, linha conhecida) e o tapete; monta os retalhos a partir dos dados; embaralha o saco com o PRNG; distribui as mãos; sorteia a **linha** que começa, com chances iguais (ou usa `config.firstTeam`), e começa pelo 1º assento dela; devolve `{ ok: true, state, events }` com o evento `game-started`, ou `{ ok: false, reason }` com `rug-mismatch`, `invalid-rug`, `invalid-formation`, `invalid-seats` ou `not-enough-patches`.
 
 **`transition(state, action, ctx)`:** devolve `{ ok: true, state, events } | { ok: false, reason }` e **nunca muta a entrada**. Razões: `game-over`, `not-your-turn`, `invalid-action` (formato inválido), `patch-not-in-hand`, `wrong-patch-kind`, `cell-not-allowed`, `swap-already-used`, `patch-not-dead`, `nothing-to-draw`.
 
@@ -186,7 +187,7 @@ Ordem de cada ação:
 1. **`swap`:** exige `!swapped`, retalho na mão e `isDead`. **Compra primeiro** (se o saco estiver vazio, embaralha o cesto de volta, com evento `bag-reshuffled`; se saco e cesto estiverem vazios, recusa com `nothing-to-draw`) e **só depois** põe o retalho trocado no cesto. Assim o mesmo retalho nunca volta na mesma troca. Marca `swapped = true`. O turno **não** passa. Depois verifica `autoSkipIfStuck`.
 2. **`play-stamp` / `play-needle`:** valida a casa por `playableCells`; põe o botão da linha do assento; repõe a mão (compra antes de pôr o retalho jogado no cesto, com a mesma regra de embaralhar); evento `button-placed`; chama `newSeams` e guarda as novas costuras em `state.seams` (emite `seam-formed` para cada uma); se o total de costuras da linha chegar a `seamsToWin`, emite `game-finished`.
 3. **`cut` (Tesoura):** valida a casa em `cutTargets`; esvazia a casa; repõe a mão; evento `button-cut`. Não põe botão.
-4. **Fim do turno:** zera `swapped` e `consecutiveSkips`, avança `current` (ordem alternada entre linhas), incrementa `turn` e emite `turn-passed`. Se o próximo assento não tem jogada (`autoSkipIfStuck`), emite `turn-skipped`, incrementa `consecutiveSkips` e segue. Se `consecutiveSkips` chegar ao número de assentos, `status = 'finished'` com `draw`.
+4. **Fim do turno:** zera `swapped` e `skipped` e passa a vez **por linha**: a linha seguinte (Ameixa → Marfim → Grafite → Ameixa…) joga com `nextInTeam[linha]`, que avança para o próximo membro dela (revezamento). Incrementa `turn` e emite `turn-passed`. Se o assento da vez não tem jogada (`autoSkipIfStuck`), emite `turn-skipped`, acrescenta o assento a `skipped` e segue. Quando `skipped` tiver todos os assentos, `status = 'finished'` com `draw`.
 
 `autoSkipIfStuck(state, seat)`: verdadeiro quando nenhum retalho da mão tem jogada **e** (já houve troca neste turno **ou** a troca é impossível por falta de retalho para comprar **ou** a mão está vazia). No início do turno com retalhos mortos, a pessoa **escolhe** trocar (a troca é uma ação), então não há pulo automático.
 
@@ -209,24 +210,25 @@ Tudo que as regras marcam **(inicial)** vive em dados validados por schema, não
 ```ts
 interface RulesData {                          // packages/content/data/rules.json
   patchCounts: { stampCopies: number; needles: number; scissors: number }  // inicial: 2, 4, 4
-  handSizeByPlayers: Record<string, number>   // {"2":7, "3":6, "4":6, "6":5, "8":4, "9":4, "10":3, "12":3}
-  formations: { players: number; teams: 2 | 3; seamsToWin: 1 | 2 }[]
-  teamOrder: TeamId[]                          // ['plum','ivory','graphite']
+  handSizeByPlayers: Record<string, number>   // 3–4: 6, 5–6: 5, 7–9: 4, 10–12: 3 (todo total de 3 a 12)
+  seamsToWin: number                           // 1
+  teamSize: { min: number; max: number }       // 1 a 4 assentos por linha
+  teamOrder: TeamId[]                          // ['plum','ivory','graphite']: as 3 linhas, na ordem da vez
 }
 interface BotData { casual: { mistakeRate: number; ignoreThreatRate: number; wasteSpecialRate: number } }
 ```
 
-Textos (PT-BR e EN, i18n desde o início) e listas de apelidos ficam em `packages/content`. Os dados são validados com Zod (`zod/mini`) ao carregar, com regras cruzadas (tamanho de mão para cada formação, retalhos suficientes para as mãos, `seamsToWin` coerente por quantidade de linhas, tapete com as restrições duras). Apelidos: adjetivo + animal, com concordância de gênero em PT-BR ("Raposa Atenta") e adjetivo antes em inglês ("Watchful Fox"). `appName` é uma constante única de i18n (nome provisório).
+Textos (PT-BR e EN, i18n desde o início) e listas de apelidos ficam em `packages/content`. Os dados são validados com Zod (`zod/mini`) ao carregar, com regras cruzadas (tamanho de mão para todo total possível de assentos, retalhos suficientes para as mãos, `teamSize` coerente, tapete com as restrições duras). Apelidos sorteados (adjetivo + animal, com concordância de gênero em PT-BR, "Raposa Atenta", e adjetivo antes em inglês, "Watchful Fox") só preenchem o campo de nome; o nome final é livre (seção 8). `appName` é uma constante única de i18n (nome provisório).
 
 ## 8. Protocolo e salas
 
 - Reaproveitar o protocolo do `kit`: código de sala **sempre de 6 caracteres** (alfabeto sem caracteres ambíguos como 0/O e 1/I/L; confirmar com o `kit`), token de assento guardado como hash SHA-256, limite de 40 mensagens por 10 s, expiração de 12 h, assento de mesa com token próprio.
 - **Fluxo:** a tela da mesa cria a sala (`create-room`, só se `canShowTable(window.screen)`), mostra o código de **6 caracteres**, o endereço curto e o **QR, sempre** (em qualquer versão; o QR abre a sala já com o código). Não há senha separada. Cada celular entra com o código (`join`), recebe um apelido sorteado e um token de assento. O primeiro assento é o **anfitrião**.
-- **Lobby (fase `lobby`):** o anfitrião envia `set-formation`, `add-bot`, `remove-bot`, `reroll-nickname` (cada pessoa para o próprio assento) e `start`. O servidor valida `validFormation` e chama `newGame`. Entrar novos assentos só é aceito no lobby.
+- **Lobby (fase `lobby`):** o anfitrião envia `set-team` (move um assento de linha), `add-bot`, `remove-bot`, `rename-seat` (trocar nome impróprio por um apelido sorteado) e `start`; cada pessoa envia `set-name` para o próprio assento. O servidor valida `validTeams` e chama `newGame`. Entrar novos assentos só é aceito no lobby.
 - **Partida (fase `playing`):** `action` (só de `actorsOf(state)`), `state` (sempre o resultado de `viewFor`, mais os `events` públicos da transição, para a mesa animar), `resync` (visão completa na reconexão) e eventos de desconexão (`seat-away`, `bot-took-over`, `player-returned`, `table-away`, `table-back`).
 - O servidor guarda o estado completo (com mãos e saco) e **só envia `viewFor`**. Nenhuma mensagem, log ou erro pode conter mão alheia, ordem do saco ou a semente.
 - A semente é gerada no servidor (fonte de aleatoriedade do ambiente).
-- Sem contas, só apelido gerado por listas. Nada de dado pessoal em logs.
+- Sem contas. **Nome do jogador:** texto livre de até 10 caracteres (só letras, números e espaço), validado no servidor com filtro de palavras impróprias (PT-BR e EN); começa preenchido com um apelido sorteado; some com a sala e nunca vai para log (regras, seção 13). Nada de dado pessoal em logs.
 
 ## 9. Desconexão e bots
 
@@ -249,7 +251,7 @@ Máquina de estados por assento humano, do `kit`: `connected` → `away` → `bo
 Telas (alinhadas aos mockups em `docs/mockups/`):
 
 - **Mesa (tela grande):** lobby (QR, código, linhas e pessoas, formação), tapete em jogo (vez, linhas e maior fila (`longestRun`), última jogada, cesto, saco, Borlas), fim da partida (costuras, classificação, revanche). Avisos: bot assumiu, pessoa voltou, saco reabastecido, mesa sem conexão.
-- **Celular (jogador):** entrar na mesa (apelido), minha mão e vez, escolher a casa (até 2 botões grandes com coordenadas + mapa pequeno só para orientar), **Agulha em 2 passos** (4 partes do tapete, depois a grade 5 × 5), **Tesoura** (mesmos 2 passos, só com botões cortáveis), vez de outra pessoa (mão visível e tapete resumido), confirmação, troca de retalho sem casa, fim da partida.
+- **Celular (jogador):** entrar na mesa (nome, já preenchido com um apelido sorteado), minha mão e vez, escolher a casa (até 2 botões grandes com coordenadas + mapa pequeno só para orientar), **Agulha em 2 passos** (4 partes do tapete, depois a grade 5 × 5), **Tesoura** (mesmos 2 passos, só com botões cortáveis), vez de outra pessoa (mão visível e tapete resumido), confirmação, troca de retalho sem casa, fim da partida.
 - **Sandbox de desenvolvimento** (só em desenvolvimento): uma página que mostra a mesa e vários celulares lado a lado, ligados ao mesmo motor, para testar sem aparelhos. Não é parte do produto.
 
 Componentes sugeridos: `RugBoard`, `RugCell`, `StampGlyph`, `ButtonPiece` (formato por linha + 4 furinhos), `SeamThread` (fio por cima das casas da costura), `TeamList`, `BasketStrip`, `TurnCard`, `LobbyPanel`, `QrBlock`, `PatchCard`, `HandRow`, `CellChoice`, `RegionPicker`, `RegionGrid`, `ConfirmBar`, `ToastNotice`.
@@ -301,7 +303,7 @@ A Borla (canto) é um desenho de borla em mostarda sobre o ladrilho. Os mockups 
 
 ## 11. Testes
 
-- **Unidade:** `newSeams`, `lockedCells` e `longestRun` (filas de 5 a 10 casas, em cada direção; Borla nos cantos e participando de duas costuras; empate entre janelas = a mais perto do topo/esquerda; 6 botões em fila = 1 costura e o 6º continua cortável; 9 casas completadas pelo botão do meio = 2 costuras; 9 casas em que a primeira costura travou as 5 casas do meio = só 1, e esse caso é documentado como dependência de ordem; costuras em direções diferentes na mesma jogada); `playableCells` e `isDead` para cada tipo de retalho; `cutTargets` (botão travado nunca é alvo; botão da própria linha nunca é alvo); `swap` (só 1 por turno, só retalho sem casa, compra antes de descartar, `nothing-to-draw`); reposição e embaralhamento do cesto; `validFormation` e `completeWithBots` (tabela das regras, seção 4); `handSizeFor`; pulo automático e empate por volta completa de pulos; `canShowTable` (tabela: 390×844 celular em pé e deitado = não; 768×1024 tablet = sim; 1280×720 notebook = sim; dobrável aberto); coordenadas ("C4" ↔ índice).
+- **Unidade:** `newSeams`, `lockedCells` e `longestRun` (filas de 5 a 10 casas, em cada direção; Borla nos cantos e participando de duas costuras; empate entre janelas = a mais perto do topo/esquerda; 6 botões em fila = 1 costura e o 6º continua cortável; 9 casas completadas pelo botão do meio = 2 costuras; 9 casas em que a primeira costura travou as 5 casas do meio = só 1, e esse caso é documentado como dependência de ordem; costuras em direções diferentes na mesma jogada); `playableCells` e `isDead` para cada tipo de retalho; `cutTargets` (botão travado nunca é alvo; botão da própria linha nunca é alvo); `swap` (só 1 por turno, só retalho sem casa, compra antes de descartar, `nothing-to-draw`); reposição e embaralhamento do cesto; `validTeams` e `botsNeeded` (regras, seção 4); `handSizeFor`; vez por linha com revezamento (2-2-1, 4-1-1, 1-1-1); sorteio da linha que começa; pulo automático e empate quando todos os assentos pulam; `canShowTable` (tabela: 390×844 celular em pé e deitado = não; 768×1024 tablet = sim; 1280×720 notebook = sim; dobrável aberto); coordenadas ("C4" ↔ índice).
 - **Propriedades (fast-check):**
   - conservação: `bag + basket + todas as mãos` são sempre os 104 retalhos, sem repetição;
   - a quantidade de botões no tapete = botões postos − botões cortados;
@@ -315,7 +317,7 @@ A Borla (canto) é um desenho de borla em mostarda sobre o ladrilho. Os mockups 
 - **Dados do tapete:** `rug-1.json` cumpre as restrições duras (4 Borlas; 48 estampas × 2; distância ≥ 3; vizinhas sem símbolo repetido). O teste roda na CI.
 - **Vazamento:** construir um estado com retalhos reconhecíveis na mão de cada assento e uma ordem de saco conhecida; serializar `viewFor` para **cada assento** e para a **mesa**; garantir que a mesa não tem nenhuma mão, que cada assento só tem a própria mão, e que a ordem do saco e a semente não aparecem em nenhuma visão. O mesmo teste roda no servidor sobre as mensagens enviadas (inclusive `events`: `hand-refilled` só traz a quantidade).
 - **Simulação (`packages/sim`, fora do `pnpm test`):** 10.000 partidas por formação × política de bot. Métricas: vitórias por assento e por linha (vantagem de quem joga primeiro), duração (jogadas), uso de Agulha e Tesoura, retalhos sem casa por fase, empates, vitórias por quadrante, ideal contra aleatório. Relatório em tabela e em JSON versionado. Uma versão reduzida roda na CI e **quebra o build** se uma meta (regras, seção 9) sair do intervalo.
-- **E2E (Playwright):** criar mesa em viewport de tablet; em viewport de celular a opção não aparece; entrar com vários celulares; lobby (formação inválida bloqueada, bots completando); jogar até vencer com costura; Agulha em 2 passos; Tesoura; troca de retalho sem casa; empate; desconexão com bot assumindo e volta; mesa desconectada e reconectada.
+- **E2E (Playwright):** criar mesa em viewport de tablet; em viewport de celular a opção não aparece; entrar com vários celulares; lobby (linhas montadas, linha vazia ou com mais de 4 bloqueada, bots opcionais, nome livre com filtro); jogar até vencer com costura; Agulha em 2 passos; Tesoura; troca de retalho sem casa; empate; desconexão com bot assumindo e volta; mesa desconectada e reconectada.
 - **Acessibilidade (axe-core):** todas as telas.
 - **Aparelhos reais:** celular (inclusive com "site para computador" ligado), tablet, notebook e **navegador de Smart TV** antes de fechar a etapa de mesa. Testar com 12 celulares conectados (carga e reconexão).
 
@@ -330,7 +332,7 @@ A Borla (canto) é um desenho de borla em mostarda sobre o ladrilho. Os mockups 
 
 - Princípio do menor privilégio. Validar toda ação no servidor. O servidor é a única fonte da verdade e a única que conhece as mãos e a ordem do saco.
 - Token de assento só como hash. Limites de frequência por conexão e por tentativa de entrada em sala (o código tem 6 caracteres; proteger contra adivinhação). Sala expira em 12 h.
-- Sem dados pessoais (apelido gerado por listas) e sem credenciais no repositório (variáveis de ambiente e `wrangler secret`; `.env.example` só com valores fictícios).
+- Dados pessoais mínimos (só o nome de até 10 caracteres, que some com a sala) e sem credenciais no repositório (variáveis de ambiente e `wrangler secret`; `.env.example` só com valores fictícios).
 - Nenhum log com mão alheia, ordem do saco ou semente. Erros devolvidos ao cliente não citam esses dados.
 - Sem rastreadores, anúncios ou compras. LGPD e ECA Digital: revisão com advogado antes da publicação.
 - Em exemplos e testes, usar apenas dados fictícios (apelidos como "Raposa Atenta"; nomes de teste Ana, Bruno, Carla, Diego, Elisa, Fábio; endereços de exemplo `example.com`).

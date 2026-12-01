@@ -2,7 +2,7 @@
 
 [English version](README.en.md)
 
-Jogo de alinhar 5 botões para o navegador, para 2 a 12 pessoas (ou bots), de 20 a 40 minutos, para todas as idades (8+). A tela grande (TV, notebook ou tablet) é o **tapete**, e cada celular é a **mão** de uma pessoa: os retalhos aparecem só ali. Quem liga 5 botões em fila faz uma **costura** (só esses 5 botões ficam travados). Com 2 linhas vence quem fizer 2 costuras; com 3 linhas, 1.
+Jogo de alinhar 5 botões para o navegador, para 3 a 12 jogadores (pessoas ou bots) em 3 linhas, de 20 a 40 minutos, para todas as idades (8+). A tela grande (TV, notebook ou tablet) é o **tapete**, e cada celular é a **mão** de uma pessoa: os retalhos aparecem só ali. Quem liga 5 botões em fila faz uma **costura** (só esses 5 botões ficam travados). Vence a primeira linha que fizer 1 costura. A vez passa por linha, então linhas de tamanhos diferentes jogam o mesmo número de vezes.
 
 Roda em celular, tablet, desktop e Smart TV com navegador, como PWA.
 
@@ -13,7 +13,7 @@ Roda em celular, tablet, desktop e Smart TV com navegador, como PWA.
 - Na sua vez, jogue um retalho e ponha um botão numa das duas casas com a mesma estampa.
 - **Agulha:** vale para qualquer casa livre. **Tesoura:** corta um botão de outra linha.
 - Os 4 cantos (Borlas) valem para todas as linhas.
-- Linhas: Ameixa, Marfim e Grafite.
+- Sempre 3 linhas (Ameixa, Marfim e Grafite), de 1 a 4 jogadores cada. Bots são opcionais.
 
 ## Modo
 
@@ -48,7 +48,7 @@ Estrutura: `packages/engine` (motor de regras, puro e determinístico), `content
 
 ## Privacidade
 
-Sem conta, sem chat, sem dicas, sem texto livre, sem anúncios e sem rastreadores. Só apelidos gerados por listas.
+Sem conta, sem chat, sem dicas, sem anúncios e sem rastreadores. O único texto livre é o nome do jogador (até 10 caracteres, com filtro), que some com a sala.
 
 ## Licença
 
