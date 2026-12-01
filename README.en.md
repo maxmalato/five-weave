@@ -1,0 +1,40 @@
+# Trama de Cinco
+
+[Versão em português](README.md)
+
+A browser game about lining up 5 buttons, for 2 to 12 people (or bots), 20 to 40 minutes, for all ages (8+). The big screen (TV, notebook or tablet) is the **rug**, and each phone is a person's **hand**: the patches only appear there. Whoever links 5 buttons in a row makes a **seam** (only those 5 buttons get locked). With 2 teams, the first to make 2 seams wins; with 3 teams, 1.
+
+It runs on phones, tablets, desktops and Smart TVs with a browser, as a PWA.
+
+> The name "Trama de Cinco" is provisional and depends on a trademark search (INPI).
+
+## How to play
+
+- On your turn, play a patch and put a button on one of the two cells with the same stamp.
+- **Needle:** works on any free cell. **Scissors:** cuts a button from another team.
+- The 4 corners (Tassels) count for every team.
+- Teams: Plum, Ivory and Graphite.
+
+## Mode
+
+- **Table + phones:** the big screen shows the rug and the phones are the hands. Large screens only (tablet, notebook, TV). Online "everyone at home" and solo against bots come after v1.
+
+## Status
+
+In planning. See `docs/ROADMAP.md` (in Portuguese).
+
+## Documentation
+
+- [Rules](docs/five-weave-rules.md) (Portuguese)
+- [Technical specification](docs/five-weave-tech-spec.md) (Portuguese)
+- [Roadmap](docs/ROADMAP.md) (Portuguese)
+- [Mockups](docs/mockups/LEIA-ME.md) (Portuguese)
+- [Instructions for Claude Code](CLAUDE.md) (Portuguese)
+
+## Privacy
+
+No accounts, no chat, no hints, no free text, no ads and no trackers. Nicknames are generated from lists.
+
+## License
+
+To be defined by the project owner.

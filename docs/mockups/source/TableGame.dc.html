@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Trama de Cinco – tapete em jogo</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&amp;family=Nunito:wght@600;700;800&amp;display=swap">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div style="width: 1280px; height: 720px; box-sizing: border-box; padding: 24px; background: #1E2A33; color: #F4EBDD; font-family: 'Nunito', system-ui, sans-serif; display: flex; justify-content: space-between; gap: 16px">
+<div style="flex: none; width: 260px; display: flex; flex-direction: column; gap: 12px">
+<div style="display: flex; align-items: baseline; justify-content: space-between">
+<span style="display: flex; align-items: center; gap: 8px"><svg width="28" height="28" viewBox="0 0 120 120" style="flex: none" aria-hidden="true"><rect x="2" y="2" width="116" height="116" rx="28" fill="#1E2A33"/><rect x="8" y="8" width="104" height="104" rx="22" fill="none" stroke="#4E6578" stroke-width="2" stroke-dasharray="5 4"/><g transform="translate(60 60) scale(.8) translate(-60 -60)"><line x1="11" y1="109" x2="109" y2="11" stroke="#E8B04A" stroke-width="4" stroke-linecap="round"/><circle cx="20" cy="100" r="10.5" fill="#A78BFA" stroke="#F4EBDD" stroke-width="3"/><circle cx="16.5" cy="96.5" r="1.9" fill="#1E2A33"/><circle cx="16.5" cy="103.5" r="1.9" fill="#1E2A33"/><circle cx="23.5" cy="96.5" r="1.9" fill="#1E2A33"/><circle cx="23.5" cy="103.5" r="1.9" fill="#1E2A33"/><circle cx="40" cy="80" r="10.5" fill="#A78BFA" stroke="#F4EBDD" stroke-width="3"/><circle cx="36.5" cy="76.5" r="1.9" fill="#1E2A33"/><circle cx="36.5" cy="83.5" r="1.9" fill="#1E2A33"/><circle cx="43.5" cy="76.5" r="1.9" fill="#1E2A33"/><circle cx="43.5" cy="83.5" r="1.9" fill="#1E2A33"/><circle cx="60" cy="60" r="10.5" fill="#A78BFA" stroke="#F4EBDD" stroke-width="3"/><circle cx="56.5" cy="56.5" r="1.9" fill="#1E2A33"/><circle cx="56.5" cy="63.5" r="1.9" fill="#1E2A33"/><circle cx="63.5" cy="56.5" r="1.9" fill="#1E2A33"/><circle cx="63.5" cy="63.5" r="1.9" fill="#1E2A33"/><circle cx="80" cy="40" r="10.5" fill="#A78BFA" stroke="#F4EBDD" stroke-width="3"/><circle cx="76.5" cy="36.5" r="1.9" fill="#1E2A33"/><circle cx="76.5" cy="43.5" r="1.9" fill="#1E2A33"/><circle cx="83.5" cy="36.5" r="1.9" fill="#1E2A33"/><circle cx="83.5" cy="43.5" r="1.9" fill="#1E2A33"/><circle cx="100" cy="20" r="10.5" fill="#A78BFA" stroke="#F4EBDD" stroke-width="3"/><circle cx="96.5" cy="16.5" r="1.9" fill="#1E2A33"/><circle cx="96.5" cy="23.5" r="1.9" fill="#1E2A33"/><circle cx="103.5" cy="16.5" r="1.9" fill="#1E2A33"/><circle cx="103.5" cy="23.5" r="1.9" fill="#1E2A33"/></g></svg><span style="font-family: 'Fredoka', sans-serif; font-weight: 600; font-size: 20px; white-space: nowrap">Trama de Cinco</span></span>
+<span style="font-size: 15px; font-weight: 800; letter-spacing: 0.06em; color: #E8B04A">K7P4QX</span>
+</div>
+<div style="box-sizing: border-box; background: #F4EBDD; color: #2A3945; border-radius: 18px; padding: 14px 16px; display: flex; flex-direction: column; gap: 4px">
+<span style="font-size: 15px; font-weight: 800; letter-spacing: 0.08em; color: #4A5A66">AGORA JOGA</span>
+<span style="font-family: 'Fredoka', sans-serif; font-weight: 600; font-size: 26px; line-height: 1.1">Capivara Serena</span>
+<span style="display: flex; align-items: center; gap: 8px; font-size: 18px; font-weight: 800">
+<span style="width: 22px; height: 22px; background: {{turn.chipBg}}; clip-path: {{turn.chipClip}}"></span>
+Linha Grafite
+</span>
+</div>
+<div style="font-size: 15px; font-weight: 800; letter-spacing: 0.08em; color: #B8C4CC">LINHAS · VENCE QUEM FIZER 1 COSTURA</div>
+<sc-for list="{{teams}}" as="t" hint-placeholder-count="3">
+<div style="box-sizing: border-box; background: #2A3945; border-radius: 16px; padding: 12px 14px; display: flex; flex-direction: column; gap: 4px; border-left: 8px solid {{t.color}}">
+<div style="display: flex; align-items: center; gap: 10px">
+<span style="width: 24px; height: 24px; background: {{t.chipBg}}; clip-path: {{t.chipClip}}"></span>
+<span style="font-family: 'Fredoka', sans-serif; font-weight: 600; font-size: 20px">{{t.name}}</span>
+</div>
+<span style="font-size: 16px; font-weight: 700; color: #DCE3E8">{{t.members}}</span>
+<span style="font-size: 16px; font-weight: 800; color: #E8B04A">Maior fila: {{t.best}} de 5</span>
+</div>
+</sc-for>
+<div style="flex: 1"></div>
+<div style="font-size: 15px; line-height: 1.35; font-weight: 700; color: #B8C4CC">Os retalhos ficam só nos celulares. A mesa nunca mostra o que alguém escolheu antes de jogar.</div>
+</div>
+<div style="flex: none; width: 672px; display: flex; flex-direction: column">
+<div style="display: grid; grid-template-columns: repeat(10, minmax(0, 1fr)); gap: 3px; margin-left: 18px; height: 18px">
+<sc-for list="{{letters}}" as="l" hint-placeholder-count="10">
+<div style="text-align: center; font-size: 14px; font-weight: 800; color: #B8C4CC; line-height: 18px">{{l}}</div>
+</sc-for>
+</div>
+<div style="display: flex">
+<div style="width: 18px; height: 654px; display: grid; grid-template-rows: repeat(10, minmax(0, 1fr)); gap: 3px">
+<sc-for list="{{numbers}}" as="n" hint-placeholder-count="10">
+<div style="display: flex; align-items: center; font-size: 14px; font-weight: 800; color: #B8C4CC">{{n}}</div>
+</sc-for>
+</div>
+<div style="width: 654px; height: 654px; display: grid; grid-template-columns: repeat(10, minmax(0, 1fr)); grid-template-rows: repeat(10, minmax(0, 1fr)); gap: 3px">
+<sc-for list="{{cells}}" as="c" hint-placeholder-count="100">
+<div style="position: relative; background: #2F4150; border-radius: 8px">
+<sc-if value="{{c.corner}}" hint-placeholder-val="{{ false }}">
+<svg viewBox="0 0 24 24" aria-hidden="true" style="position: absolute; inset: 8%; width: 84%; height: 84%"><circle cx="12" cy="5" r="3" fill="#E8B04A"></circle><path d="M9 9.5h6l1.5 11.5h-9z" fill="#E8B04A"></path><path d="M10.5 12v8M13.5 12v8" stroke="#2F4150" stroke-width="1" stroke-linecap="round"></path></svg>
+</sc-if>
+<sc-if value="{{c.plain}}" hint-placeholder-val="{{ true }}">
+<div style="position: absolute; inset: 3px; border: 1.5px dashed #4E6578; border-radius: 6px"></div>
+<svg viewBox="0 0 100 100" aria-hidden="true" style="position: absolute; inset: 22%; width: 56%; height: 56%"><path d="{{c.d}}" fill="{{c.fill}}"></path></svg>
+</sc-if>
+<sc-if value="{{c.chip}}" hint-placeholder-val="{{ false }}">
+<div style="position: absolute; inset: 9%; background: #F4EBDD; clip-path: {{c.chipClip}}">
+<div style="position: absolute; inset: 3px; background: {{c.chipBg}}; clip-path: {{c.chipClip}}"></div>
+</div>
+</sc-if>
+<sc-if value="{{c.last}}" hint-placeholder-val="{{ false }}">
+<div style="position: absolute; inset: -1px; border: 4px solid #E8B04A; border-radius: 9px"></div>
+</sc-if>
+</div>
+</sc-for>
+</div>
+</div>
+</div>
+<div style="flex: none; width: 260px; display: flex; flex-direction: column; gap: 12px">
+<div style="box-sizing: border-box; background: #2A3945; border-radius: 18px; padding: 14px 16px; display: flex; flex-direction: column; gap: 8px; border: 3px solid #E8B04A">
+<span style="font-size: 15px; font-weight: 800; letter-spacing: 0.08em; color: #E8B04A">ÚLTIMA JOGADA</span>
+<span style="font-size: 20px; line-height: 1.25; font-weight: 800">Tatu Gentil pôs um botão Marfim em <span style="color: #E8B04A">I5</span></span>
+<span style="display: flex; align-items: center; gap: 10px; font-size: 16px; font-weight: 700; color: #DCE3E8">
+<span style="width: 22px; height: 22px; background: {{turn.cobreBg}}; clip-path: {{turn.cobreClip}}"></span>
+Linha Marfim
+</span>
+</div>
+<div style="box-sizing: border-box; background: #2A3945; border-radius: 18px; padding: 14px 16px; display: flex; flex-direction: column; gap: 10px">
+<span style="font-size: 15px; font-weight: 800; letter-spacing: 0.08em; color: #B8C4CC">CESTO · ÚLTIMOS RETALHOS</span>
+<div style="display: flex; gap: 10px">
+<sc-for list="{{basket}}" as="b" hint-placeholder-count="3">
+<div style="position: relative; width: 64px; height: 64px; background: #2F4150; border-radius: 8px"><div style="position: absolute; inset: 3px; border: 1.5px dashed #4E6578; border-radius: 6px"></div><svg viewBox="0 0 100 100" aria-hidden="true" style="position: absolute; inset: 20%; width: 60%; height: 60%"><path d="{{b.d}}" fill="{{b.fill}}"></path></svg></div>
+</sc-for>
+</div>
+<span style="font-size: 16px; font-weight: 700; color: #DCE3E8">Jogados ficam à vista de todos.</span>
+</div>
+<div style="box-sizing: border-box; background: #2A3945; border-radius: 18px; padding: 14px 16px; display: flex; align-items: baseline; justify-content: space-between">
+<span style="font-size: 15px; font-weight: 800; letter-spacing: 0.08em; color: #B8C4CC">SACO</span>
+<span style="font-family: 'Fredoka', sans-serif; font-weight: 600; font-size: 28px">52 retalhos</span>
+</div>
+<div style="box-sizing: border-box; background: #2A3945; border-radius: 18px; padding: 14px 16px; display: flex; align-items: center; gap: 12px">
+<svg width="36" height="36" viewBox="0 0 24 24" aria-hidden="true" style="flex: none"><circle cx="12" cy="5" r="3" fill="#E8B04A"></circle><path d="M9 9.5h6l1.5 11.5h-9z" fill="#E8B04A"></path></svg>
+<span style="font-size: 16px; line-height: 1.3; font-weight: 700; color: #DCE3E8">Borlas nos 4 cantos valem para todas as linhas.</span>
+</div>
+<div style="flex: 1"></div>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":720}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const GLYPHS = [
+      'M50 16a34 34 0 1 0 .01 0Z',
+      'M30 22H70Q78 22 78 30V70Q78 78 70 78H30Q22 78 22 70V30Q22 22 30 22Z',
+      'M50 18L84 78H16Z',
+      'M50 14L86 50L50 86L14 50Z',
+      'M50 16L84 41L71 82H29L16 41Z',
+      'M32 20H68L88 50L68 80H32L12 50Z',
+      'M36 16H64L84 36V64L64 84H36L16 64V36Z',
+      'M40 16H60V40H84V60H60V84H40V60H16V40H40Z',
+      'M50 12L60.5 37.5L88 40L67 58.5L73.5 86L50 71.5L26.5 86L33 58.5L12 40L39.5 37.5Z',
+      'M50 10Q55 45 90 50Q55 55 50 90Q45 55 10 50Q45 45 50 10Z',
+      'M14 64L50 28L86 64L74 76L50 52L26 76Z',
+      'M50 84C20 62 12 42 24 28C34 17 46 23 50 34C54 23 66 17 76 28C88 42 80 62 50 84Z'
+    ];
+    const TONES = ['#D9776F', '#7FA6E0', '#E6C86B', '#9ED6A8'];
+    const dots = (pts, r, ink, c) => pts.map((p) => `radial-gradient(circle at ${p[0]}% ${p[1]}%, ${ink} 0 ${r}px, transparent ${r + 0.6}px)`).join(', ') + ', ' + c;
+    const holes = (c, ink) => dots([[38, 38], [62, 38], [38, 62], [62, 62]], 2.4, ink || '#1E2A33', c);
+    const holesT = (c, ink) => dots([[40, 55], [60, 55], [40, 72], [60, 72]], 2.4, ink || '#1E2A33', c);
+    const team = {
+      a: { color: '#A78BFA', bg: holes('#A78BFA'), clip: 'circle(50%)' },
+      c: { color: '#EFE6D2', bg: holes('#EFE6D2'), clip: 'inset(4% round 22%)' },
+      m: { color: '#8A97A1', bg: holesT('#141B21', '#A9B6BF'), clip: 'polygon(50% 4%, 97% 92%, 3% 92%)' }
+    };
+    // Layout só ilustrativo: 48 estampas x 2, embaralhadas com semente fixa. O layout real sai de simulação.
+    const pairs = [];
+    for (let g = 0; g < 12; g++) for (let t = 0; t < 4; t++) pairs.push([g, t]);
+    const all = pairs.concat(pairs);
+    let seed = 7;
+    const rnd = () => (seed = (seed * 1664525 + 1013904223) % 4294967296) / 4294967296;
+    for (let i = all.length - 1; i > 0; i--) { const j = Math.floor(rnd() * (i + 1)); [all[i], all[j]] = [all[j], all[i]]; }
+    const chips = { '1,2': 'a', '2,3': 'a', '3,4': 'a', '4,5': 'a', '6,1': 'a', '7,7': 'a', '3,8': 'c', '4,8': 'c', '5,8': 'c', '7,4': 'c', '8,2': 'c', '6,2': 'm', '7,3': 'm', '5,5': 'm', '8,7': 'm', '1,7': 'm' };
+    const lastKey = '4,8';
+    const cells = [];
+    let k = 0;
+    for (let r = 0; r < 10; r++) {
+      for (let c = 0; c < 10; c++) {
+        const corner = (r === 0 || r === 9) && (c === 0 || c === 9);
+        const key = r + ',' + c;
+        const t = chips[key] ? team[chips[key]] : null;
+        const p = corner ? null : all[k++];
+        cells.push({
+          corner, plain: !corner,
+          d: p ? GLYPHS[p[0]] : '', fill: p ? TONES[p[1]] : '',
+          chip: !!t, chipBg: t ? t.bg : '', chipClip: t ? t.clip : '',
+          last: key === lastKey
+        });
+      }
+    }
+    return {
+      letters: ['A', 'B', 'C', 'D', 'E', 'F', 'G', 'H', 'I', 'J'],
+      numbers: ['1', '2', '3', '4', '5', '6', '7', '8', '9', '10'],
+      cells,
+      turn: { chipBg: team.m.bg, chipClip: team.m.clip, cobreBg: team.c.bg, cobreClip: team.c.clip },
+      teams: [
+        { name: 'Linha Ameixa', color: team.a.color, chipBg: team.a.bg, chipClip: team.a.clip, members: 'Raposa Atenta e Coruja Calma', best: '4' },
+        { name: 'Linha Marfim', color: team.c.color, chipBg: team.c.bg, chipClip: team.c.clip, members: 'Lontra Veloz e Tatu Gentil', best: '3' },
+        { name: 'Linha Grafite', color: team.m.color, chipBg: team.m.bg, chipClip: team.m.clip, members: 'Capivara Serena e Bot Pardal', best: '2' }
+      ],
+      basket: [[8, 1], [11, 0], [3, 2]].map((p) => ({ d: GLYPHS[p[0]], fill: TONES[p[1]] }))
+    };
+  }
+}
+</script>
+</body>
+</html>

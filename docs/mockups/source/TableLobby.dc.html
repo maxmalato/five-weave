@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Trama de Cinco – lobby da mesa</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&amp;family=Nunito:wght@600;700;800&amp;display=swap">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div style="width: 1280px; height: 720px; box-sizing: border-box; padding: 40px 56px; background: #1E2A33; color: #F4EBDD; font-family: 'Nunito', system-ui, sans-serif; display: flex; flex-direction: column; gap: 24px">
+<div style="display: flex; align-items: center; justify-content: space-between">
+<span style="display: flex; align-items: center; gap: 14px"><svg width="56" height="56" viewBox="0 0 120 120" style="flex: none" aria-hidden="true"><rect x="2" y="2" width="116" height="116" rx="28" fill="#1E2A33"/><rect x="8" y="8" width="104" height="104" rx="22" fill="none" stroke="#4E6578" stroke-width="2" stroke-dasharray="5 4"/><g transform="translate(60 60) scale(.8) translate(-60 -60)"><line x1="11" y1="109" x2="109" y2="11" stroke="#E8B04A" stroke-width="4" stroke-linecap="round"/><circle cx="20" cy="100" r="10.5" fill="#A78BFA" stroke="#F4EBDD" stroke-width="3"/><circle cx="16.5" cy="96.5" r="1.9" fill="#1E2A33"/><circle cx="16.5" cy="103.5" r="1.9" fill="#1E2A33"/><circle cx="23.5" cy="96.5" r="1.9" fill="#1E2A33"/><circle cx="23.5" cy="103.5" r="1.9" fill="#1E2A33"/><circle cx="40" cy="80" r="10.5" fill="#A78BFA" stroke="#F4EBDD" stroke-width="3"/><circle cx="36.5" cy="76.5" r="1.9" fill="#1E2A33"/><circle cx="36.5" cy="83.5" r="1.9" fill="#1E2A33"/><circle cx="43.5" cy="76.5" r="1.9" fill="#1E2A33"/><circle cx="43.5" cy="83.5" r="1.9" fill="#1E2A33"/><circle cx="60" cy="60" r="10.5" fill="#A78BFA" stroke="#F4EBDD" stroke-width="3"/><circle cx="56.5" cy="56.5" r="1.9" fill="#1E2A33"/><circle cx="56.5" cy="63.5" r="1.9" fill="#1E2A33"/><circle cx="63.5" cy="56.5" r="1.9" fill="#1E2A33"/><circle cx="63.5" cy="63.5" r="1.9" fill="#1E2A33"/><circle cx="80" cy="40" r="10.5" fill="#A78BFA" stroke="#F4EBDD" stroke-width="3"/><circle cx="76.5" cy="36.5" r="1.9" fill="#1E2A33"/><circle cx="76.5" cy="43.5" r="1.9" fill="#1E2A33"/><circle cx="83.5" cy="36.5" r="1.9" fill="#1E2A33"/><circle cx="83.5" cy="43.5" r="1.9" fill="#1E2A33"/><circle cx="100" cy="20" r="10.5" fill="#A78BFA" stroke="#F4EBDD" stroke-width="3"/><circle cx="96.5" cy="16.5" r="1.9" fill="#1E2A33"/><circle cx="96.5" cy="23.5" r="1.9" fill="#1E2A33"/><circle cx="103.5" cy="16.5" r="1.9" fill="#1E2A33"/><circle cx="103.5" cy="23.5" r="1.9" fill="#1E2A33"/></g></svg><span style="font-family: 'Fredoka', sans-serif; font-weight: 600; font-size: 40px; line-height: 1">Trama de Cinco</span></span>
+<span style="padding: 8px 18px; border-radius: 999px; background: #2A3945; font-size: 20px; font-weight: 800; color: #E8B04A">Mesa aberta</span>
+</div>
+<div style="display: flex; gap: 32px; flex: 1; min-height: 0">
+<div style="flex: none; width: 360px; box-sizing: border-box; background: #2A3945; border-radius: 24px; padding: 24px; display: flex; flex-direction: column; align-items: center; gap: 14px">
+<div style="font-family: 'Fredoka', sans-serif; font-weight: 600; font-size: 26px; line-height: 1.15; text-align: center">Aponte a câmera do celular</div>
+<div style="width: 220px; height: 220px; box-sizing: border-box; padding: 12px; background: #F4EBDD; border-radius: 14px">
+<div style="display: grid; grid-template-columns: repeat(15, 1fr); grid-auto-rows: 1fr; width: 100%; height: 100%">
+<sc-for list="{{qr}}" as="q" hint-placeholder-count="225">
+<div style="background: {{q.c}}"></div>
+</sc-for>
+</div>
+</div>
+<div style="font-size: 15px; font-weight: 700; color: #B8C4CC">QR de exemplo, sem endereço real</div>
+<div style="width: 100%; height: 2px; background: #3E505D"></div>
+<div style="font-size: 18px; font-weight: 700; color: #DCE3E8">Ou abra no celular:</div>
+<div style="font-size: 24px; font-weight: 800; color: #F4EBDD">trama.example/entrar</div>
+<div style="display: flex; flex-direction: column; align-items: center; gap: 2px">
+<span style="font-size: 16px; font-weight: 800; letter-spacing: 0.08em; color: #B8C4CC">CÓDIGO DA MESA</span>
+<span style="font-family: 'Fredoka', sans-serif; font-weight: 600; font-size: 46px; line-height: 1; letter-spacing: 0.1em; color: #E8B04A">K7P4QX</span>
+</div>
+</div>
+<div style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 16px">
+<div style="display: flex; align-items: center; justify-content: space-between; gap: 16px">
+<div style="font-family: 'Fredoka', sans-serif; font-weight: 600; font-size: 28px">Formação: 3 linhas de 2 pessoas</div>
+<div style="font-size: 18px; font-weight: 700; color: #B8C4CC">Vence quem fizer 1 costura</div>
+</div>
+<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; flex: 1; min-height: 0">
+<sc-for list="{{teams}}" as="t" hint-placeholder-count="3">
+<div style="box-sizing: border-box; background: #2A3945; border-radius: 20px; padding: 16px; display: flex; flex-direction: column; gap: 12px; border-top: 8px solid {{t.color}}">
+<div style="display: flex; align-items: center; gap: 12px">
+<div style="width: 36px; height: 36px; background: {{t.chipBg}}; clip-path: {{t.chipClip}}"></div>
+<div style="font-family: 'Fredoka', sans-serif; font-weight: 600; font-size: 24px">{{t.name}}</div>
+</div>
+<sc-for list="{{t.members}}" as="m" hint-placeholder-count="2">
+<div style="box-sizing: border-box; min-height: 64px; padding: 8px 14px; border-radius: 14px; background: {{m.bg}}; border: {{m.border}}; display: flex; flex-direction: column; justify-content: center; gap: 2px">
+<span style="font-size: 20px; font-weight: 800; color: {{m.ink}}">{{m.nick}}</span>
+<span style="font-size: 15px; font-weight: 700; color: {{m.sub}}">{{m.tag}}</span>
+</div>
+</sc-for>
+</div>
+</sc-for>
+</div>
+<div style="box-sizing: border-box; display: flex; align-items: center; gap: 14px; padding: 14px 20px; border-radius: 16px; background: #F4EBDD; color: #2A3945">
+<svg width="28" height="28" viewBox="0 0 24 24" aria-hidden="true" style="flex: none"><circle cx="12" cy="12" r="9.5" fill="none" stroke="#2A3945" stroke-width="2"></circle><path d="M12 7v6M12 16.2v.6" fill="none" stroke="#2A3945" stroke-width="2.4" stroke-linecap="round"></path></svg>
+<div style="font-size: 20px; line-height: 1.3; font-weight: 800">5 pessoas: falta 1 para fechar 3 linhas de 2. Entre pelo celular ou adicione um bot.</div>
+</div>
+<div style="font-size: 16px; font-weight: 700; color: #B8C4CC">Quem criou a mesa (Raposa Atenta) escolhe a formação e inicia pelo celular. A mesa não precisa de toque nem de teclado.</div>
+</div>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":720}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const dots = (pts, r, ink, c) => pts.map((p) => `radial-gradient(circle at ${p[0]}% ${p[1]}%, ${ink} 0 ${r}px, transparent ${r + 0.6}px)`).join(', ') + ', ' + c;
+    const holes = (c, ink) => dots([[38, 38], [62, 38], [38, 62], [62, 62]], 2.4, ink || '#1E2A33', c);
+    const holesT = (c, ink) => dots([[40, 55], [60, 55], [40, 72], [60, 72]], 2.4, ink || '#1E2A33', c);
+    const clipA = 'circle(50%)', clipB = 'inset(4% round 22%)', clipC = 'polygon(50% 4%, 97% 92%, 3% 92%)';
+    const on = (nick, tag) => ({ nick, tag, bg: '#34475A', border: '2px solid transparent', ink: '#F4EBDD', sub: '#B8C4CC' });
+    const empty = { nick: 'Aguardando…', tag: 'Vaga livre', bg: 'transparent', border: '2px dashed #5E7280', ink: '#B8C4CC', sub: '#B8C4CC' };
+    // QR de exemplo: padrão pseudoaleatório fixo, sem dado real
+    let seed = 11;
+    const rnd = () => (seed = (seed * 1664525 + 1013904223) % 4294967296) / 4294967296;
+    const qr = [];
+    for (let r = 0; r < 15; r++) {
+      for (let c = 0; c < 15; c++) {
+        const finder = (r < 5 && c < 5) || (r < 5 && c > 9) || (r > 9 && c < 5);
+        let dark;
+        if (finder) {
+          const lr = r > 9 ? r - 10 : r, lc = c > 9 ? c - 10 : c;
+          dark = lr === 0 || lr === 4 || lc === 0 || lc === 4 || (lr >= 1 && lr <= 3 && lc >= 1 && lc <= 3 && (lr === 2 && lc === 2));
+        } else {
+          dark = rnd() > 0.5;
+        }
+        qr.push({ c: dark ? '#1E2A33' : '#F4EBDD' });
+      }
+    }
+    return {
+      qr,
+      teams: [
+        { name: 'Linha Ameixa', color: '#A78BFA', chipBg: holes('#A78BFA'), chipClip: clipA, members: [on('Raposa Atenta', 'Anfitrião · no celular'), on('Coruja Calma', 'No celular')] },
+        { name: 'Linha Marfim', color: '#EFE6D2', chipBg: holes('#EFE6D2'), chipClip: clipB, members: [on('Lontra Veloz', 'No celular'), on('Tatu Gentil', 'No celular')] },
+        { name: 'Linha Grafite', color: '#8A97A1', chipBg: holesT('#141B21', '#A9B6BF'), chipClip: clipC, members: [on('Capivara Serena', 'No celular'), empty] }
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>
