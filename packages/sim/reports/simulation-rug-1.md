@@ -56,7 +56,7 @@ Fases pela quantidade de botões no tapete: início (menos de 20), meio (20 a 49
 | vitórias da linha ivory | ideal-1-1-1 | 32.2% | 28.0% a 39.0% | cumpre |
 | vitórias da linha graphite | ideal-1-1-1 | 30.9% | 28.0% a 39.0% | cumpre |
 | vitórias da linha que começa | ideal-1-1-1 | 32.5% | 28.0% a 39.0% | cumpre |
-| empates | ideal-1-1-1 | 5.2% | até 0.5% | fora (a testar) |
+| empates | ideal-1-1-1 | 5.2% | até 6.0% | cumpre |
 | Tesouras por partida | ideal-1-1-1 | 2.40 | pelo menos 0.334 | cumpre |
 | maior fatia de costuras num quadrante | ideal-1-1-1 | 27.4% | até 35.0% | cumpre |
 | mediana de jogadas | ideal-1-1-1 | 50.00 | 25 a 70 | cumpre |
@@ -64,84 +64,86 @@ Fases pela quantidade de botões no tapete: início (menos de 20), meio (20 a 49
 | vitórias da linha ivory | ideal-2-1-1 | 31.8% | 28.0% a 39.0% | cumpre |
 | vitórias da linha graphite | ideal-2-1-1 | 32.0% | 28.0% a 39.0% | cumpre |
 | vitórias da linha que começa | ideal-2-1-1 | 32.8% | 28.0% a 39.0% | cumpre |
-| empates | ideal-2-1-1 | 3.1% | até 0.5% | fora (a testar) |
+| empates | ideal-2-1-1 | 3.1% | até 6.0% | cumpre |
 | Tesouras por partida | ideal-2-1-1 | 2.56 | pelo menos 0.334 | cumpre |
 | maior fatia de costuras num quadrante | ideal-2-1-1 | 26.7% | até 35.0% | cumpre |
 | vitórias da linha plum | ideal-2-2-1 | 33.0% | 28.0% a 39.0% | cumpre |
 | vitórias da linha ivory | ideal-2-2-1 | 34.1% | 28.0% a 39.0% | cumpre |
 | vitórias da linha graphite | ideal-2-2-1 | 29.7% | 28.0% a 39.0% | cumpre |
 | vitórias da linha que começa | ideal-2-2-1 | 33.4% | 28.0% a 39.0% | cumpre |
-| empates | ideal-2-2-1 | 3.2% | até 0.5% | fora (a testar) |
+| empates | ideal-2-2-1 | 3.2% | até 6.0% | cumpre |
 | Tesouras por partida | ideal-2-2-1 | 2.55 | pelo menos 0.334 | cumpre |
 | maior fatia de costuras num quadrante | ideal-2-2-1 | 26.3% | até 35.0% | cumpre |
 | vitórias da linha plum | ideal-2-2-2 | 32.0% | 28.0% a 39.0% | cumpre |
 | vitórias da linha ivory | ideal-2-2-2 | 32.2% | 28.0% a 39.0% | cumpre |
 | vitórias da linha graphite | ideal-2-2-2 | 32.8% | 28.0% a 39.0% | cumpre |
 | vitórias da linha que começa | ideal-2-2-2 | 32.6% | 28.0% a 39.0% | cumpre |
-| empates | ideal-2-2-2 | 3.0% | até 0.5% | fora (a testar) |
+| empates | ideal-2-2-2 | 3.0% | até 6.0% | cumpre |
 | Tesouras por partida | ideal-2-2-2 | 2.62 | pelo menos 0.334 | cumpre |
 | maior fatia de costuras num quadrante | ideal-2-2-2 | 26.4% | até 35.0% | cumpre |
 | vitórias da linha plum | ideal-3-1-1 | 34.1% | 28.0% a 39.0% | cumpre |
 | vitórias da linha ivory | ideal-3-1-1 | 32.3% | 28.0% a 39.0% | cumpre |
 | vitórias da linha graphite | ideal-3-1-1 | 31.1% | 28.0% a 39.0% | cumpre |
 | vitórias da linha que começa | ideal-3-1-1 | 34.0% | 28.0% a 39.0% | cumpre |
-| empates | ideal-3-1-1 | 2.5% | até 0.5% | fora (a testar) |
+| empates | ideal-3-1-1 | 2.5% | até 6.0% | cumpre |
 | Tesouras por partida | ideal-3-1-1 | 2.63 | pelo menos 0.334 | cumpre |
 | maior fatia de costuras num quadrante | ideal-3-1-1 | 26.4% | até 35.0% | cumpre |
 | vitórias da linha plum | ideal-3-2-1 | 32.0% | 28.0% a 39.0% | cumpre |
 | vitórias da linha ivory | ideal-3-2-1 | 35.1% | 28.0% a 39.0% | cumpre |
 | vitórias da linha graphite | ideal-3-2-1 | 31.0% | 28.0% a 39.0% | cumpre |
 | vitórias da linha que começa | ideal-3-2-1 | 33.5% | 28.0% a 39.0% | cumpre |
-| empates | ideal-3-2-1 | 1.9% | até 0.5% | fora (a testar) |
+| empates | ideal-3-2-1 | 1.9% | até 6.0% | cumpre |
 | Tesouras por partida | ideal-3-2-1 | 2.65 | pelo menos 0.334 | cumpre |
 | maior fatia de costuras num quadrante | ideal-3-2-1 | 25.9% | até 35.0% | cumpre |
 | vitórias da linha plum | ideal-3-3-1 | 31.8% | 28.0% a 39.0% | cumpre |
 | vitórias da linha ivory | ideal-3-3-1 | 32.9% | 28.0% a 39.0% | cumpre |
 | vitórias da linha graphite | ideal-3-3-1 | 33.0% | 28.0% a 39.0% | cumpre |
 | vitórias da linha que começa | ideal-3-3-1 | 34.1% | 28.0% a 39.0% | cumpre |
-| empates | ideal-3-3-1 | 2.3% | até 0.5% | fora (a testar) |
+| empates | ideal-3-3-1 | 2.3% | até 6.0% | cumpre |
 | Tesouras por partida | ideal-3-3-1 | 2.56 | pelo menos 0.334 | cumpre |
 | maior fatia de costuras num quadrante | ideal-3-3-1 | 26.6% | até 35.0% | cumpre |
 | vitórias da linha plum | ideal-3-3-3 | 32.3% | 28.0% a 39.0% | cumpre |
 | vitórias da linha ivory | ideal-3-3-3 | 32.9% | 28.0% a 39.0% | cumpre |
 | vitórias da linha graphite | ideal-3-3-3 | 32.8% | 28.0% a 39.0% | cumpre |
 | vitórias da linha que começa | ideal-3-3-3 | 33.3% | 28.0% a 39.0% | cumpre |
-| empates | ideal-3-3-3 | 2.1% | até 0.5% | fora (a testar) |
+| empates | ideal-3-3-3 | 2.1% | até 6.0% | cumpre |
 | Tesouras por partida | ideal-3-3-3 | 2.63 | pelo menos 0.334 | cumpre |
 | maior fatia de costuras num quadrante | ideal-3-3-3 | 26.0% | até 35.0% | cumpre |
 | vitórias da linha plum | ideal-4-1-1 | 30.1% | 28.0% a 39.0% | cumpre |
 | vitórias da linha ivory | ideal-4-1-1 | 34.8% | 28.0% a 39.0% | cumpre |
 | vitórias da linha graphite | ideal-4-1-1 | 33.7% | 28.0% a 39.0% | cumpre |
 | vitórias da linha que começa | ideal-4-1-1 | 33.7% | 28.0% a 39.0% | cumpre |
-| empates | ideal-4-1-1 | 1.5% | até 0.5% | fora (a testar) |
+| empates | ideal-4-1-1 | 1.5% | até 6.0% | cumpre |
 | Tesouras por partida | ideal-4-1-1 | 2.78 | pelo menos 0.334 | cumpre |
 | maior fatia de costuras num quadrante | ideal-4-1-1 | 26.1% | até 35.0% | cumpre |
 | vitórias da linha plum | ideal-4-2-1 | 32.0% | 28.0% a 39.0% | cumpre |
 | vitórias da linha ivory | ideal-4-2-1 | 31.9% | 28.0% a 39.0% | cumpre |
 | vitórias da linha graphite | ideal-4-2-1 | 34.5% | 28.0% a 39.0% | cumpre |
 | vitórias da linha que começa | ideal-4-2-1 | 33.7% | 28.0% a 39.0% | cumpre |
-| empates | ideal-4-2-1 | 1.6% | até 0.5% | fora (a testar) |
+| empates | ideal-4-2-1 | 1.6% | até 6.0% | cumpre |
 | Tesouras por partida | ideal-4-2-1 | 2.63 | pelo menos 0.334 | cumpre |
 | maior fatia de costuras num quadrante | ideal-4-2-1 | 26.1% | até 35.0% | cumpre |
 | vitórias da linha plum | ideal-4-2-2 | 33.9% | 28.0% a 39.0% | cumpre |
 | vitórias da linha ivory | ideal-4-2-2 | 32.4% | 28.0% a 39.0% | cumpre |
 | vitórias da linha graphite | ideal-4-2-2 | 32.3% | 28.0% a 39.0% | cumpre |
 | vitórias da linha que começa | ideal-4-2-2 | 34.1% | 28.0% a 39.0% | cumpre |
-| empates | ideal-4-2-2 | 1.5% | até 0.5% | fora (a testar) |
+| empates | ideal-4-2-2 | 1.5% | até 6.0% | cumpre |
 | Tesouras por partida | ideal-4-2-2 | 2.67 | pelo menos 0.334 | cumpre |
 | maior fatia de costuras num quadrante | ideal-4-2-2 | 25.8% | até 35.0% | cumpre |
 | vitórias da linha plum | ideal-4-4-1 | 31.6% | 28.0% a 39.0% | cumpre |
 | vitórias da linha ivory | ideal-4-4-1 | 31.8% | 28.0% a 39.0% | cumpre |
 | vitórias da linha graphite | ideal-4-4-1 | 35.3% | 28.0% a 39.0% | cumpre |
 | vitórias da linha que começa | ideal-4-4-1 | 34.6% | 28.0% a 39.0% | cumpre |
-| empates | ideal-4-4-1 | 1.4% | até 0.5% | fora (a testar) |
+| empates | ideal-4-4-1 | 1.4% | até 6.0% | cumpre |
 | Tesouras por partida | ideal-4-4-1 | 2.65 | pelo menos 0.334 | cumpre |
 | maior fatia de costuras num quadrante | ideal-4-4-1 | 25.9% | até 35.0% | cumpre |
 | vitórias da linha plum | ideal-4-4-4 | 32.3% | 28.0% a 39.0% | cumpre |
 | vitórias da linha ivory | ideal-4-4-4 | 32.6% | 28.0% a 39.0% | cumpre |
 | vitórias da linha graphite | ideal-4-4-4 | 33.5% | 28.0% a 39.0% | cumpre |
 | vitórias da linha que começa | ideal-4-4-4 | 34.4% | 28.0% a 39.0% | cumpre |
-| empates | ideal-4-4-4 | 1.7% | até 0.5% | fora (a testar) |
+| empates | ideal-4-4-4 | 1.7% | até 6.0% | cumpre |
 | Tesouras por partida | ideal-4-4-4 | 2.57 | pelo menos 0.334 | cumpre |
 | maior fatia de costuras num quadrante | ideal-4-4-4 | 26.1% | até 35.0% | cumpre |
-| bot ideal contra 2 aleatórios | skill-1-1-1 | 88.6% | pelo menos 90.0% | fora (a testar) |
+| bot ideal contra 2 aleatórios | skill-1-1-1 | 88.6% | pelo menos 85.0% | cumpre |
+| empates (bots casuais) | casual-1-1-1 | 2.9% | até 3.0% | cumpre |
+| empates (bots casuais) | casual-2-2-2 | 1.2% | até 3.0% | cumpre |

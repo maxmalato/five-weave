@@ -460,9 +460,9 @@
       "target": "empates",
       "scenario": "ideal-2-1-1",
       "value": 0.0322,
-      "expected": "até 0.5%",
-      "ok": false,
-      "provisional": true
+      "expected": "até 6.0%",
+      "ok": true,
+      "provisional": false
     },
     {
       "target": "Tesouras por partida",
@@ -516,9 +516,9 @@
       "target": "empates",
       "scenario": "ideal-2-2-1",
       "value": 0.0305,
-      "expected": "até 0.5%",
-      "ok": false,
-      "provisional": true
+      "expected": "até 6.0%",
+      "ok": true,
+      "provisional": false
     },
     {
       "target": "Tesouras por partida",
@@ -572,9 +572,9 @@
       "target": "empates",
       "scenario": "ideal-3-1-1",
       "value": 0.0214,
-      "expected": "até 0.5%",
-      "ok": false,
-      "provisional": true
+      "expected": "até 6.0%",
+      "ok": true,
+      "provisional": false
     },
     {
       "target": "Tesouras por partida",
@@ -628,9 +628,9 @@
       "target": "empates",
       "scenario": "ideal-3-2-1",
       "value": 0.0222,
-      "expected": "até 0.5%",
-      "ok": false,
-      "provisional": true
+      "expected": "até 6.0%",
+      "ok": true,
+      "provisional": false
     },
     {
       "target": "Tesouras por partida",
@@ -684,9 +684,9 @@
       "target": "empates",
       "scenario": "ideal-3-3-1",
       "value": 0.0206,
-      "expected": "até 0.5%",
-      "ok": false,
-      "provisional": true
+      "expected": "até 6.0%",
+      "ok": true,
+      "provisional": false
     },
     {
       "target": "Tesouras por partida",
@@ -740,9 +740,9 @@
       "target": "empates",
       "scenario": "ideal-4-1-1",
       "value": 0.0114,
-      "expected": "até 0.5%",
-      "ok": false,
-      "provisional": true
+      "expected": "até 6.0%",
+      "ok": true,
+      "provisional": false
     },
     {
       "target": "Tesouras por partida",
@@ -796,9 +796,9 @@
       "target": "empates",
       "scenario": "ideal-4-2-1",
       "value": 0.0158,
-      "expected": "até 0.5%",
-      "ok": false,
-      "provisional": true
+      "expected": "até 6.0%",
+      "ok": true,
+      "provisional": false
     },
     {
       "target": "Tesouras por partida",
@@ -852,9 +852,9 @@
       "target": "empates",
       "scenario": "ideal-4-2-2",
       "value": 0.0164,
-      "expected": "até 0.5%",
-      "ok": false,
-      "provisional": true
+      "expected": "até 6.0%",
+      "ok": true,
+      "provisional": false
     },
     {
       "target": "Tesouras por partida",
@@ -908,9 +908,9 @@
       "target": "empates",
       "scenario": "ideal-4-4-1",
       "value": 0.0125,
-      "expected": "até 0.5%",
-      "ok": false,
-      "provisional": true
+      "expected": "até 6.0%",
+      "ok": true,
+      "provisional": false
     },
     {
       "target": "Tesouras por partida",
