@@ -12,7 +12,7 @@ O jogo é mais simples que o Casos da Lupa (não há gerador de mistérios nem s
 
 | Etapa | Situação | Tag |
 | --- | --- | --- |
-| 0 – Fundação | Em andamento | `v0.1-foundation` |
+| 0 – Fundação | Concluída (aguarda merge na `main`) | `v0.1-foundation` |
 | 1 – Motor, costuras e dados | Não iniciada | `v0.2-engine` |
 | 2 – Tapete, bots e simulação | Não iniciada | `v0.3-rug-bots-sim` |
 | 3 – Telas (mesa e celular, em sandbox) | Não iniciada | `v0.4-ui` |
