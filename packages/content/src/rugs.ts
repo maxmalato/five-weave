@@ -1,14 +1,14 @@
 import type { RugLayout } from '@five-weave/engine'
-import rugDevJson from '../rugs/rug-dev.json' with { type: 'json' }
+import rug1Json from '../rugs/rug-1.json' with { type: 'json' }
 import { parseData, rugLayoutSchema } from './schemas.ts'
 
 /**
- * Tapete PROVISÓRIO de desenvolvimento (gerado pelo `rug:generate`, semente 20261201, só com
- * as restrições duras). NÃO é o tapete do jogo: o `rug-1` final nasce na Etapa 2.
+ * Tapete do jogo na v1: `rug-1`, gerado pelo `rug:generate` (semente 20261201) com as
+ * restrições duras e as metas suaves (regras, 3.3). Original: nunca digitado nem copiado.
  */
-export const DEV_RUG_ID = 'rug-dev'
+export const DEFAULT_RUG_ID = 'rug-1'
 
-const rugList: readonly RugLayout[] = [parseData(rugLayoutSchema, rugDevJson, 'rugs/rug-dev.json')]
+const rugList: readonly RugLayout[] = [parseData(rugLayoutSchema, rug1Json, 'rugs/rug-1.json')]
 
 /** Tapetes disponíveis, por id. */
 export const rugs: Readonly<Record<string, RugLayout>> = Object.fromEntries(

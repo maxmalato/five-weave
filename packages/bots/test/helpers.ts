@@ -1,4 +1,4 @@
-import { DEV_RUG_ID, botData, getRug, rules } from '@five-weave/content'
+import { DEFAULT_RUG_ID, botData, getRug, rules } from '@five-weave/content'
 import {
   createRng,
   newGame,
@@ -12,8 +12,8 @@ import {
 } from '@five-weave/engine'
 import { botMove, type BotPolicy } from '../src/index.ts'
 
-const found = getRug(DEV_RUG_ID)
-if (found === undefined) throw new Error('tapete de desenvolvimento ausente')
+const found = getRug(DEFAULT_RUG_ID)
+if (found === undefined) throw new Error('tapete do jogo ausente')
 export const RUG: RugLayout = found
 export const DATA = botData
 

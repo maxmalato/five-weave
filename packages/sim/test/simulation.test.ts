@@ -6,7 +6,7 @@ import { SCENARIOS } from '../src/sim/scenarios.ts'
 import { checkTargets, targetsSchema } from '../src/sim/targets.ts'
 import targetsJson from '../data/targets.json' with { type: 'json' }
 
-const rug = getRug('rug-dev')
+const rug = getRug('rug-1')
 if (rug === undefined) throw new Error('tapete ausente')
 const data = { rules, rug, bots: botData }
 const scenario: Scenario = { id: 't', sizes: [2, 2, 1], lineup: { kind: 'all', policy: 'ideal' } }

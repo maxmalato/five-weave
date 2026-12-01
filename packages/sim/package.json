@@ -11,7 +11,8 @@
     "test": "vitest run",
     "typecheck": "tsc --noEmit -p tsconfig.json",
     "rug:generate": "node src/cli/rug-generate.ts",
-    "simulate": "node src/cli/simulate.ts"
+    "simulate": "node src/cli/simulate.ts",
+    "rug:evaluate": "node src/cli/rug-evaluate.ts"
   },
   "devDependencies": {
     "typescript": "catalog:",

@@ -15,7 +15,7 @@ export {
 } from './i18n/messages.ts'
 export { formatNickname, nicknameCount, nicknameLists, type NicknameParts } from './nicknames.ts'
 export { rules } from './rules.ts'
-export { DEV_RUG_ID, getRug, rugs } from './rugs.ts'
+export { DEFAULT_RUG_ID, getRug, rugs } from './rugs.ts'
 export {
   botDataSchema,
   nicknamesSchema,
