@@ -8,6 +8,7 @@ function publicView(state: GameState): PublicView {
   for (const team of state.teams) longest[team] = longestRun(state.rug, state.buttons, team)
   return {
     rugId: state.config.rugId,
+    patchCounts: { ...state.patchCounts },
     seats: state.config.seats.map((seat) => ({ ...seat })),
     seamsToWin: state.seamsToWin,
     buttons: [...state.buttons],

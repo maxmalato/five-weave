@@ -60,6 +60,35 @@ export const rugLayoutSchema = z
     }),
   )
 
+const rate = z.number().check(z.minimum(0), z.maximum(1))
+const weights = z.array(z.number().check(z.minimum(0))).check(z.length(5))
+
+/**
+ * Parâmetros dos bots (spec, seção 9). `ideal`: pesos da heurística de uma jogada, por
+ * quantidade de casas da linha numa janela de 5 (índice 0 a 4). `casual`: o ideal com defeitos.
+ */
+export const botDataSchema = z.strictObject({
+  ideal: z.strictObject({
+    /** Ganho por janela da própria linha com n casas (0 a 4). */
+    attackWeights: weights,
+    /** Valor de completar uma costura. */
+    seamBonus: z.number().check(z.minimum(0)),
+    /** Valor de ocupar/cortar uma casa de janela adversária com n casas (0 a 4). */
+    defenseWeights: weights,
+    /** Fração do ataque ganha ao abrir uma janela própria com a Tesoura. */
+    unlockFactor: z.number().check(z.minimum(0)),
+    /** Custo de gastar Agulha ou Tesoura. */
+    specialPenalty: z.number().check(z.minimum(0)),
+  }),
+  casual: z.strictObject({
+    mistakeRate: rate,
+    ignoreThreatRate: rate,
+    wasteSpecialRate: rate,
+  }),
+})
+
+export type BotData = z.infer<typeof botDataSchema>
+
 /**
  * Palavra de apelido: só letras latinas (com acento), hífen e espaço. Nada de texto livre.
  * Faixa explícita em vez de `\p{L}`, que navegadores de Smart TV antigos não entendem.

@@ -1,0 +1,14 @@
+{
+  "ideal": {
+    "attackWeights": [0, 1, 4, 16, 64],
+    "seamBonus": 10000,
+    "defenseWeights": [0, 0, 2, 12, 400],
+    "unlockFactor": 0.5,
+    "specialPenalty": 8
+  },
+  "casual": {
+    "mistakeRate": 0.15,
+    "ignoreThreatRate": 0.3,
+    "wasteSpecialRate": 0.3
+  }
+}

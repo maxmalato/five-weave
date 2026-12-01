@@ -18,6 +18,7 @@ const PUBLIC_KEYS = [
   'handCounts',
   'locked',
   'longestRun',
+  'patchCounts',
   'result',
   'rugId',
   'seamsToWin',

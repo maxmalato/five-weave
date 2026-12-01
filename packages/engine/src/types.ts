@@ -206,6 +206,8 @@ export interface LegalMoves {
 /** O que todos podem ver (spec, 4.1). Nunca contém mãos, ordem do saco ou semente. */
 export interface PublicView {
   readonly rugId: string
+  /** Quantidade de cada tipo de retalho (pública): decodifica os PatchId com `patchKind`. */
+  readonly patchCounts: PatchCounts
   readonly seats: readonly Seat[]
   readonly seamsToWin: number
   readonly buttons: readonly (TeamId | null)[]

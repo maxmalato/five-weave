@@ -3,6 +3,7 @@
  * como dados validados por schema (Zod).
  */
 export { appName } from './i18n/app-name.ts'
+export { botData } from './bots.ts'
 export {
   defaultLocale,
   locales,
@@ -16,9 +17,11 @@ export { formatNickname, nicknameCount, nicknameLists, type NicknameParts } from
 export { rules } from './rules.ts'
 export { DEV_RUG_ID, getRug, rugs } from './rugs.ts'
 export {
+  botDataSchema,
   nicknamesSchema,
   parseData,
   rugLayoutSchema,
   rulesSchema,
+  type BotData,
   type NicknameLists,
 } from './schemas.ts'
