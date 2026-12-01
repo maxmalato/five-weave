@@ -1,6 +1,6 @@
 /**
- * Conteúdo do jogo: textos PT-BR e EN, e (a partir da Etapa 1) símbolos, cores, tapete
- * `rug-1` e listas de apelidos, sempre como dados validados por schema.
+ * Conteúdo do jogo: textos PT-BR e EN, valores de regra, tapetes e listas de apelidos, sempre
+ * como dados validados por schema (Zod).
  */
 export { appName } from './i18n/app-name.ts'
 export {
@@ -12,3 +12,13 @@ export {
   type MessageKey,
   type Messages,
 } from './i18n/messages.ts'
+export { formatNickname, nicknameCount, nicknameLists, type NicknameParts } from './nicknames.ts'
+export { rules } from './rules.ts'
+export { DEV_RUG_ID, getRug, rugs } from './rugs.ts'
+export {
+  nicknamesSchema,
+  parseData,
+  rugLayoutSchema,
+  rulesSchema,
+  type NicknameLists,
+} from './schemas.ts'

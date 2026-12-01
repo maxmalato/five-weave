@@ -1,5 +1,5 @@
 import type { RugLayout, RulesData } from '../src/index.ts'
-import rugJson from './fixtures/rug-test.json'
+import rugJson from './fixtures/rug-test.json' with { type: 'json' }
 
 /**
  * Dados de teste do motor. Os valores são os iniciais das regras (seção 4), copiados aqui para

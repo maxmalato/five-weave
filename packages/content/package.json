@@ -14,5 +14,9 @@
   "devDependencies": {
     "typescript": "catalog:",
     "vitest": "catalog:"
+  },
+  "dependencies": {
+    "@five-weave/engine": "workspace:*",
+    "zod": "catalog:"
   }
 }

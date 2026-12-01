@@ -1,0 +1,444 @@
+{
+  "adjectives": [
+    {
+      "pt": {
+        "m": "Atento",
+        "f": "Atenta"
+      },
+      "en": "Watchful"
+    },
+    {
+      "pt": {
+        "m": "Sereno",
+        "f": "Serena"
+      },
+      "en": "Serene"
+    },
+    {
+      "pt": {
+        "m": "Alegre",
+        "f": "Alegre"
+      },
+      "en": "Cheerful"
+    },
+    {
+      "pt": {
+        "m": "Valente",
+        "f": "Valente"
+      },
+      "en": "Brave"
+    },
+    {
+      "pt": {
+        "m": "Esperto",
+        "f": "Esperta"
+      },
+      "en": "Clever"
+    },
+    {
+      "pt": {
+        "m": "Curioso",
+        "f": "Curiosa"
+      },
+      "en": "Curious"
+    },
+    {
+      "pt": {
+        "m": "Gentil",
+        "f": "Gentil"
+      },
+      "en": "Gentle"
+    },
+    {
+      "pt": {
+        "m": "Veloz",
+        "f": "Veloz"
+      },
+      "en": "Swift"
+    },
+    {
+      "pt": {
+        "m": "Tranquilo",
+        "f": "Tranquila"
+      },
+      "en": "Easygoing"
+    },
+    {
+      "pt": {
+        "m": "Ligeiro",
+        "f": "Ligeira"
+      },
+      "en": "Nimble"
+    },
+    {
+      "pt": {
+        "m": "Sabido",
+        "f": "Sabida"
+      },
+      "en": "Wise"
+    },
+    {
+      "pt": {
+        "m": "Brilhante",
+        "f": "Brilhante"
+      },
+      "en": "Bright"
+    },
+    {
+      "pt": {
+        "m": "Animado",
+        "f": "Animada"
+      },
+      "en": "Lively"
+    },
+    {
+      "pt": {
+        "m": "Sorridente",
+        "f": "Sorridente"
+      },
+      "en": "Smiling"
+    },
+    {
+      "pt": {
+        "m": "Corajoso",
+        "f": "Corajosa"
+      },
+      "en": "Fearless"
+    },
+    {
+      "pt": {
+        "m": "Paciente",
+        "f": "Paciente"
+      },
+      "en": "Patient"
+    },
+    {
+      "pt": {
+        "m": "Simpático",
+        "f": "Simpática"
+      },
+      "en": "Friendly"
+    },
+    {
+      "pt": {
+        "m": "Elegante",
+        "f": "Elegante"
+      },
+      "en": "Elegant"
+    },
+    {
+      "pt": {
+        "m": "Risonho",
+        "f": "Risonha"
+      },
+      "en": "Giggly"
+    },
+    {
+      "pt": {
+        "m": "Sonhador",
+        "f": "Sonhadora"
+      },
+      "en": "Dreamy"
+    },
+    {
+      "pt": {
+        "m": "Caprichoso",
+        "f": "Caprichosa"
+      },
+      "en": "Careful"
+    },
+    {
+      "pt": {
+        "m": "Dourado",
+        "f": "Dourada"
+      },
+      "en": "Golden"
+    },
+    {
+      "pt": {
+        "m": "Prateado",
+        "f": "Prateada"
+      },
+      "en": "Silvery"
+    },
+    {
+      "pt": {
+        "m": "Saltitante",
+        "f": "Saltitante"
+      },
+      "en": "Bouncy"
+    },
+    {
+      "pt": {
+        "m": "Feliz",
+        "f": "Feliz"
+      },
+      "en": "Happy"
+    },
+    {
+      "pt": {
+        "m": "Calmo",
+        "f": "Calma"
+      },
+      "en": "Calm"
+    },
+    {
+      "pt": {
+        "m": "Generoso",
+        "f": "Generosa"
+      },
+      "en": "Generous"
+    },
+    {
+      "pt": {
+        "m": "Engenhoso",
+        "f": "Engenhosa"
+      },
+      "en": "Inventive"
+    },
+    {
+      "pt": {
+        "m": "Charmoso",
+        "f": "Charmosa"
+      },
+      "en": "Charming"
+    },
+    {
+      "pt": {
+        "m": "Divertido",
+        "f": "Divertida"
+      },
+      "en": "Playful"
+    },
+    {
+      "pt": {
+        "m": "Educado",
+        "f": "Educada"
+      },
+      "en": "Polite"
+    },
+    {
+      "pt": {
+        "m": "Leal",
+        "f": "Leal"
+      },
+      "en": "Loyal"
+    },
+    {
+      "pt": {
+        "m": "Ágil",
+        "f": "Ágil"
+      },
+      "en": "Agile"
+    },
+    {
+      "pt": {
+        "m": "Forte",
+        "f": "Forte"
+      },
+      "en": "Strong"
+    }
+  ],
+  "animals": [
+    {
+      "pt": "Raposa",
+      "gender": "f",
+      "en": "Fox"
+    },
+    {
+      "pt": "Capivara",
+      "gender": "f",
+      "en": "Capybara"
+    },
+    {
+      "pt": "Pardal",
+      "gender": "m",
+      "en": "Sparrow"
+    },
+    {
+      "pt": "Tucano",
+      "gender": "m",
+      "en": "Toucan"
+    },
+    {
+      "pt": "Arara",
+      "gender": "f",
+      "en": "Macaw"
+    },
+    {
+      "pt": "Onça",
+      "gender": "f",
+      "en": "Jaguar"
+    },
+    {
+      "pt": "Tatu",
+      "gender": "m",
+      "en": "Armadillo"
+    },
+    {
+      "pt": "Jabuti",
+      "gender": "m",
+      "en": "Tortoise"
+    },
+    {
+      "pt": "Coruja",
+      "gender": "f",
+      "en": "Owl"
+    },
+    {
+      "pt": "Lontra",
+      "gender": "f",
+      "en": "Otter"
+    },
+    {
+      "pt": "Golfinho",
+      "gender": "m",
+      "en": "Dolphin"
+    },
+    {
+      "pt": "Baleia",
+      "gender": "f",
+      "en": "Whale"
+    },
+    {
+      "pt": "Panda",
+      "gender": "m",
+      "en": "Panda"
+    },
+    {
+      "pt": "Coala",
+      "gender": "m",
+      "en": "Koala"
+    },
+    {
+      "pt": "Pinguim",
+      "gender": "m",
+      "en": "Penguin"
+    },
+    {
+      "pt": "Esquilo",
+      "gender": "m",
+      "en": "Squirrel"
+    },
+    {
+      "pt": "Coelho",
+      "gender": "m",
+      "en": "Rabbit"
+    },
+    {
+      "pt": "Ouriço",
+      "gender": "m",
+      "en": "Hedgehog"
+    },
+    {
+      "pt": "Lhama",
+      "gender": "f",
+      "en": "Llama"
+    },
+    {
+      "pt": "Zebra",
+      "gender": "f",
+      "en": "Zebra"
+    },
+    {
+      "pt": "Girafa",
+      "gender": "f",
+      "en": "Giraffe"
+    },
+    {
+      "pt": "Tartaruga",
+      "gender": "f",
+      "en": "Turtle"
+    },
+    {
+      "pt": "Polvo",
+      "gender": "m",
+      "en": "Octopus"
+    },
+    {
+      "pt": "Lobo",
+      "gender": "m",
+      "en": "Wolf"
+    },
+    {
+      "pt": "Urso",
+      "gender": "m",
+      "en": "Bear"
+    },
+    {
+      "pt": "Joaninha",
+      "gender": "f",
+      "en": "Ladybug"
+    },
+    {
+      "pt": "Beija-flor",
+      "gender": "m",
+      "en": "Hummingbird"
+    },
+    {
+      "pt": "Sabiá",
+      "gender": "m",
+      "en": "Thrush"
+    },
+    {
+      "pt": "Quati",
+      "gender": "m",
+      "en": "Coati"
+    },
+    {
+      "pt": "Mico",
+      "gender": "m",
+      "en": "Marmoset"
+    },
+    {
+      "pt": "Pato",
+      "gender": "m",
+      "en": "Duck"
+    },
+    {
+      "pt": "Garça",
+      "gender": "f",
+      "en": "Heron"
+    },
+    {
+      "pt": "Flamingo",
+      "gender": "m",
+      "en": "Flamingo"
+    },
+    {
+      "pt": "Camaleão",
+      "gender": "m",
+      "en": "Chameleon"
+    },
+    {
+      "pt": "Gato",
+      "gender": "m",
+      "en": "Cat"
+    },
+    {
+      "pt": "Cavalo-marinho",
+      "gender": "m",
+      "en": "Seahorse"
+    },
+    {
+      "pt": "Peixe-boi",
+      "gender": "m",
+      "en": "Manatee"
+    },
+    {
+      "pt": "Abelha",
+      "gender": "f",
+      "en": "Bee"
+    },
+    {
+      "pt": "Formiga",
+      "gender": "f",
+      "en": "Ant"
+    },
+    {
+      "pt": "Lagosta",
+      "gender": "f",
+      "en": "Lobster"
+    }
+  ]
+}
