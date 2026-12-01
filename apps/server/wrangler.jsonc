@@ -1,0 +1,12 @@
+{
+  // Worker do `five-weave`. As salas (um Durable Object por sala, com SQLite e WebSocket)
+  // chegam na Etapa 4. Sem segredos aqui: credenciais só no painel da Cloudflare,
+  // no `wrangler secret` ou nos segredos do GitHub Actions.
+  "$schema": "../../node_modules/wrangler/config-schema.json",
+  "name": "five-weave",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-11-24",
+  "send_metrics": false,
+  "workers_dev": false,
+  "preview_urls": false,
+}
