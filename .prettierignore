@@ -8,3 +8,6 @@ coverage/
 worker-configuration.d.ts
 test-results/
 playwright-report/
+# Tapetes gerados pelo rug:generate (uma linha do tapete por linha do arquivo).
+packages/content/rugs/
+packages/engine/test/fixtures/
