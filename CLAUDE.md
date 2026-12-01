@@ -70,13 +70,20 @@ pnpm --filter @five-weave/web dev    # app web em desenvolvimento
 pnpm --filter @five-weave/server dev # Worker local (wrangler dev)
 ```
 
+Gerador de tapete (versão mínima, só restrições duras; a Etapa 2 acrescenta as metas suaves):
+
+```bash
+pnpm --filter @five-weave/sim rug:generate --id rug-dev --seed 20261201 --out ../content/rugs/rug-dev.json
+```
+
 A partir da Etapa 2 (comandos ainda não existem):
 
 ```bash
 pnpm --filter @five-weave/sim simulate      # simulação com bots (fora do pnpm test)
-pnpm --filter @five-weave/sim rug:generate  # gerador de tapete (semente registrada)
 pnpm --filter @five-weave/sim rug:evaluate  # métricas do tapete
 ```
+
+Dados do jogo: `packages/content/data/rules.json` (valores de regra), `data/nicknames.json` (apelidos) e `rugs/*.json` (tapetes gerados; o `rug-dev` é **provisório**). Todos validados com Zod (`zod/mini`) ao carregar. O motor recebe regras e tapete como dados: `newGame(config, { rules, rug }, seed)`.
 
 Pacotes: `@five-weave/engine`, `content`, `protocol`, `kit`, `bots`, `sim`, `web` e `server`. As versões das dependências ficam no catálogo do `pnpm-workspace.yaml` (use `"catalog:"` nos `package.json`). O pnpm bloqueia versões publicadas há menos de 1 dia e scripts de instalação fora da lista `allowBuilds`: não desligue essas proteções.
 

@@ -21,7 +21,7 @@ Roda em celular, tablet, desktop e Smart TV com navegador, como PWA.
 
 ## Situação
 
-Etapa 0 (Fundação): monorepo configurado, ainda sem regras de jogo. Veja `docs/ROADMAP.md`.
+Etapa 1 (Motor, costuras e dados): o motor de regras está pronto e testado, sem telas ainda. O tapete atual é provisório. Veja `docs/ROADMAP.md`.
 
 ## Desenvolvimento
 
@@ -36,7 +36,7 @@ pnpm build       # build do app web e do servidor
 pnpm e2e         # testes de ponta a ponta (Playwright + axe-core)
 ```
 
-Estrutura: `packages/engine` (motor de regras), `content` (textos e dados), `protocol` (mensagens), `kit` (salas), `bots`, `sim` (simulação), `apps/web` (Svelte 5 + Vite) e `apps/server` (Cloudflare Workers). A CI roda no GitHub Actions a cada envio.
+Estrutura: `packages/engine` (motor de regras, puro e determinístico), `content` (textos e dados validados), `protocol` (mensagens), `kit` (salas), `bots`, `sim` (simulação), `apps/web` (Svelte 5 + Vite) e `apps/server` (Cloudflare Workers). A CI roda no GitHub Actions a cada envio.
 
 ## Documentação
 

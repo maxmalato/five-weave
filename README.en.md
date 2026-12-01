@@ -21,7 +21,7 @@ It runs on phones, tablets, desktops and Smart TVs with a browser, as a PWA.
 
 ## Status
 
-Stage 0 (Foundation): monorepo set up, no game rules yet. See `docs/ROADMAP.md` (in Portuguese).
+Stage 1 (Engine, seams and data): the rules engine is done and tested, with no screens yet. The current rug is provisional. See `docs/ROADMAP.md` (in Portuguese).
 
 ## Development
 
@@ -36,7 +36,7 @@ pnpm build       # builds the web app and the server
 pnpm e2e         # end-to-end tests (Playwright + axe-core)
 ```
 
-Layout: `packages/engine` (rules engine), `content` (texts and data), `protocol` (messages), `kit` (rooms), `bots`, `sim` (simulation), `apps/web` (Svelte 5 + Vite) and `apps/server` (Cloudflare Workers). CI runs on GitHub Actions on every push.
+Layout: `packages/engine` (rules engine, pure and deterministic), `content` (texts and validated data), `protocol` (messages), `kit` (rooms), `bots`, `sim` (simulation), `apps/web` (Svelte 5 + Vite) and `apps/server` (Cloudflare Workers). CI runs on GitHub Actions on every push.
 
 ## Documentation
 
