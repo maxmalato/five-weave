@@ -1,7 +1,6 @@
 /**
- * Bots: `botMove` com as políticas ideal, casual e aleatória (Etapa 2).
- *
- * Funções puras que recebem só o `SeatView` do próprio assento: nunca mãos alheias, ordem
- * do saco ou semente.
+ * Bots: `botMove` com as políticas ideal, casual e aleatória. Funções puras que recebem só o
+ * `SeatView` do próprio assento: nunca mãos alheias, ordem do saco ou semente.
  */
-export const BOTS_PACKAGE = '@five-weave/bots'
+export { botMove, type BotContext, type BotDecision, type BotPolicy } from './bot.ts'
+export { WINDOWS, WINDOWS_OF_CELL } from './windows.ts'

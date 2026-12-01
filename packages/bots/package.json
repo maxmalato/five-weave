@@ -13,6 +13,11 @@
   },
   "devDependencies": {
     "typescript": "catalog:",
-    "vitest": "catalog:"
+    "vitest": "catalog:",
+    "fast-check": "catalog:"
+  },
+  "dependencies": {
+    "@five-weave/content": "workspace:*",
+    "@five-weave/engine": "workspace:*"
   }
 }
