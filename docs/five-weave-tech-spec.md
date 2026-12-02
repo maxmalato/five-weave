@@ -348,6 +348,14 @@ A Borla (canto) é um desenho de borla em mostarda sobre o ladrilho. Os mockups 
 - **Cores:** `docs/color-report.md` (contraste WCAG e daltonismo simulado); cores mantidas.
 - **Teste em aparelhos reais:** `pnpm serve:lan` e `docs/device-test.md`.
 
+### 10.4 Como foi implementado (Etapa 6)
+
+- **Sons (só na mesa):** sintetizados com Web Audio (`apps/web/src/lib/sound/`), sem arquivos nem dependência: começo, botão posto, corte, costura (5 notas subindo), vitória e empate. `soundsFor(events)` escolhe os sons pelos eventos públicos; o navegador só libera o áudio depois de um gesto. Botão "Som ligado/desligado" na mesa, lembrado no aparelho. Nenhuma informação só por som.
+- **Animações:** só de opacidade e do tracejado do fio (botão aparecendo, contorno da última jogada, fio da costura correndo, avisos), instantâneas com `prefers-reduced-motion` (regra global no `app.css`).
+- **Acessibilidade:** o título de cada tela nova do celular recebe o foco; E2E de alvos de 44 px, jogo só com teclado e reduzir movimento. Checklist em `docs/accessibility-checklist.md`.
+- **Desempenho:** mesa e celular carregados sob demanda (o celular baixa cerca de 61 KB comprimidos); orçamento de tamanho no build (`scripts/check-bundle-size.mjs`). Medidas em `docs/performance.md`.
+- **Marca:** nome definitivo; favicon simplificado (`favicon.svg` e `favicon-32.png`).
+
 ## 11. Testes
 
 - **Unidade:** `newSeams`, `lockedCells` e `longestRun` (filas de 5 a 10 casas, em cada direção; Borla nos cantos e participando de duas costuras; empate entre janelas = a mais perto do topo/esquerda; 6 botões em fila = 1 costura e o 6º continua cortável; 9 casas completadas pelo botão do meio = 2 costuras; 9 casas em que a primeira costura travou as 5 casas do meio = só 1, e esse caso é documentado como dependência de ordem; costuras em direções diferentes na mesma jogada); `playableCells` e `isDead` para cada tipo de retalho; `cutTargets` (botão travado nunca é alvo; botão da própria linha nunca é alvo); `swap` (só 1 por turno, só retalho sem casa, compra antes de descartar, `nothing-to-draw`); reposição e embaralhamento do cesto; `validTeams` e `botsNeeded` (regras, seção 4); `handSizeFor`; vez por linha com revezamento (2-2-1, 4-1-1, 1-1-1); sorteio da linha que começa; pulo automático e empate quando todos os assentos pulam; `canShowTable` (tabela: 390×844 celular em pé e deitado = não; 768×1024 tablet = sim; 1280×720 notebook = sim; dobrável aberto); coordenadas ("C4" ↔ índice).
