@@ -16,7 +16,7 @@ O jogo é mais simples que o Casos da Lupa (não há gerador de mistérios nem s
 | 1 – Motor, costuras e dados | Concluída | `v0.2-engine` |
 | 2 – Tapete, bots e simulação | Concluída | `v0.3-rug-bots-sim` |
 | 3 – Telas (mesa e celular, em sandbox) | Concluída | `v0.4-ui` |
-| 4 – Mesa, salas e servidor | Pronta para revisão | `v0.5-table-online` |
+| 4 – Mesa, salas e servidor | Concluída | `v0.5-table-online` |
 | 5 – Mesa na TV e PWA | Não iniciada | `v0.6-tv-pwa` |
 | 6 – Acabamento | Não iniciada | `v0.9-polish` |
 | 7 – Partidas reais e publicação | Não iniciada | `v1.0` |
