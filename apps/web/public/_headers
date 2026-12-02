@@ -1,0 +1,12 @@
+# Cabeçalhos de segurança do site (Cloudflare Workers Static Assets lê este arquivo).
+# - CSP: só código, estilos, fontes e conexões do próprio endereço. 'unsafe-inline' em estilos
+#   porque o Svelte usa atributos style (escala da mesa). ws:/wss: para as salas (TVs antigas
+#   não aceitam 'self' para WebSocket).
+# - Nada de abrir o jogo dentro de outro site, nada de câmera, microfone ou localização.
+/*
+  Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' ws: wss:; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'
+  X-Content-Type-Options: nosniff
+  X-Frame-Options: DENY
+  Referrer-Policy: no-referrer
+  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=()
+  Cross-Origin-Opener-Policy: same-origin

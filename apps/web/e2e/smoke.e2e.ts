@@ -132,3 +132,20 @@ test.describe('navegador de Smart TV antigo (simulado)', () => {
     expect(errors).toEqual([])
   })
 })
+
+test.describe('segurança', () => {
+  test('o site manda os cabeçalhos de segurança e funciona com eles', async ({ page }) => {
+    const errors: string[] = []
+    page.on('console', (message) => {
+      if (message.type() === 'error') errors.push(message.text())
+    })
+    const response = await page.goto('/')
+    const headers = response?.headers() ?? {}
+    expect(headers['content-security-policy']).toContain("default-src 'self'")
+    expect(headers['content-security-policy']).toContain("frame-ancestors 'none'")
+    expect(headers['x-content-type-options']).toBe('nosniff')
+    expect(headers['referrer-policy']).toBe('no-referrer')
+    await expect(page.getByRole('heading', { level: 1 })).toHaveText(appName)
+    expect(errors.filter((e) => e.includes('Content Security Policy'))).toEqual([])
+  })
+})
