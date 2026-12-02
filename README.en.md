@@ -49,6 +49,7 @@ pnpm e2e         # end-to-end tests (Playwright + axe-core)
 
 - **With the TV and phones on your home Wi-Fi:** `pnpm serve:lan` and open, on the TV, the address the command prints ([checklist](docs/device-test.md), in Portuguese).
 - **On your computer:** run `pnpm --filter @five-weave/server dev` (local server) and, in another terminal, `pnpm --filter @five-weave/web dev`. Open `http://localhost:5173/#/mesa` in a large window and join from other windows (with a phone screen in the browser's developer tools).
+- **Publishing:** every change on `main` goes live on Cloudflare automatically, after all tests pass ([step by step](docs/deploy.md), in Portuguese).
 - **Screens without a server:** `pnpm --filter @five-weave/web dev` and open `http://localhost:5173/#/sandbox` (table and phones side by side; development only).
 
 ## Layout
@@ -76,7 +77,7 @@ All in Portuguese.
 - [Roadmap](docs/ROADMAP.md)
 - [Simulation report](docs/simulation-report.md) and [color report](docs/color-report.md)
 - [Accessibility checklist](docs/accessibility-checklist.md) and [performance](docs/performance.md)
-- [Real-device test checklist](docs/device-test.md)
+- [Real-device test checklist](docs/device-test.md) and [publishing](docs/deploy.md)
 - [Mockups](docs/mockups/LEIA-ME.md), [screens](docs/screens/LEIA-ME.md) and [brand](docs/brand/LEIA-ME.md)
 - [Instructions for Claude Code](CLAUDE.md)
 

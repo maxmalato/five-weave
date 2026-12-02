@@ -96,6 +96,8 @@ O `scripts/check-tv-css.mjs` (no `pnpm lint` e no build do app web) falha se a m
 
 PWA (Etapa 5): `vite-plugin-pwa` no `apps/web/vite.config.ts` (manifesto com o `appName`, ícones em `apps/web/public/`, copiados de `docs/brand/`; a API nunca vem do cache). Teste em aparelhos reais: `pnpm serve:lan` (build + Worker na rede local, porta 8787) e o roteiro `docs/device-test.md`. Cores: `node scripts/color-report.mjs` e `docs/color-report.md`.
 
+Publicação (Etapa 7): o job `deploy` da CI publica na Cloudflare (`wrangler deploy`, endereço `workers.dev`) a cada envio à `main`, depois de todos os testes; usa os segredos `CLOUDFLARE_API_TOKEN` e `CLOUDFLARE_ACCOUNT_ID` do GitHub Actions e é pulado sem eles. Branches `develop/*` nunca publicam. Cabeçalhos de segurança (CSP etc.) em `apps/web/public/_headers`; um E2E confere. Passo a passo em `docs/deploy.md`.
+
 Acabamento (Etapa 6): sons sintetizados só na mesa (`apps/web/src/lib/sound/`, Web Audio, sem arquivos; nenhuma informação só por som); animações só de opacidade ou tracejado, desligadas por `prefers-reduced-motion`; mesa e celular carregados sob demanda no `App.svelte`; `scripts/check-bundle-size.mjs` (no build do app web) limita o JavaScript comprimido. Checklists em `docs/accessibility-checklist.md` e `docs/performance.md`. Nos componentes Svelte, use seletores só de classe: seletor de elemento dentro de outro gera `:where()`. A interface (`apps/web/src`, fora de `src/sandbox/`) não pode importar funções de regra do motor nem os bots (ESLint).
 
 ## Regras de trabalho

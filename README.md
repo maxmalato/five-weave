@@ -49,6 +49,7 @@ pnpm e2e         # testes de ponta a ponta (Playwright + axe-core)
 
 - **Com a TV e os celulares na rede Wi-Fi de casa:** `pnpm serve:lan` e abra, na TV, o endereço que o comando mostrar ([roteiro](docs/device-test.md)).
 - **No computador:** rode `pnpm --filter @five-weave/server dev` (servidor local) e, em outro terminal, `pnpm --filter @five-weave/web dev`. Abra `http://localhost:5173/#/mesa` numa janela grande e entre por outras janelas (com tela de celular nas ferramentas do navegador).
+- **Publicar:** cada mudança na `main` vai para o ar sozinha na Cloudflare, depois de todos os testes ([passo a passo](docs/deploy.md)).
 - **Telas sem servidor:** `pnpm --filter @five-weave/web dev` e abra `http://localhost:5173/#/sandbox` (mesa e celulares lado a lado; só em desenvolvimento).
 
 ## Estrutura
@@ -74,7 +75,7 @@ Testes de unidade e de propriedades (fast-check) no motor; teste de vazamento no
 - [Roadmap](docs/ROADMAP.md)
 - [Relatório da simulação](docs/simulation-report.md) e [relatório de cores](docs/color-report.md)
 - [Checklist de acessibilidade](docs/accessibility-checklist.md) e [desempenho](docs/performance.md)
-- [Roteiro de teste em aparelhos reais](docs/device-test.md)
+- [Roteiro de teste em aparelhos reais](docs/device-test.md) e [publicação](docs/deploy.md)
 - [Mockups](docs/mockups/LEIA-ME.md), [telas](docs/screens/LEIA-ME.md) e [marca](docs/brand/LEIA-ME.md)
 - [Instruções para o Claude Code](CLAUDE.md)
 
