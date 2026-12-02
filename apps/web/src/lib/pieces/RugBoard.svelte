@@ -134,13 +134,15 @@
           />
         {/if}
         {#if team !== null && team !== undefined}
-          <ButtonShape
-            {team}
-            x={x + (isMap ? 22 : 10)}
-            y={y + (isMap ? 22 : 10)}
-            size={isMap ? 56 : 80}
-            opacity={dim ? 0.45 : 1}
-          />
+          <g class="appear">
+            <ButtonShape
+              {team}
+              x={x + (isMap ? 22 : 10)}
+              y={y + (isMap ? 22 : 10)}
+              size={isMap ? 56 : 80}
+              opacity={dim ? 0.45 : 1}
+            />
+          </g>
         {:else if !isMap}
           <StampShape {stamp} x={x + 22} y={y + 22} size={56} opacity={dim ? 0.45 : 1} />
         {/if}
@@ -160,6 +162,7 @@
       {/if}
       {#if cell === last && variant === 'table'}
         <rect
+          class="last-ring"
           x={x + 1}
           y={y + 1}
           width="98"
@@ -201,6 +204,7 @@
           stroke-opacity="0.45"
         />
         <line
+          class="thread"
           x1={from.x}
           y1={from.y}
           x2={to.x}
@@ -227,6 +231,61 @@
     font-family: 'Nunito', system-ui, sans-serif;
     font-weight: 800;
     font-size: 26px;
+  }
+
+  /*
+   * Animações leves, só de opacidade e do tracejado (funcionam em navegador de TV antigo).
+   * Com prefers-reduced-motion, a regra global do app.css as deixa instantâneas.
+   */
+  .appear {
+    animation: appear 0.3s ease-out both;
+  }
+
+  .last-ring {
+    animation: ring 0.9s ease-out both;
+  }
+
+  .thread {
+    animation: stitch 1.2s ease-out both;
+  }
+
+  @keyframes appear {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+
+  @keyframes ring {
+    0% {
+      opacity: 0;
+    }
+    40% {
+      opacity: 1;
+    }
+    70% {
+      opacity: 0.4;
+    }
+    100% {
+      opacity: 1;
+    }
+  }
+
+  /* o fio "corre" pelos 5 botões, como uma costura sendo feita */
+  @keyframes stitch {
+    from {
+      stroke-dashoffset: 380;
+      opacity: 0;
+    }
+    20% {
+      opacity: 1;
+    }
+    to {
+      stroke-dashoffset: 0;
+      opacity: 1;
+    }
   }
 
   .mark {

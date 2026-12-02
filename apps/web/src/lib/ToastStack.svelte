@@ -44,6 +44,18 @@
     font-weight: 800;
     text-align: center;
     box-shadow: 0 6px 20px rgba(0, 0, 0, 0.35);
+    animation: toast-in 0.25s ease-out both;
+  }
+
+  @keyframes toast-in {
+    from {
+      opacity: 0;
+      transform: translateY(12px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
   }
 
   .toast.phone {

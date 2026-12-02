@@ -216,3 +216,30 @@ test.describe('mesa legível a 3 m', () => {
     })
   }
 })
+
+test.describe('animações', () => {
+  test.use({ locale: 'pt-BR', viewport: { width: 1280, height: 720 } })
+
+  const durations = (page: Page) =>
+    page.evaluate(() =>
+      ['.thread', '.appear', '.last-ring'].map((selector) => {
+        const element = document.querySelector(selector)
+        return element === null ? null : getComputedStyle(element).animationDuration
+      }),
+    )
+
+  test('fio da costura, botão e última jogada animam', async ({ page }) => {
+    await page.goto(sandbox({ preset: 'win', autoplay: 'win', only: 'table' }))
+    await expect(page.locator('.thread').first()).toBeAttached()
+    expect(await durations(page)).toEqual(['1.2s', '0.3s', null])
+  })
+
+  test('com "reduzir movimento" ligado, nada se move', async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: 'reduce' })
+    await page.goto(sandbox({ preset: 'win', autoplay: 'win', only: 'table' }))
+    await expect(page.locator('.thread').first()).toBeAttached()
+    const [thread, appear] = await durations(page)
+    expect(parseFloat(thread ?? '1')).toBeLessThan(0.001)
+    expect(parseFloat(appear ?? '1')).toBeLessThan(0.001)
+  })
+})
