@@ -189,7 +189,7 @@
   }
 
   .kicker {
-    font-size: 16px;
+    font-size: 18px;
     font-weight: 800;
     letter-spacing: 0.08em;
     color: #b8c4cc;
@@ -282,7 +282,7 @@
 
   .seat-sub {
     display: block;
-    font-size: 15px;
+    font-size: 18px;
     color: #dce3e8;
   }
 
@@ -307,12 +307,12 @@
     border-radius: 50%;
     text-align: center;
     line-height: 20px;
-    font-size: 16px;
+    font-size: 18px;
   }
 
   .note {
     margin: 12px 0 0;
-    font-size: 15px;
+    font-size: 18px;
     color: #b8c4cc;
   }
 </style>

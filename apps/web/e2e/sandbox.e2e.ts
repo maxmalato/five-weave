@@ -183,3 +183,36 @@ test.describe('acessibilidade (axe-core) em cada tela, isolada', () => {
     await axe(page, 'fim no celular do anfitrião')
   })
 })
+
+test.describe('mesa legível a 3 m', () => {
+  test.use({ locale: 'pt-BR', viewport: { width: 1280, height: 720 } })
+
+  for (const [name, params] of [
+    ['lobby', { sizes: '4-4-4', humans: 6, only: 'table' }],
+    ['jogo com 12 assentos', { sizes: '4-4-4', humans: 0, preset: 'needle', only: 'table' }],
+    ['fim', { sizes: '4-4-4', humans: 1, preset: 'win', autoplay: 'win', only: 'table' }],
+  ] as const) {
+    test(`${name}: todo texto com pelo menos 18 px na base 1280 × 720, sem cortar`, async ({
+      page,
+    }) => {
+      await page.goto(sandbox(params))
+      await expect(page.locator('.stage main')).toBeVisible()
+      const problems = await page.evaluate(() => {
+        const out: string[] = []
+        const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT)
+        for (let n = walker.nextNode(); n !== null; n = walker.nextNode()) {
+          const el = n.parentElement
+          const text = n.textContent?.trim() ?? ''
+          if (el === null || text === '' || el.closest('.visually-hidden') !== null) continue
+          const box = el.getBoundingClientRect()
+          if (box.width === 0) continue
+          const size = parseFloat(getComputedStyle(el).fontSize)
+          if (size < 18) out.push(`${String(size)}px: ${text.slice(0, 30)}`)
+          if (box.bottom > 720.5 || box.right > 1280.5) out.push(`cortado: ${text.slice(0, 30)}`)
+        }
+        return out
+      })
+      expect(problems).toEqual([])
+    })
+  }
+})

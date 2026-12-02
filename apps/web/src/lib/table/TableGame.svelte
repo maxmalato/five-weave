@@ -68,7 +68,6 @@
       />
     {/each}
     <div class="spacer"></div>
-    <p class="note">{t('secretNote')}</p>
   </aside>
 
   <div class="board">
@@ -135,6 +134,7 @@
     {#if lastCell !== null}
       <span class="visually-hidden">{coordOf(lastCell)}</span>
     {/if}
+    <p class="note">{t('secretNote')}</p>
   </aside>
 </main>
 
@@ -183,7 +183,7 @@
   }
 
   .code {
-    font-size: 15px;
+    font-size: 18px;
     font-weight: 800;
     letter-spacing: 0.06em;
     color: #e8b04a;
@@ -221,7 +221,7 @@
 
   .kicker {
     display: block;
-    font-size: 15px;
+    font-size: 18px;
     font-weight: 800;
     letter-spacing: 0.08em;
     color: #b8c4cc;
@@ -245,7 +245,7 @@
 
   .note {
     margin: 0;
-    font-size: 15px;
+    font-size: 18px;
     line-height: 1.35;
     color: #b8c4cc;
   }
@@ -270,7 +270,7 @@
   }
 
   .last-team {
-    font-size: 16px;
+    font-size: 18px;
     color: #dce3e8;
   }
 
@@ -293,7 +293,7 @@
 
   .sub {
     display: block;
-    font-size: 16px;
+    font-size: 18px;
     color: #dce3e8;
   }
 

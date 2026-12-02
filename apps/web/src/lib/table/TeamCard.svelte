@@ -42,13 +42,13 @@
 
   .members {
     display: block;
-    font-size: 16px;
+    font-size: 18px;
     color: #dce3e8;
   }
 
   .longest {
     display: block;
-    font-size: 16px;
+    font-size: 18px;
     font-weight: 800;
     color: #e8b04a;
   }

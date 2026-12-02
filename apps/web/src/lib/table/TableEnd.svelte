@@ -199,7 +199,7 @@
 
   .note {
     margin: 0;
-    font-size: 15px;
+    font-size: 18px;
     color: #b8c4cc;
   }
 
