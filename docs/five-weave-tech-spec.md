@@ -340,6 +340,14 @@ A Borla (canto) é um desenho de borla em mostarda sobre o ladrilho. Os mockups 
 - **Sandbox:** `#/sandbox`, só em desenvolvimento (importado por `import.meta.env.DEV`, fora do build de produção). Faz o papel do servidor em memória: guarda o estado, aplica `transition`, entrega `viewFor` a cada tela e move os bots (`botMove`, política casual). Mostra a mesa e os celulares lado a lado; parâmetros no `CLAUDE.md`.
 - **E2E:** dois projetos do Playwright: `smoke` (build de produção, porta 4173) e `sandbox` (servidor de desenvolvimento, porta 5173), com axe-core em todas as telas.
 
+### 10.3 Como foi implementado (Etapa 5)
+
+- **PWA:** `vite-plugin-pwa` (gera o service worker com Workbox). Manifesto com o nome do `appName`, `display: standalone`, ícones 192, 512 e maskable (de `docs/brand/`). O app fica guardado no aparelho; `/api/*` nunca vem do cache (as salas precisam do servidor). O registro é um script pequeno que não faz nada sem service worker (TV antiga, endereço sem HTTPS).
+- **Smart TV:** build em ES2017; complementos mínimos em `apps/web/src/polyfills.ts` (`globalThis`, `queueMicrotask`, `replaceAll`, `Object.fromEntries`, `flat`/`flatMap`), carregados antes de tudo e só quando faltam; base: Chromium 63. `scripts/check-tv-js.mjs` barra funções mais novas no bundle. A moldura da mesa mede a área com ResizeObserver quando existe e, senão, com o evento de redimensionar. Um E2E apaga essas funções do navegador e abre a mesa.
+- **Legibilidade:** todo texto da mesa com pelo menos 18 px na base 1280 × 720 e nada cortado, inclusive com 12 assentos (E2E). A nota "os retalhos ficam só nos celulares" foi para a coluna da direita.
+- **Cores:** `docs/color-report.md` (contraste WCAG e daltonismo simulado); cores mantidas.
+- **Teste em aparelhos reais:** `pnpm serve:lan` e `docs/device-test.md`.
+
 ## 11. Testes
 
 - **Unidade:** `newSeams`, `lockedCells` e `longestRun` (filas de 5 a 10 casas, em cada direção; Borla nos cantos e participando de duas costuras; empate entre janelas = a mais perto do topo/esquerda; 6 botões em fila = 1 costura e o 6º continua cortável; 9 casas completadas pelo botão do meio = 2 costuras; 9 casas em que a primeira costura travou as 5 casas do meio = só 1, e esse caso é documentado como dependência de ordem; costuras em direções diferentes na mesma jogada); `playableCells` e `isDead` para cada tipo de retalho; `cutTargets` (botão travado nunca é alvo; botão da própria linha nunca é alvo); `swap` (só 1 por turno, só retalho sem casa, compra antes de descartar, `nothing-to-draw`); reposição e embaralhamento do cesto; `validTeams` e `botsNeeded` (regras, seção 4); `handSizeFor`; vez por linha com revezamento (2-2-1, 4-1-1, 1-1-1); sorteio da linha que começa; pulo automático e empate quando todos os assentos pulam; `canShowTable` (tabela: 390×844 celular em pé e deitado = não; 768×1024 tablet = sim; 1280×720 notebook = sim; dobrável aberto); coordenadas ("C4" ↔ índice).

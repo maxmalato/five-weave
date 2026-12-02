@@ -21,7 +21,7 @@ It runs on phones, tablets, desktops and Smart TVs with a browser, as a PWA.
 
 ## Status
 
-Stage 4 (Table, rooms and server): the table and the phones play for real, over the internet, on a Cloudflare server (Worker + one Durable Object per room), with a 6-character code, QR code, lobby, bots, and disconnection with a bot taking over and the player coming back. The TV and the PWA come in Stage 5. Screenshots in `docs/screens/`. Simulation report in `docs/simulation-report.md` (in Portuguese). See `docs/ROADMAP.md` (in Portuguese).
+Stage 5 (Table on the TV and PWA), in progress: the app is installable (PWA), the table is readable from 3 m away and works on old Smart TV browsers. The test on real devices is still pending (`docs/device-test.md`, in Portuguese). Earlier stages: the table and the phones play for real on a Cloudflare server (Worker + one Durable Object per room), with a 6-character code, QR code, lobby, bots, and disconnection with a bot taking over and the player coming back. Screenshots in `docs/screens/`. Simulation report in `docs/simulation-report.md` (in Portuguese). See `docs/ROADMAP.md` (in Portuguese).
 
 ## Development
 
@@ -37,6 +37,8 @@ pnpm e2e         # end-to-end tests (Playwright + axe-core)
 ```
 
 To see the screens without devices: `pnpm --filter @five-weave/web dev` and open `http://localhost:5173/#/sandbox` (table and phones side by side; development only).
+
+To play with the TV and phones on your home Wi-Fi: `pnpm serve:lan` and open, on the TV, the address the command prints (checklist in `docs/device-test.md`, in Portuguese).
 
 To play for real on your computer: run `pnpm --filter @five-weave/server dev` (local server) and, in another terminal, `pnpm --filter @five-weave/web dev`. Open `http://localhost:5173/#/mesa` in a large window and join from other windows (with a phone screen in the browser's developer tools) with the code shown.
 
