@@ -62,3 +62,50 @@ test.describe('em inglês', () => {
     await expect(page.getByRole('heading', { name: 'Join a table' })).toBeVisible()
   })
 })
+
+test.describe('PWA', () => {
+  test('tem manifesto com nome, ícones e tela cheia, e registra o service worker', async ({
+    page,
+    request,
+  }) => {
+    await page.goto('/')
+    const href = await page.locator('link[rel="manifest"]').getAttribute('href')
+    expect(href).not.toBeNull()
+    const manifest = (await (await request.get(href ?? '')).json()) as {
+      name: string
+      display: string
+      start_url: string
+      icons: { src: string; sizes: string; purpose?: string }[]
+    }
+    expect(manifest.name).toBe(appName)
+    expect(manifest.display).toBe('standalone')
+    expect(manifest.start_url).toBe('/')
+    expect(manifest.icons.map((i) => i.sizes)).toEqual(['192x192', '512x512', '512x512'])
+    expect(manifest.icons.some((i) => i.purpose === 'maskable')).toBe(true)
+    for (const icon of manifest.icons) {
+      const response = await request.get(`/${icon.src}`)
+      expect(response.status()).toBe(200)
+      expect(response.headers()['content-type']).toBe('image/png')
+    }
+    // o service worker assume a página (app guardado no aparelho)
+    await expect
+      .poll(() => page.evaluate(() => navigator.serviceWorker.controller !== null), {
+        timeout: 15_000,
+      })
+      .toBe(true)
+  })
+
+  test('a API das salas nunca vem do cache do service worker', async ({ page }) => {
+    await page.goto('/')
+    await expect
+      .poll(() => page.evaluate(() => navigator.serviceWorker.controller !== null), {
+        timeout: 15_000,
+      })
+      .toBe(true)
+    const health = await page.evaluate(async () => {
+      const response = await fetch('/api/health')
+      return { status: response.status, body: (await response.json()) as unknown }
+    })
+    expect(health).toEqual({ status: 200, body: { ok: true, protocol: 1 } })
+  })
+})
