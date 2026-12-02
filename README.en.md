@@ -21,7 +21,7 @@ It runs on phones, tablets, desktops and Smart TVs with a browser, as a PWA.
 
 ## Status
 
-Stage 5 (Table on the TV and PWA), in progress: the app is installable (PWA), the table is readable from 3 m away and works on old Smart TV browsers. The test on real devices is still pending (`docs/device-test.md`, in Portuguese). Earlier stages: the table and the phones play for real on a Cloudflare server (Worker + one Durable Object per room), with a 6-character code, QR code, lobby, bots, and disconnection with a bot taking over and the player coming back. Screenshots in `docs/screens/`. Simulation report in `docs/simulation-report.md` (in Portuguese). See `docs/ROADMAP.md` (in Portuguese).
+Stage 5 (Table on the TV and PWA) done: the app is installable (PWA), the table is readable from 3 m away and works on old Smart TV browsers. The test on real devices (`docs/device-test.md`, in Portuguese) is still pending. Earlier stages: the table and the phones play for real on a Cloudflare server (Worker + one Durable Object per room), with a 6-character code, QR code, lobby, bots, and disconnection with a bot taking over and the player coming back. Screenshots in `docs/screens/`. Simulation report in `docs/simulation-report.md` (in Portuguese). See `docs/ROADMAP.md` (in Portuguese).
 
 ## Development
 

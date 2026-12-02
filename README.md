@@ -21,7 +21,7 @@ Roda em celular, tablet, desktop e Smart TV com navegador, como PWA.
 
 ## Situação
 
-Etapa 5 (Mesa na TV e PWA), em andamento: o app é instalável (PWA), a mesa é legível a 3 m e funciona em navegadores de Smart TV antigos. Falta o teste em aparelhos reais (`docs/device-test.md`). Etapas anteriores: mesa e celulares jogam de verdade num servidor da Cloudflare (Worker + um Durable Object por sala), com código de 6 caracteres, QR, lobby, bots, desconexão com bot assumindo e volta. Capturas das telas em `docs/screens/`. Relatório da simulação em `docs/simulation-report.md`. Veja `docs/ROADMAP.md`.
+Etapa 5 (Mesa na TV e PWA) concluída: o app é instalável (PWA), a mesa é legível a 3 m e funciona em navegadores de Smart TV antigos. O teste em aparelhos reais (`docs/device-test.md`) fica pendente. Etapas anteriores: mesa e celulares jogam de verdade num servidor da Cloudflare (Worker + um Durable Object por sala), com código de 6 caracteres, QR, lobby, bots, desconexão com bot assumindo e volta. Capturas das telas em `docs/screens/`. Relatório da simulação em `docs/simulation-report.md`. Veja `docs/ROADMAP.md`.
 
 ## Desenvolvimento
 
