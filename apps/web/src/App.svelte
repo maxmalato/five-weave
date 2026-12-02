@@ -4,8 +4,6 @@
   import type { Component } from 'svelte'
   import Home from './lib/Home.svelte'
   import { I18n, provideI18n } from './lib/i18n.svelte.ts'
-  import PhonePage from './lib/PhonePage.svelte'
-  import TablePage from './lib/TablePage.svelte'
 
   // Rotas por hash: #/mesa (tela da mesa), #/entrar?mesa=CÓDIGO (jogador) e o início. O
   // endereço curto /entrar (digitado no celular) também abre a tela de entrar. O sandbox só
@@ -16,6 +14,9 @@
   const i18n = provideI18n(new I18n(initialLocale()))
   let hash = $state(typeof location === 'undefined' ? '' : location.hash)
   let Sandbox = $state<Component<{ params: URLSearchParams }> | null>(null)
+  // Mesa e celular em pedaços separados: o celular não baixa o código da mesa (e vice-versa).
+  let TablePage = $state<Component<{ appName: string }> | null>(null)
+  let PhonePage = $state<Component<{ appName: string; code: string }> | null>(null)
 
   $effect(() => {
     const update = () => (hash = location.hash)
@@ -38,6 +39,19 @@
   )
 
   $effect(() => {
+    if (route === '/mesa' && TablePage === null) {
+      void import('./lib/TablePage.svelte').then((module) => {
+        TablePage = module.default
+      })
+    }
+    if (joinCode !== null && PhonePage === null) {
+      void import('./lib/PhonePage.svelte').then((module) => {
+        PhonePage = module.default
+      })
+    }
+  })
+
+  $effect(() => {
     if (import.meta.env.DEV && route === '/sandbox' && Sandbox === null) {
       void import('./sandbox/Sandbox.svelte').then((module) => {
         Sandbox = module.default
@@ -58,11 +72,13 @@
     {/key}
   {/if}
 {:else if route === '/mesa'}
-  <TablePage {appName} />
+  {#if TablePage !== null}<TablePage {appName} />{/if}
 {:else if joinCode !== null}
-  {#key joinCode}
-    <PhonePage {appName} code={joinCode} />
-  {/key}
+  {#if PhonePage !== null}
+    {#key joinCode}
+      <PhonePage {appName} code={joinCode} />
+    {/key}
+  {/if}
 {:else}
   <Home
     {appName}

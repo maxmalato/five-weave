@@ -6,7 +6,7 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "vite build && node ../../scripts/check-tv-css.mjs && node ../../scripts/check-tv-js.mjs",
+    "build": "vite build && node ../../scripts/check-tv-css.mjs && node ../../scripts/check-tv-js.mjs && node ../../scripts/check-bundle-size.mjs",
     "preview": "vite preview",
     "test": "vitest run",
     "typecheck": "svelte-check --tsconfig ./tsconfig.json --fail-on-warnings",
