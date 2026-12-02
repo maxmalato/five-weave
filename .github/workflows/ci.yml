@@ -1,4 +1,5 @@
-# CI: instala, roda lint, tipos, testes, build e E2E. Não publica nada.
+# CI: instala, roda lint, tipos, testes, build e E2E. Na `main`, depois que tudo passa, publica
+# na Cloudflare (job `deploy`). Nas branches `develop/*` e em pull requests, não publica nada.
 # As actions estão fixadas por SHA (segurança da cadeia de suprimentos); a versão está no comentário.
 name: CI
 
@@ -12,7 +13,8 @@ permissions:
 
 concurrency:
   group: ci-${{ github.ref }}
-  cancel-in-progress: true
+  # nunca interrompe uma publicação em andamento na main
+  cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}
 
 jobs:
   checks:
@@ -73,3 +75,49 @@ jobs:
           name: playwright-report
           path: apps/web/playwright-report/
           retention-days: 7
+
+  deploy:
+    name: Publicar na Cloudflare
+    # só na main, só por envio (merge), e só depois que todos os testes passaram
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    needs: [checks, simulation, e2e]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    environment:
+      name: production
+    concurrency:
+      group: deploy-production
+      cancel-in-progress: false
+    env:
+      # segredos do GitHub Actions (Settings → Secrets and variables → Actions); nunca no código
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+      WRANGLER_SEND_METRICS: 'false'
+    steps:
+      - name: Confere os segredos
+        id: secrets
+        run: |
+          if [ -z "$CLOUDFLARE_API_TOKEN" ] || [ -z "$CLOUDFLARE_ACCOUNT_ID" ]; then
+            echo "::warning::Segredos da Cloudflare ausentes: a publicação foi pulada (veja docs/deploy.md)."
+            echo "ready=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "ready=true" >> "$GITHUB_OUTPUT"
+          fi
+      - if: steps.secrets.outputs.ready == 'true'
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - if: steps.secrets.outputs.ready == 'true'
+        uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+      - if: steps.secrets.outputs.ready == 'true'
+        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+      - if: steps.secrets.outputs.ready == 'true'
+        run: pnpm install --frozen-lockfile
+      # compila o site (o Worker serve apps/web/dist) e publica o Worker com as salas
+      - if: steps.secrets.outputs.ready == 'true'
+        run: pnpm build
+      - if: steps.secrets.outputs.ready == 'true'
+        run: pnpm --filter @five-weave/server exec wrangler deploy

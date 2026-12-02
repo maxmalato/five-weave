@@ -10,7 +10,8 @@
   "send_metrics": false,
   // Sem registros de acesso guardados na Cloudflare (LGPD: nada de dado pessoal em logs)
   "observability": { "enabled": false },
-  "workers_dev": false,
+  // Endereço público no subdomínio workers.dev da conta (decisão do dono do projeto, Etapa 7)
+  "workers_dev": true,
   "preview_urls": false,
   // O Worker serve o site e responde primeiro só nas rotas /api/*
   "assets": {
