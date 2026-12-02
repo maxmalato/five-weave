@@ -130,7 +130,7 @@
 
     <div class="card tassel">
       <Glyph piece={{ kind: 'tassel' }} size={36} />
-      <span class="sub after-glyph">{t('tasselNote')}</span>
+      <span class="sub after-glyph tassel-note">{t('tasselNote')}</span>
     </div>
     {#if lastCell !== null}
       <span class="visually-hidden">{coordOf(lastCell)}</span>
@@ -314,7 +314,7 @@
     align-items: center;
   }
 
-  .tassel .after-glyph {
+  .tassel-note {
     margin-left: 12px;
   }
 </style>

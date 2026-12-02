@@ -8,7 +8,7 @@
 
 <div class="stack {size}" role="status" aria-live="polite">
   {#each toasts as toast (toast.id)}
-    <div class="toast">{toast.text}</div>
+    <div class="toast {size}">{toast.text}</div>
   {/each}
 </div>
 
@@ -46,7 +46,7 @@
     box-shadow: 0 6px 20px rgba(0, 0, 0, 0.35);
   }
 
-  .phone .toast {
+  .toast.phone {
     font-size: 16px;
   }
 </style>

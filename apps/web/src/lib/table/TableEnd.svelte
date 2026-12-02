@@ -73,11 +73,15 @@
     {/each}
 
     <div class="actions">
-      <button type="button" class="primary" onclick={() => onRematch?.()}>{t('rematch')}</button>
-      <button type="button" class="secondary" onclick={() => onSwapTeams?.()}>
+      <button type="button" class="end-btn primary" onclick={() => onRematch?.()}>
+        {t('rematch')}
+      </button>
+      <button type="button" class="end-btn secondary" onclick={() => onSwapTeams?.()}>
         {t('swapTeams')}
       </button>
-      <button type="button" class="secondary" onclick={() => onClose?.()}>{t('closeTable')}</button>
+      <button type="button" class="end-btn secondary" onclick={() => onClose?.()}>
+        {t('closeTable')}
+      </button>
     </div>
     <p class="note">{t('endNote')}</p>
   </section>
@@ -167,7 +171,7 @@
     margin-top: 8px;
   }
 
-  .actions button {
+  .end-btn {
     min-height: 56px;
     margin: 0 12px 12px 0;
     padding: 8px 22px;
