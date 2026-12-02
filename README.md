@@ -21,7 +21,7 @@ Roda em celular, tablet, desktop e Smart TV com navegador, como PWA.
 
 ## Situação
 
-Etapa 3 (Telas em sandbox): telas da mesa e do celular prontas e testadas num sandbox de desenvolvimento, com o motor em memória (o servidor vem na Etapa 4). Capturas das telas em `docs/screens/`. Relatório da simulação em `docs/simulation-report.md`. Veja `docs/ROADMAP.md`.
+Etapa 4 (Mesa, salas e servidor): mesa e celulares jogam de verdade, pela internet, num servidor da Cloudflare (Worker + um Durable Object por sala), com código de 6 caracteres, QR, lobby, bots, desconexão com bot assumindo e volta. A TV e o PWA vêm na Etapa 5. Capturas das telas em `docs/screens/`. Relatório da simulação em `docs/simulation-report.md`. Veja `docs/ROADMAP.md`.
 
 ## Desenvolvimento
 
@@ -37,6 +37,8 @@ pnpm e2e         # testes de ponta a ponta (Playwright + axe-core)
 ```
 
 Para ver as telas sem aparelhos: `pnpm --filter @five-weave/web dev` e abra `http://localhost:5173/#/sandbox` (mesa e celulares lado a lado; só em desenvolvimento).
+
+Para jogar de verdade no computador: rode `pnpm --filter @five-weave/server dev` (servidor local) e, em outro terminal, `pnpm --filter @five-weave/web dev`. Abra `http://localhost:5173/#/mesa` numa janela grande e entre por outras janelas (com tela de celular nas ferramentas do navegador) com o código mostrado.
 
 Estrutura: `packages/engine` (motor de regras, puro e determinístico), `content` (textos e dados validados), `protocol` (mensagens), `kit` (salas), `bots` (ideal, casual e aleatório), `sim` (simulação e gerador do tapete), `apps/web` (Svelte 5 + Vite) e `apps/server` (Cloudflare Workers). A CI roda no GitHub Actions a cada envio.
 

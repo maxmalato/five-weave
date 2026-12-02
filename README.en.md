@@ -21,7 +21,7 @@ It runs on phones, tablets, desktops and Smart TVs with a browser, as a PWA.
 
 ## Status
 
-Stage 3 (Screens in a sandbox): table and phone screens done and tested in a development sandbox, with the engine in memory (the server comes in Stage 4). Screenshots in `docs/screens/`. Simulation report in `docs/simulation-report.md` (in Portuguese). See `docs/ROADMAP.md` (in Portuguese).
+Stage 4 (Table, rooms and server): the table and the phones play for real, over the internet, on a Cloudflare server (Worker + one Durable Object per room), with a 6-character code, QR code, lobby, bots, and disconnection with a bot taking over and the player coming back. The TV and the PWA come in Stage 5. Screenshots in `docs/screens/`. Simulation report in `docs/simulation-report.md` (in Portuguese). See `docs/ROADMAP.md` (in Portuguese).
 
 ## Development
 
@@ -37,6 +37,8 @@ pnpm e2e         # end-to-end tests (Playwright + axe-core)
 ```
 
 To see the screens without devices: `pnpm --filter @five-weave/web dev` and open `http://localhost:5173/#/sandbox` (table and phones side by side; development only).
+
+To play for real on your computer: run `pnpm --filter @five-weave/server dev` (local server) and, in another terminal, `pnpm --filter @five-weave/web dev`. Open `http://localhost:5173/#/mesa` in a large window and join from other windows (with a phone screen in the browser's developer tools) with the code shown.
 
 Layout: `packages/engine` (rules engine, pure and deterministic), `content` (texts and validated data), `protocol` (messages), `kit` (rooms), `bots` (ideal, casual and random), `sim` (simulation and rug generator), `apps/web` (Svelte 5 + Vite) and `apps/server` (Cloudflare Workers). CI runs on GitHub Actions on every push.
 
