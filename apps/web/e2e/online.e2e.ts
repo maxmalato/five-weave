@@ -173,6 +173,21 @@ test.describe('salas: mesa e celulares', () => {
     await Promise.all([table.context.close(), ana.context.close()])
   })
 
+  test('a mesa tem botão de som, que fica lembrado no aparelho', async ({ browser }) => {
+    const table = await openTable(browser)
+    const toggle = table.page.getByRole('button', { name: 'Som ligado' })
+    await expect(toggle).toHaveAttribute('aria-pressed', 'true')
+    await toggle.click()
+    await expect(table.page.getByRole('button', { name: 'Som desligado' })).toHaveAttribute(
+      'aria-pressed',
+      'false',
+    )
+    await table.page.reload()
+    await expect(table.page.getByRole('button', { name: 'Som desligado' })).toBeVisible()
+    await axe(table.page, 'mesa: lobby com o botão de som')
+    await table.context.close()
+  })
+
   test('a mesa cai e volta: a partida continua e os celulares avisam', async ({ browser }) => {
     const table = await openTable(browser)
     const ana = await joinPhone(browser, table.code, 'Ana')

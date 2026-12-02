@@ -1,5 +1,5 @@
 import type { MessageKey } from '@five-weave/content'
-import type { SeatId } from '@five-weave/engine'
+import type { GameEvent, SeatId } from '@five-weave/engine'
 import type { ClientMessage } from '@five-weave/kit'
 import type { FiveWeaveRoomView, FiveWeaveServerMessage, GameView } from '@five-weave/protocol'
 import type { LastAction, Toast } from '../types.ts'
@@ -51,10 +51,19 @@ export class RoomConnection {
     else if (this.status === 'reconnecting') this.reconnectNow()
   }
 
-  constructor(code: string, role: Role, t: Translate) {
+  /** Chamado com os eventos públicos de cada jogada (a mesa toca os sons). */
+  private readonly onEvents: ((events: readonly GameEvent[]) => void) | undefined
+
+  constructor(
+    code: string,
+    role: Role,
+    t: Translate,
+    onEvents?: (events: readonly GameEvent[]) => void,
+  ) {
     this.code = code
     this.role = role
     this.t = t
+    this.onEvents = onEvents
     document.addEventListener('visibilitychange', this.onVisible)
     // celular sem token: espera o nome antes de abrir a conexão
     if (role === 'seat' && loadToken(role, code) === null) this.status = 'join'
@@ -172,6 +181,7 @@ export class RoomConnection {
         const { last, toasts } = readEvents(message.events, this.last, this.nameOf, this.t)
         this.last = last
         for (const text of toasts) this.toast(text)
+        this.onEvents?.(message.events)
         return
       }
       case 'notice': {

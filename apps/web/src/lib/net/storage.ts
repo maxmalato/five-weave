@@ -30,6 +30,12 @@ export const saveToken = (role: Role, code: string, token: string | null): void 
   write(`${role}:${code}`, token)
 }
 
+/** A mesa lembra se o som está ligado (padrão: ligado). */
+export const loadSoundOn = (): boolean => read('sound') !== 'off'
+export const saveSoundOn = (on: boolean): void => {
+  write('sound', on ? 'on' : 'off')
+}
+
 /** A mesa lembra a última sala que abriu (recarregar a página não cria outra sala). */
 export const loadTableRoom = (): string | null => read('table-room')
 export const saveTableRoom = (code: string | null): void => {

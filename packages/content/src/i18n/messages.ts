@@ -124,6 +124,8 @@ const ptBR = {
   tryAgain: 'Tentar de novo',
   newTable: 'Abrir outra mesa',
   backHome: 'Voltar ao início',
+  soundOn: 'Som ligado',
+  soundOff: 'Som desligado',
   joinReroll: 'Sortear outro',
   joinHandHint: 'Este celular é a sua mão. Seus retalhos aparecem só aqui e ninguém mais vê.',
   joinFound: 'Mesa encontrada. {n} pessoas já entraram.',
@@ -342,6 +344,8 @@ const en: Messages = {
   tryAgain: 'Try again',
   newTable: 'Open another table',
   backHome: 'Back to start',
+  soundOn: 'Sound on',
+  soundOff: 'Sound off',
   joinReroll: 'Pick another',
   joinHandHint:
     'This phone is your hand. Your patches only show up here, and nobody else sees them.',

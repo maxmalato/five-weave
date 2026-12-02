@@ -6,7 +6,16 @@
   import { createRoom } from './net/api.ts'
   import { RoomConnection } from './net/connection.svelte.ts'
   import { lobbySeats } from './net/lobby.ts'
-  import { loadTableRoom, loadToken, saveTableRoom, saveToken } from './net/storage.ts'
+  import {
+    loadSoundOn,
+    loadTableRoom,
+    loadToken,
+    saveSoundOn,
+    saveTableRoom,
+    saveToken,
+  } from './net/storage.ts'
+  import { SoundPlayer } from './sound/synth.ts'
+  import { soundsFor } from './sound/table-sounds.ts'
   import TableEnd from './table/TableEnd.svelte'
   import TableFrame from './table/TableFrame.svelte'
   import TableGame from './table/TableGame.svelte'
@@ -25,20 +34,47 @@
   let connection = $state<RoomConnection | null>(null)
   let failed = $state(false)
 
+  // Sons só na mesa (decisão do dono do projeto). Ligados por padrão; o navegador só libera o
+  // áudio depois de um toque, clique ou tecla nesta página.
+  const sound = new SoundPlayer(loadSoundOn())
+  let soundOn = $state(sound.enabled)
+  const playEvents = (events: Parameters<typeof soundsFor>[0]) => {
+    sound.play(soundsFor(events))
+  }
+  function toggleSound() {
+    soundOn = !soundOn
+    sound.enabled = soundOn
+    saveSoundOn(soundOn)
+    sound.unlock()
+  }
+  $effect(() => {
+    const unlock = () => {
+      sound.unlock()
+    }
+    document.addEventListener('pointerdown', unlock)
+    document.addEventListener('keydown', unlock)
+    // quem criou a mesa acabou de tocar em "Criar mesa": o áudio já pode começar
+    unlock()
+    return () => {
+      document.removeEventListener('pointerdown', unlock)
+      document.removeEventListener('keydown', unlock)
+    }
+  })
+
   async function open(fresh: boolean) {
     failed = false
     connection?.dispose()
     connection = null
     const previous = fresh ? null : loadTableRoom()
     if (previous !== null && loadToken('table', previous) !== null) {
-      connection = new RoomConnection(previous, 'table', t)
+      connection = new RoomConnection(previous, 'table', t, playEvents)
       return
     }
     try {
       const { code, tableToken } = await createRoom()
       saveToken('table', code, tableToken)
       saveTableRoom(code)
-      connection = new RoomConnection(code, 'table', t)
+      connection = new RoomConnection(code, 'table', t, playEvents)
     } catch {
       failed = true
     }
@@ -58,6 +94,7 @@
 
   onDestroy(() => {
     connection?.dispose()
+    sound.dispose()
   })
 
   const room = $derived(connection?.room ?? null)
@@ -132,6 +169,15 @@
         <TableGame {view} {rug} roomCode={room.code} {appName} last={connection.last} />
       {/if}
       <ToastStack toasts={connection.toasts} />
+      <button
+        type="button"
+        class="sound {room.status === 'lobby' ? 'sound-lobby' : 'sound-game'}"
+        aria-pressed={soundOn}
+        onclick={toggleSound}
+      >
+        <span aria-hidden="true">{soundOn ? '🔊' : '🔇'}</span>
+        {soundOn ? t('soundOn') : t('soundOff')}
+      </button>
       {#if connection.status === 'reconnecting'}
         <p class="offline" role="status">{t('connectionLost')}</p>
       {/if}
@@ -149,6 +195,30 @@
     max-width: 520px;
     margin: 0 auto;
     justify-content: center;
+  }
+
+  .sound {
+    position: absolute;
+    min-height: 48px;
+    padding: 6px 16px;
+    border-radius: 24px;
+    border: 2px solid #5e7280;
+    background: #2a3945;
+    color: #f4ebdd;
+    font-size: 18px;
+    font-weight: 800;
+    cursor: pointer;
+  }
+
+  /* lobby: no alto, entre o logo e "Mesa aberta"; partida: embaixo da coluna das linhas */
+  .sound-lobby {
+    top: 40px;
+    left: 560px;
+  }
+
+  .sound-game {
+    left: 24px;
+    bottom: 12px;
   }
 
   .offline {
