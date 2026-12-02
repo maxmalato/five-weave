@@ -2,59 +2,87 @@
 
 [Versão em português](README.md)
 
-A browser game about lining up 5 buttons, for 3 to 12 players (people or bots) in 3 teams, 20 to 40 minutes, for all ages (8+). The big screen (TV, notebook or tablet) is the **rug**, and each phone is a person's **hand**: the patches only appear there. Whoever links 5 buttons in a row makes a **seam** (only those 5 buttons get locked). The first team to make 1 seam wins. Turns go team by team, so teams of different sizes play the same number of times.
+A browser game about lining up 5 buttons, for 3 to 12 players (people or bots) in 3 teams, 20 to 40 minutes, for all ages (8+). The big screen (TV, laptop or tablet) is the **rug**, and each phone is a person's **hand**: the patches only show up there. Whoever connects 5 buttons in a row makes a **seam**. The first team to make 1 seam wins.
 
-It runs on phones, tablets, desktops and Smart TVs with a browser, as a PWA.
+Runs on phones, tablets, desktops and Smart TVs with a browser, and can be installed as an app (PWA).
 
 ## How to play
 
-- On your turn, play a patch and put a button on one of the two cells with the same stamp.
-- **Needle:** works on any free cell. **Scissors:** cuts a button from another team.
-- The 4 corners (Tassels) count for every team.
-- Always 3 teams (Plum, Ivory and Graphite), with 1 to 4 players each. Bots are optional.
+1. **The table:** on the TV (or laptop or tablet), open the game and tap "Open a table on this screen". A QR code and a 6-character code appear.
+2. **Joining:** each person scans the QR code with their phone (or types the code) and picks a name of up to 10 letters. The name starts with a random nickname.
+3. **Lobby:** the first person to join is the host. The host sets up the 3 teams (Plum, Ivory and Graphite, 1 to 4 people each), adds bots if wanted and starts the game.
+4. **Turns:** they go by team (Plum → Ivory → Graphite), taking turns inside each team. This way, teams of different sizes play the same number of turns. Smaller teams get more patches in hand, to keep the game fair.
+5. **Playing:** on your turn, pick a patch from your hand and place a button on one of the two cells with the same stamp. Confirm, and the move shows up on the table.
+   - **Needle:** places a button on any free cell.
+   - **Scissors:** cuts a button from another team (except those in a seam).
+   - **Patch with no free cell:** you can swap 1 per turn.
+   - The 4 corners (**Tassels**) count for every team.
+6. **Winning:** 5 of your team's buttons in a row (horizontal, vertical or diagonal) make a seam, and the team wins. If nobody has a move left, it is a draw.
 
-## Mode
+Full rules in [docs/five-weave-rules.md](docs/five-weave-rules.md) (in Portuguese).
 
-- **Table + phones:** the big screen shows the rug and the phones are the hands. Large screens only (tablet, notebook, TV). Online "everyone at home" and solo against bots come after v1.
+## Features
+
+- **Hidden information:** each phone only receives its own hand; the table receives no hand at all. The server checks every move.
+- **Dropping out does not stop the game:** a bot plays instead, and the person comes back at the start of their own turn. If the table drops, the game goes on.
+- **Accessible:** nothing depends on color alone (buttons with shapes and holes, stamps with symbols), large touch targets, visible focus, the whole game playable with a keyboard, screen reader labels and support for "reduce motion".
+- **On the TV:** text readable from 3 m away and compatible with old Smart TV browsers.
+- **Sounds:** original, synthesized by the app itself, only on the table, with a button to turn them off.
+- **Languages:** Portuguese and English.
 
 ## Status
 
-Stage 5 (Table on the TV and PWA) done: the app is installable (PWA), the table is readable from 3 m away and works on old Smart TV browsers. The test on real devices (`docs/device-test.md`, in Portuguese) is still pending. Earlier stages: the table and the phones play for real on a Cloudflare server (Worker + one Durable Object per room), with a 6-character code, QR code, lobby, bots, and disconnection with a bot taking over and the player coming back. Screenshots in `docs/screens/`. Simulation report in `docs/simulation-report.md` (in Portuguese). See `docs/ROADMAP.md` (in Portuguese).
+Stage 6 (Polish): final name, favicon, sounds, animations, accessibility and performance review. Pending: the test on real devices ([checklist](docs/device-test.md), in Portuguese) and publishing (Stage 7). See the [roadmap](docs/ROADMAP.md) (in Portuguese).
 
-## Development
+## How to run
 
 Requirements: Node 24 LTS and pnpm 12.
 
 ```bash
 pnpm install     # installs the dependencies
-pnpm lint        # ESLint, Prettier and the game-name check (appName)
+pnpm lint        # ESLint, Prettier, game name (appName) and Smart TV compatibility
 pnpm typecheck   # types (strict TypeScript)
-pnpm test        # tests (Vitest)
-pnpm build       # builds the web app and the server
+pnpm test        # tests (Vitest; the server runs in the Cloudflare runtime)
+pnpm build       # builds the web app (with a size budget) and the server
 pnpm e2e         # end-to-end tests (Playwright + axe-core)
 ```
 
-To see the screens without devices: `pnpm --filter @five-weave/web dev` and open `http://localhost:5173/#/sandbox` (table and phones side by side; development only).
+- **With the TV and phones on your home Wi-Fi:** `pnpm serve:lan` and open, on the TV, the address the command prints ([checklist](docs/device-test.md), in Portuguese).
+- **On your computer:** run `pnpm --filter @five-weave/server dev` (local server) and, in another terminal, `pnpm --filter @five-weave/web dev`. Open `http://localhost:5173/#/mesa` in a large window and join from other windows (with a phone screen in the browser's developer tools).
+- **Screens without a server:** `pnpm --filter @five-weave/web dev` and open `http://localhost:5173/#/sandbox` (table and phones side by side; development only).
 
-To play with the TV and phones on your home Wi-Fi: `pnpm serve:lan` and open, on the TV, the address the command prints (checklist in `docs/device-test.md`, in Portuguese).
+## Layout
 
-To play for real on your computer: run `pnpm --filter @five-weave/server dev` (local server) and, in another terminal, `pnpm --filter @five-weave/web dev`. Open `http://localhost:5173/#/mesa` in a large window and join from other windows (with a phone screen in the browser's developer tools) with the code shown.
+| Folder | Contents |
+| --- | --- |
+| `packages/engine` | Rules engine: pure, deterministic, no I/O |
+| `packages/content` | Texts (PT-BR and EN), validated data, the `rug-1` rug, nicknames and name filter |
+| `packages/protocol` | Messages between the app and the server |
+| `packages/kit` | Rooms, seats, reconnection and limits (game-agnostic) |
+| `packages/bots` | Ideal, casual and random bots (only with their own seat's view) |
+| `packages/sim` | Batch simulation and rug generator |
+| `apps/web` | Svelte 5 + Vite app (table, phone and development sandbox) |
+| `apps/server` | Cloudflare Worker + one Durable Object per room |
 
-Layout: `packages/engine` (rules engine, pure and deterministic), `content` (texts and validated data), `protocol` (messages), `kit` (rooms), `bots` (ideal, casual and random), `sim` (simulation and rug generator), `apps/web` (Svelte 5 + Vite) and `apps/server` (Cloudflare Workers). CI runs on GitHub Actions on every push.
+## Quality
+
+Unit and property tests (fast-check) on the engine; leak test on the engine and the server; the server tested in the Cloudflare runtime (full game, 12 connections, disconnection); E2E with the table and phones in separate browsers and axe-core on every screen; CSS and JavaScript checks for Smart TVs; a size budget; a reduced simulation in CI. CI runs on GitHub Actions on every push.
 
 ## Documentation
 
-- [Rules](docs/five-weave-rules.md) (Portuguese)
-- [Technical specification](docs/five-weave-tech-spec.md) (Portuguese)
-- [Roadmap](docs/ROADMAP.md) (Portuguese)
-- [Simulation report (Stage 2)](docs/simulation-report.md) (Portuguese)
-- [Mockups](docs/mockups/LEIA-ME.md) (Portuguese)
-- [Stage 3 screens](docs/screens/LEIA-ME.md) (Portuguese)
-- [Instructions for Claude Code](CLAUDE.md) (Portuguese)
+All in Portuguese.
+
+- [Rules](docs/five-weave-rules.md) and [technical specification](docs/five-weave-tech-spec.md)
+- [Roadmap](docs/ROADMAP.md)
+- [Simulation report](docs/simulation-report.md) and [color report](docs/color-report.md)
+- [Accessibility checklist](docs/accessibility-checklist.md) and [performance](docs/performance.md)
+- [Real-device test checklist](docs/device-test.md)
+- [Mockups](docs/mockups/LEIA-ME.md), [screens](docs/screens/LEIA-ME.md) and [brand](docs/brand/LEIA-ME.md)
+- [Instructions for Claude Code](CLAUDE.md)
 
 ## Privacy
 
-No accounts, no chat, no hints, no ads and no trackers. The only free text is the player's name (up to 10 characters, filtered), which is deleted with the room.
+No accounts, no chat, no hints, no purchases, no ads, no trackers and no analytics. The only free text is the player's name (up to 10 characters, with a filter for inappropriate words), which disappears with the room within 12 hours and never goes to logs.
 
 ## License
 
