@@ -1,3 +1,5 @@
+// Primeiro: complementos para navegadores de Smart TV antigos.
+import './polyfills.ts'
 import { mount } from 'svelte'
 import App from './App.svelte'
 import './app.css'

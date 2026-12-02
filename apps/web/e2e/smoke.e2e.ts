@@ -109,3 +109,26 @@ test.describe('PWA', () => {
     expect(health).toEqual({ status: 200, body: { ok: true, protocol: 1 } })
   })
 })
+
+test.describe('navegador de Smart TV antigo (simulado)', () => {
+  test.use({ locale: 'pt-BR', viewport: { width: 1280, height: 720 } })
+
+  test('a mesa abre mesmo sem as funções novas do navegador', async ({ page }) => {
+    // apaga o que o Chromium 63 não tem; os complementos do app precisam recriar
+    await page.addInitScript(() => {
+      const w = window as unknown as Record<string, unknown>
+      Reflect.deleteProperty(String.prototype, 'replaceAll')
+      Reflect.deleteProperty(Object, 'fromEntries')
+      Reflect.deleteProperty(Array.prototype, 'flatMap')
+      Reflect.deleteProperty(Array.prototype, 'flat')
+      Reflect.deleteProperty(w, 'queueMicrotask')
+      Reflect.deleteProperty(w, 'ResizeObserver')
+    })
+    const errors: string[] = []
+    page.on('pageerror', (error) => errors.push(error.message))
+    await page.goto('/#/mesa')
+    await expect(page.getByText('Aponte a câmera do celular')).toBeVisible()
+    await expect(page.getByText('CÓDIGO DA MESA')).toBeVisible()
+    expect(errors).toEqual([])
+  })
+})
