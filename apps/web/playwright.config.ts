@@ -9,11 +9,16 @@ const chromium = {
 }
 
 /**
- * Dois projetos:
- * - `smoke`: o build de produção (vite preview), sem o sandbox;
- * - `sandbox`: os fluxos do jogo no sandbox de desenvolvimento (servidor do Vite), que só
- *   existe em desenvolvimento.
+ * Três projetos:
+ * - `smoke`: o build de produção servido pelo Worker local (sem o sandbox);
+ * - `online`: salas de verdade (mesa e celulares em navegadores separados) no Worker local;
+ * - `sandbox`: os fluxos do jogo no sandbox de desenvolvimento (servidor do Vite).
+ *
+ * O Worker local (`wrangler dev`) serve o site (apps/web/dist) e a API no mesmo endereço, como
+ * em produção, com prazos curtos: o bot assume 1,5 s depois de a pessoa cair na vez dela.
  */
+const WORKER = 'http://127.0.0.1:8788'
+
 export default defineConfig({
   testDir: './e2e',
   fullyParallel: true,
@@ -25,7 +30,12 @@ export default defineConfig({
     {
       name: 'smoke',
       testMatch: '**/smoke.e2e.ts',
-      use: { ...chromium, baseURL: 'http://localhost:4173' },
+      use: { ...chromium, baseURL: WORKER },
+    },
+    {
+      name: 'online',
+      testMatch: '**/online.e2e.ts',
+      use: { ...chromium, baseURL: WORKER },
     },
     {
       name: 'sandbox',
@@ -35,10 +45,13 @@ export default defineConfig({
   ],
   webServer: [
     {
-      command: 'pnpm build && pnpm preview --port 4173 --strictPort',
-      url: 'http://localhost:4173',
+      command:
+        'pnpm build && pnpm --filter @five-weave/server exec wrangler dev --port 8788 ' +
+        '--ip 127.0.0.1 --var TAKEOVER_MS:1500 --var BOT_STEP_MS:60 --persist-to .wrangler/e2e',
+      url: `${WORKER}/api/health`,
       reuseExistingServer: !isCI,
-      timeout: 120_000,
+      env: { WRANGLER_SEND_METRICS: 'false' },
+      timeout: 180_000,
     },
     {
       command: 'pnpm exec vite --port 5173 --strictPort',
