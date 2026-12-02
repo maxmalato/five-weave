@@ -204,8 +204,8 @@ Só começam depois que a v1 estiver finalizada:
 4. **Internet obrigatória.** A v1 depende de um servidor na internet (mesa e celulares). Jogar sem internet no local não é suportado; avaliar rede local depois da v1.
 5. **Mesa desconectada.** Política descrita na seção 8; testar em TV real.
 6. ~~**Contagem de retalhos na mesa.**~~ **Decidido (02/12/2026):** a mesa não mostra a quantidade de retalhos de cada pessoa.
-7. **Daltonismo.** As 4 cores do símbolo (principalmente vermelho × verde) precisam de teste com simulador. O símbolo e as coordenadas já identificam a casa sozinhos.
-8. **Contraste na TV.** Conferir Marfim e Grafite sobre o ladrilho em TV real, de longe.
+7. **Daltonismo.** **Medido (Etapa 5, `docs/color-report.md`):** com protanopia, deuteranopia e tritanopia simuladas, nenhum par de cores das estampas fica abaixo de 10 em CIEDE2000 (o mais próximo é Vermelho × Verde na deuteranopia, 13,4, diferentes pela claridade). Recomendação: manter as cores; observar jogadores daltônicos nas partidas reais (Etapa 7).
+8. **Contraste na TV.** **Medido (Etapa 5):** Marfim 8,5:1 sobre o ladrilho; o preenchimento do Grafite tem 1,6:1, mas o anel creme (8,9:1), o triângulo e os furinhos claros identificam o botão. Falta conferir em TV real, de longe.
 9. **Retalho sem casa para a Tesoura.** O padrão é tratá-la como "sem casa" quando não há botão cortável. Confirmar.
 10. **Tablet como assento.** Permitido pelo padrão. Confirmar a usabilidade da tela de jogador em tablet.
 11. **Nome público.** "Trama de Cinco" é provisório (alternativas: Fio Cinco, Cinco Contas). Consulta ao INPI e revisão jurídica pelo dono do projeto.
