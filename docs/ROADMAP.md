@@ -18,7 +18,7 @@ O jogo é mais simples que o Casos da Lupa (não há gerador de mistérios nem s
 | 3 – Telas (mesa e celular, em sandbox) | Concluída | `v0.4-ui` |
 | 4 – Mesa, salas e servidor | Concluída | `v0.5-table-online` |
 | 5 – Mesa na TV e PWA | Concluída (teste em aparelhos reais pendente) | `v0.6-tv-pwa` |
-| 6 – Acabamento | Não iniciada | `v0.9-polish` |
+| 6 – Acabamento | Em andamento | `v0.9-polish` |
 | 7 – Partidas reais e publicação | Não iniciada | `v1.0` |
 
 ## Etapa 0 – Fundação
