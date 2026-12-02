@@ -3,7 +3,7 @@ import { svelte } from '@sveltejs/vite-plugin-svelte'
 import { defineConfig, type Plugin } from 'vite'
 import { VitePWA } from 'vite-plugin-pwa'
 
-/** Põe o `appName` no `<title>` do index.html, para o nome provisório viver só no i18n. */
+/** Põe o `appName` no `<title>` do index.html, para o nome do jogo viver só no i18n. */
 function appNameTitle(): Plugin {
   return {
     name: 'five-weave:app-name-title',
@@ -21,7 +21,7 @@ export default defineConfig({
     VitePWA({
       registerType: 'autoUpdate',
       injectRegister: 'script',
-      includeAssets: ['favicon.svg'],
+      includeAssets: ['favicon.svg', 'favicon-32.png'],
       manifest: {
         name: appName,
         short_name: appName,
