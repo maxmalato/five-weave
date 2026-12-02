@@ -160,6 +160,14 @@ export const nicknamesSchema = z
 
 export type NicknameLists = z.infer<typeof nicknamesSchema>
 
+const blockedEntry = z.string().check(z.regex(/^[a-z]{2,16}$/))
+
+/** Lista do filtro de nomes: minúsculas, sem acento e sem algarismos. */
+export const blockedNamesSchema = z.object({
+  words: z.array(blockedEntry).check(z.minLength(1)),
+  parts: z.array(blockedEntry).check(z.minLength(1)),
+})
+
 /** Valida e devolve os dados; lança um erro legível se estiverem inválidos. */
 export function parseData<T>(schema: z.ZodMiniType<T>, input: unknown, label: string): T {
   const result = schema.safeParse(input)

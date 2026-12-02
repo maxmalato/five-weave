@@ -23,10 +23,12 @@ export {
   pickNickname,
   type NicknameParts,
 } from './nicknames.ts'
+export { isNameAllowed, parsePlayerName } from './name-filter.ts'
 export { PLAYER_NAME_MAX, cleanPlayerName } from './player-name.ts'
 export { rules } from './rules.ts'
 export { DEFAULT_RUG_ID, getRug, rugs } from './rugs.ts'
 export {
+  blockedNamesSchema,
   botDataSchema,
   nicknamesSchema,
   parseData,
