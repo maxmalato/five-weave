@@ -14,7 +14,8 @@
     "format": "prettier --write .",
     "typecheck": "tsc --noEmit -p tsconfig.json && pnpm -r typecheck",
     "build": "pnpm --filter @five-weave/web build && pnpm --filter @five-weave/server build",
-    "e2e": "pnpm --filter @five-weave/web e2e"
+    "e2e": "pnpm --filter @five-weave/web e2e",
+    "serve:lan": "pnpm build && pnpm --filter @five-weave/server exec wrangler dev --ip 0.0.0.0 --port 8787"
   },
   "devDependencies": {
     "@eslint/js": "catalog:",
