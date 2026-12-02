@@ -31,4 +31,6 @@ export interface LobbySeat {
   readonly name: string
   readonly joined: boolean
   readonly host: boolean
+  /** A pessoa caiu no lobby (o anfitrião pode tirá-la para começar). */
+  readonly away?: boolean
 }

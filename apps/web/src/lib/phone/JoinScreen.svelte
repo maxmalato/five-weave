@@ -11,6 +11,7 @@
     roomCode,
     joinedCount,
     suggestion,
+    error = null,
     onReroll,
     onJoin,
   }: {
@@ -18,6 +19,8 @@
     roomCode: string
     joinedCount: number
     suggestion: string
+    /** Recusa do servidor (nome repetido ou impróprio, mesa cheia...), já traduzida. */
+    error?: string | null
     onReroll: () => void
     onJoin: (name: string) => void
   } = $props()
@@ -62,6 +65,9 @@
         {touched && !valid ? t('joinNameInvalid') : t('joinNameHelp')}
       </span>
     </div>
+    {#if error !== null}
+      <p class="refused" role="alert">{error}</p>
+    {/if}
     <div class="hint">{t('joinHandHint')}</div>
     <div class="spacer"></div>
     <span class="found">
@@ -138,6 +144,15 @@
     background: #f4ebdd;
     color: #2a3945;
     font-size: 16px;
+  }
+
+  .refused {
+    margin: 0;
+    padding: 12px 16px;
+    border-radius: 14px;
+    background: #d9776f;
+    color: #1e2a33;
+    font-weight: 800;
   }
 
   .found {

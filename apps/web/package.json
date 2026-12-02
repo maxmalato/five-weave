@@ -17,6 +17,7 @@
     "@five-weave/content": "workspace:*",
     "@five-weave/engine": "workspace:*",
     "@five-weave/kit": "workspace:*",
+    "@five-weave/protocol": "workspace:*",
     "@fontsource/fredoka": "catalog:",
     "@fontsource/nunito": "catalog:",
     "qrcode-generator": "catalog:"

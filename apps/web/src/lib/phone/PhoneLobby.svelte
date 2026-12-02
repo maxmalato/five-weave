@@ -19,6 +19,7 @@
     onMove,
     onAddBot,
     onRemoveBot,
+    onRename,
     onStart,
   }: {
     appName: string
@@ -30,6 +31,8 @@
     onMove: (seat: SeatId, team: TeamId) => void
     onAddBot: (team: TeamId) => void
     onRemoveBot: (seat: SeatId) => void
+    /** Anfitrião troca um nome impróprio por um apelido sorteado (regras, seção 13). */
+    onRename?: (seat: SeatId) => void
     onStart: () => void
   } = $props()
   const { t } = useI18n()
@@ -56,7 +59,9 @@
       {#each seats.filter((s) => s.team === team && s.joined) as seat (seat.id)}
         <div class="seat">
           <span class="seat-name">
-            {seat.name}{seat.kind === 'bot' ? ` · ${t('lobbyBot')}` : ''}
+            {seat.name}{seat.kind === 'bot' ? ` · ${t('lobbyBot')}` : ''}{seat.away === true
+              ? ` · ${t('lobbyAway')}`
+              : ''}
           </span>
           {#if me.host}
             <button
@@ -72,7 +77,19 @@
             >
               ⇄
             </button>
-            {#if seat.kind === 'bot'}
+            {#if onRename !== undefined && seat.kind === 'human' && seat.id !== me.id}
+              <button
+                type="button"
+                class="btn small"
+                aria-label={t('lobbyRename', { name: seat.name })}
+                onclick={() => {
+                  onRename(seat.id)
+                }}
+              >
+                ✎
+              </button>
+            {/if}
+            {#if seat.kind === 'bot' || seat.away === true}
               <button
                 type="button"
                 class="btn small"
