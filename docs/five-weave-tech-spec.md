@@ -237,7 +237,7 @@ Textos (PT-BR e EN, i18n desde o início) e listas de apelidos ficam em `package
 ## 8. Protocolo e salas
 
 - Reaproveitar o protocolo do `kit`: código de sala **sempre de 6 caracteres** (alfabeto sem caracteres ambíguos como 0/O e 1/I/L; confirmar com o `kit`), token de assento guardado como hash SHA-256, limite de 40 mensagens por 10 s, expiração de 12 h, assento de mesa com token próprio.
-- **Fluxo:** a tela da mesa cria a sala (`create-room`, só se `canShowTable(window.screen)`), mostra o código de **6 caracteres**, o endereço curto e o **QR, sempre** (em qualquer versão; o QR abre a sala já com o código). Não há senha separada. Cada celular entra com o código (`join`), recebe um apelido sorteado e um token de assento. O primeiro assento é o **anfitrião**.
+- **Fluxo:** a tela da mesa cria a sala (`create-room`, só se `canShowTable(window.screen)`), mostra o código de **6 caracteres**, o endereço curto e o **QR, sempre no lobby** (em qualquer versão; o QR abre a sala já com o código). Durante a partida, a mesa mostra só o código, no cabeçalho. Não há senha separada. Cada celular entra com o código (`join`), recebe um apelido sorteado e um token de assento. O primeiro assento é o **anfitrião**.
 - **Lobby (fase `lobby`):** o anfitrião envia `set-team` (move um assento de linha), `add-bot`, `remove-bot`, `rename-seat` (trocar nome impróprio por um apelido sorteado) e `start`; cada pessoa envia `set-name` para o próprio assento. O servidor valida `validTeams` e chama `newGame`. Entrar novos assentos só é aceito no lobby.
 - **Partida (fase `playing`):** `action` (só de `actorsOf(state)`), `state` (sempre o resultado de `viewFor`, mais os `events` públicos da transição, para a mesa animar), `resync` (visão completa na reconexão) e eventos de desconexão (`seat-away`, `bot-took-over`, `player-returned`, `table-away`, `table-back`).
 - O servidor guarda o estado completo (com mãos e saco) e **só envia `viewFor`**. Nenhuma mensagem, log ou erro pode conter mão alheia, ordem do saco ou a semente.
@@ -324,6 +324,7 @@ A Borla (canto) é um desenho de borla em mostarda sobre o ladrilho. Os mockups 
 - **Confirmação:** toda jogada segue "escolher e depois confirmar"; a troca de retalho sem casa também tem confirmação.
 - **Visão pública:** ganhou `upcoming`, as próximas vezes (cada assento aparece uma vez), calculada pelo motor.
 - **Nome do jogador:** `cleanPlayerName` e `pickNickname` ficam no `content`, para o celular e o servidor usarem a mesma regra.
+- **Mesa sem contagem de mãos:** a mesa não mostra quantos retalhos cada pessoa tem (decisão de 02/12/2026), embora `handCounts` esteja na visão pública.
 - **Fontes e QR:** Fredoka e Nunito pelo `@fontsource` (servidas pelo próprio app); QR pelo `qrcode-generator`, desenhado em SVG.
 - **Sandbox:** `#/sandbox`, só em desenvolvimento (importado por `import.meta.env.DEV`, fora do build de produção). Faz o papel do servidor em memória: guarda o estado, aplica `transition`, entrega `viewFor` a cada tela e move os bots (`botMove`, política casual). Mostra a mesa e os celulares lado a lado; parâmetros no `CLAUDE.md`.
 - **E2E:** dois projetos do Playwright: `smoke` (build de produção, porta 4173) e `sandbox` (servidor de desenvolvimento, porta 5173), com axe-core em todas as telas.

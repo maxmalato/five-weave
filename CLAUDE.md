@@ -24,7 +24,7 @@ Todo valor marcado **(inicial)** e toda regra marcada **(a testar)** nos documen
 - Se um documento estiver ambíguo ou duas regras se contradisserem, **não invente**: pergunte ao dono do projeto ou registre em "Pontos em aberto" (regras, seção 11).
 - **Fora da v1:** online "cada um em casa", partida solo contra bots, vários tapetes, temporizador de turno. Não escreva esse código nem reserve campos no estado.
 - **Sem dicas e sem chat:** o app não tem sugestão, dica de jogada nem chat; os bots não dão dica. Mesmo não verificável, "não dar dicas à própria linha" é regra do jogo.
-- **Sala:** código sempre com **6 caracteres** e, no modo mesa, a tela da mesa **sempre** mostra um QR que abre a sala com o código. Não há senha separada.
+- **Sala:** código sempre com **6 caracteres** e, no modo mesa, o lobby da mesa **sempre** mostra um QR que abre a sala com o código. Durante a partida, a mesa mostra só o código de 6 caracteres, no cabeçalho. Não há senha separada.
 
 ## Idioma
 

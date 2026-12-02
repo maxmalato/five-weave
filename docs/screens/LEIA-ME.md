@@ -1,6 +1,6 @@
 # Telas da Etapa 3
 
-Capturas das telas reais (`apps/web`), tiradas do sandbox de desenvolvimento com dados do motor. A mesa aparece na base 1280 × 720; o celular, em 390 px de largura. Servem para o dono do projeto aprovar o desenho, principalmente as telas que **não existiam nos mockups** (marcadas como **nova**).
+Capturas das telas reais (`apps/web`), tiradas do sandbox de desenvolvimento com dados do motor. A mesa aparece na base 1280 × 720; o celular, em 390 px de largura. As telas que **não existiam nos mockups** estão marcadas como **nova**. **Aprovadas pelo dono do projeto em 02/12/2026**, sem mudanças.
 
 Para ver ao vivo: `pnpm --filter @five-weave/web dev` e abra `http://localhost:5173/#/sandbox` (parâmetros no `CLAUDE.md`).
 
@@ -45,4 +45,5 @@ Para ver ao vivo: `pnpm --filter @five-weave/web dev` e abra `http://localhost:5
 
 - **Confirmar toda jogada:** escolher (retalho, casa) e depois tocar no botão de confirmar ("Jogar Estrela Azul em C4"). Só então a mesa mostra a jogada.
 - **Avisos curtos** (`aria-live`): no celular, presos no topo; na mesa, na parte de baixo, sumindo sozinhos.
-- **O QR fica no lobby da mesa**, onde as pessoas entram. Durante a partida, a mesa mostra o código de 6 caracteres no cabeçalho.
+- **O QR fica só no lobby da mesa**, onde as pessoas entram. Durante a partida, a mesa mostra só o código de 6 caracteres, no cabeçalho.
+- **A mesa não mostra** quantos retalhos cada pessoa tem.

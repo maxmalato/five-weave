@@ -17,7 +17,7 @@
 | `NeedleCell.dc.html` | Celular 5: Agulha, passo 2 (escolher a casa) |
 | `Waiting.dc.html` | Celular 6: vez de outra pessoa |
 
-- Telas que **não existiam** nos mockups (início, Tesoura em 2 passos, troca de retalho sem casa, confirmação de jogada, avisos, empate, aviso de mesa só em tela grande, montagem das 3 linhas no lobby, nome livre com apelido sugerido, mesa com 12 assentos) foram **desenhadas na Etapa 3**. As capturas das telas reais estão em `docs/screens/` (leia `LEIA-ME.md` de lá) e aguardam aprovação do dono do projeto.
+- Telas que **não existiam** nos mockups (início, Tesoura em 2 passos, troca de retalho sem casa, confirmação de jogada, avisos, empate, aviso de mesa só em tela grande, montagem das 3 linhas no lobby, nome livre com apelido sugerido, mesa com 12 assentos) foram **desenhadas na Etapa 3**. As capturas das telas reais estão em `docs/screens/` (leia `LEIA-ME.md` de lá) e foram aprovadas pelo dono do projeto em 02/12/2026.
 
 ## Os mockups são ilustrativos
 
@@ -26,7 +26,7 @@ O caso dos mockups (3 linhas de 2 pessoas, uma partida em andamento) ilustra o *
 | Mockup | No jogo |
 | --- | --- |
 | Disposição das estampas no tapete embaralhada por uma semente simples. | A disposição vem do `rug-1.json`, **gerado e validado** (regras, seção 3.3). Nunca copie ou reconstrua a de outro jogo. |
-| Código da mesa de exemplo ("K7P4QX"). | O código tem **6 caracteres**, do `packages/kit`, e o QR aparece **sempre** no lobby da mesa. |
+| Código da mesa de exemplo ("K7P4QX"). | O código tem **6 caracteres**, do `packages/kit`, e o QR aparece **sempre** no lobby da mesa (só no lobby; durante a partida, só o código). |
 | QR de exemplo (padrão pseudoaleatório) e endereço `trama.example/entrar`. | O QR é gerado pela biblioteca aprovada, com o endereço real da mesa. |
 | Logo em SVG inline nos cabeçalhos. | O logo vem de `docs/brand/` (provisório). |
 | Nomes "Raposa Atenta", "Capivara Serena", "Bot Pardal" etc. | Exemplos. No jogo, nome livre de até 10 caracteres, que começa com um apelido sorteado. |
