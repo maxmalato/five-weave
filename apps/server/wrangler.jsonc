@@ -1,12 +1,35 @@
 {
-  // Worker do `five-weave`. As salas (um Durable Object por sala, com SQLite e WebSocket)
-  // chegam na Etapa 4. Sem segredos aqui: credenciais só no painel da Cloudflare,
-  // no `wrangler secret` ou nos segredos do GitHub Actions.
+  // Worker do `five-weave`: serve o site (apps/web/dist) e as salas (um Durable Object por
+  // sala, com SQLite e WebSocket). Sem segredos aqui: credenciais só no painel da Cloudflare,
+  // no `wrangler secret` ou nos segredos do GitHub Actions. Nenhum ID de conta.
   "$schema": "../../node_modules/wrangler/config-schema.json",
   "name": "five-weave",
   "main": "src/index.ts",
   "compatibility_date": "2026-11-24",
+  // Sem telemetria do Wrangler (privacidade)
   "send_metrics": false,
+  // Sem registros de acesso guardados na Cloudflare (LGPD: nada de dado pessoal em logs)
+  "observability": { "enabled": false },
   "workers_dev": false,
   "preview_urls": false,
+  // O Worker serve o site e responde primeiro só nas rotas /api/*
+  "assets": {
+    "directory": "../web/dist",
+    "not_found_handling": "single-page-application",
+    "run_worker_first": ["/api/*"],
+  },
+  // Tempos das salas (ms): o bot assume após TAKEOVER_MS na vez de quem caiu (cerca de 20 s);
+  // BOT_STEP_MS antes de cada jogada de bot. Os testes usam valores curtos.
+  "vars": { "TAKEOVER_MS": "20000", "BOT_STEP_MS": "900" },
+  // Limites por endereço: criar sala (10 por minuto) e consultar ou entrar (120 por minuto).
+  // Os namespace_id são números escolhidos aqui (não são segredos nem IDs de conta).
+  "ratelimits": [
+    { "name": "CREATE_LIMITER", "namespace_id": "5101", "simple": { "limit": 10, "period": 60 } },
+    { "name": "JOIN_LIMITER", "namespace_id": "5102", "simple": { "limit": 120, "period": 60 } },
+  ],
+  // Uma instância de Room por sala
+  "durable_objects": {
+    "bindings": [{ "name": "ROOMS", "class_name": "Room" }],
+  },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Room"] }],
 }

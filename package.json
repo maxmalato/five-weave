@@ -13,7 +13,7 @@
     "lint": "eslint . && prettier --check . && node scripts/check-app-name.mjs && node scripts/check-tv-css.mjs",
     "format": "prettier --write .",
     "typecheck": "tsc --noEmit -p tsconfig.json && pnpm -r typecheck",
-    "build": "pnpm -r build",
+    "build": "pnpm --filter @five-weave/web build && pnpm --filter @five-weave/server build",
     "e2e": "pnpm --filter @five-weave/web e2e"
   },
   "devDependencies": {

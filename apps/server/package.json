@@ -13,8 +13,16 @@
     "typecheck": "wrangler types && tsc --noEmit -p tsconfig.json"
   },
   "devDependencies": {
+    "@cloudflare/vitest-plugin": "catalog:",
     "typescript": "catalog:",
     "vitest": "catalog:",
     "wrangler": "catalog:"
+  },
+  "dependencies": {
+    "@five-weave/bots": "workspace:*",
+    "@five-weave/content": "workspace:*",
+    "@five-weave/engine": "workspace:*",
+    "@five-weave/kit": "workspace:*",
+    "@five-weave/protocol": "workspace:*"
   }
 }

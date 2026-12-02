@@ -18,7 +18,8 @@ export default defineConfig({
       project('bots', 'packages/bots'),
       project('sim', 'packages/sim'),
       project('web', 'apps/web'),
-      project('server', 'apps/server'),
+      // O servidor roda no workerd, com a configuração própria (plugin da Cloudflare).
+      'apps/server/vitest.config.ts',
     ],
   },
 })
