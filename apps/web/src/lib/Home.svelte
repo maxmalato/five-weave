@@ -41,15 +41,15 @@
   <p class="sub">{t('tagline')}</p>
 
   {#if big}
-    <section class="box">
+    <section class="box home-box">
       <button type="button" class="btn primary" onclick={onCreate}>{t('homeCreate')}</button>
       <span>{t('homeCreateHint')}</span>
     </section>
   {:else}
-    <p class="box notice" role="note">{t('homeTableUnavailable')}</p>
+    <p class="box home-box notice" role="note">{t('homeTableUnavailable')}</p>
   {/if}
 
-  <form class="box" onsubmit={submit}>
+  <form class="box home-box" onsubmit={submit}>
     <h2>{t('homeJoin')}</h2>
     <label for={inputId}>{t('homeCodeLabel')}</label>
     <input
@@ -76,6 +76,12 @@
     margin: 0 auto;
   }
 
+  /* mais respiro entre textos, campo e botões (o botão principal tem contorno por fora) */
+  .box.home-box {
+    gap: 12px;
+    padding: 20px 18px;
+  }
+
   .brand {
     display: flex;
     align-items: center;
@@ -87,7 +93,7 @@
   }
 
   h2 {
-    margin: 0;
+    margin: 0 0 4px;
     font-family: 'Fredoka', sans-serif;
     font-weight: 600;
     font-size: 22px;
