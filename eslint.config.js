@@ -133,8 +133,8 @@ export default tseslint.config(
   {
     files: ['packages/protocol/src/**'],
     rules: onlyImports(
-      ['@five-weave/engine', '@five-weave/content', 'zod(/.*)?'],
-      'protocol só depende do motor, do conteúdo e do Zod.',
+      ['@five-weave/engine', '@five-weave/content', '@five-weave/kit', 'zod(/.*)?'],
+      'protocol só depende do motor, do conteúdo, do kit e do Zod.',
     ),
   },
   {
