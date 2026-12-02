@@ -72,7 +72,7 @@
     flex-direction: column;
     align-items: center;
     justify-content: space-between;
-    width: 106px;
+    width: 100%;
     height: 148px;
     padding: 10px 6px 8px;
     border-radius: 16px;

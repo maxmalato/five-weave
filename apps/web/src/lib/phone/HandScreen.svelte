@@ -90,9 +90,13 @@
 </main>
 
 <style>
+  /*
+   * Os retalhos ocupam a largura toda, em colunas iguais: 3 por linha num celular de 375 px,
+   * 2 nos menores, mais em tablet. Sem sobra de espaço só de um lado.
+   */
   .hand {
-    display: flex;
-    flex-wrap: wrap;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(96px, 1fr));
     gap: 10px;
   }
 </style>
