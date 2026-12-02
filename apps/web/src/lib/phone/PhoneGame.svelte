@@ -8,6 +8,7 @@
     type RugLayout,
     type SeatView,
   } from '@five-weave/engine'
+  import { tick } from 'svelte'
   import { useI18n } from '../i18n.svelte.ts'
   import { patchLabel, seatName } from '../labels.ts'
   import type { LastAction } from '../types.ts'
@@ -94,6 +95,35 @@
         })
   })
 
+  // Tela nova (outro passo, a vez, o fim): o foco vai para o título dela, para quem usa teclado
+  // ou leitor de tela não ficar perdido no começo da página. Só quando o foco se perdeu (o botão
+  // tocado sumiu); nunca tira o foco de outro lugar.
+  let root = $state<HTMLDivElement | null>(null)
+  const screenKey = $derived(
+    view.status === 'finished'
+      ? 'end'
+      : !myTurn
+        ? 'wait'
+        : step.kind === 'grid'
+          ? `grid-${step.region.id}`
+          : step.kind,
+  )
+  let lastScreen = ''
+  $effect(() => {
+    const key = screenKey
+    if (key === lastScreen) return
+    const first = lastScreen === ''
+    lastScreen = key
+    if (first) return
+    void tick().then(() => {
+      const lost = document.activeElement === null || document.activeElement === document.body
+      const heading = root?.querySelector('h1')
+      if (!lost || heading === null || heading === undefined) return
+      heading.setAttribute('tabindex', '-1')
+      heading.focus()
+    })
+  })
+
   function play() {
     if (chosen === undefined || chosen.dead || kind === null) return
     if (kind.kind === 'stamp') step = { kind: 'cells' }
@@ -111,69 +141,77 @@
 
 <div class="visually-hidden" aria-live="polite">{announce}</div>
 
-{#if view.status === 'finished'}
-  <PhoneEnd {appName} {view} {isHost} {onRematch} {onSwapTeams} {onClose} />
-{:else if !myTurn}
-  <WaitingScreen {appName} {view} {last} />
-{:else if step.kind === 'cells' && chosen !== undefined && kind?.kind === 'stamp'}
-  <CellChoice
-    {appName}
-    {view}
-    {rug}
-    stamp={kind.stamp}
-    patchName={name}
-    cells={chosen.cells}
-    onConfirm={confirmCell}
-    onBack={() => (step = { kind: 'hand' })}
-  />
-{:else if step.kind === 'region' && chosen !== undefined}
-  {@const mode = step.mode}
-  <RegionPicker
-    {appName}
-    {view}
-    {rug}
-    {mode}
-    allowed={chosen.cells}
-    onPick={(region: Region) => {
-      step = { kind: 'grid', mode, region }
-    }}
-    onBack={() => (step = { kind: 'hand' })}
-  />
-{:else if step.kind === 'grid' && chosen !== undefined}
-  {@const mode = step.mode}
-  <RegionGrid
-    {appName}
-    {view}
-    {rug}
-    {mode}
-    region={step.region}
-    allowed={chosen.cells}
-    onConfirm={confirmCell}
-    onBack={() => (step = { kind: 'region', mode })}
-  />
-{:else if step.kind === 'swap' && chosen !== undefined}
-  {@const patchId = chosen.patchId}
-  <SwapScreen
-    {appName}
-    {view}
-    {patchId}
-    patchName={name}
-    onConfirm={() => {
-      onAction({ type: 'swap', patchId })
-      selected = null
-      step = { kind: 'hand' }
-    }}
-    onBack={() => (step = { kind: 'hand' })}
-  />
-{:else}
-  <HandScreen
-    {appName}
-    {view}
-    {selected}
-    onSelect={(patchId: PatchId) => {
-      selected = patchId
-    }}
-    onPlay={play}
-    onSwap={() => (step = { kind: 'swap' })}
-  />
-{/if}
+<div class="screen" bind:this={root}>
+  {#if view.status === 'finished'}
+    <PhoneEnd {appName} {view} {isHost} {onRematch} {onSwapTeams} {onClose} />
+  {:else if !myTurn}
+    <WaitingScreen {appName} {view} {last} />
+  {:else if step.kind === 'cells' && chosen !== undefined && kind?.kind === 'stamp'}
+    <CellChoice
+      {appName}
+      {view}
+      {rug}
+      stamp={kind.stamp}
+      patchName={name}
+      cells={chosen.cells}
+      onConfirm={confirmCell}
+      onBack={() => (step = { kind: 'hand' })}
+    />
+  {:else if step.kind === 'region' && chosen !== undefined}
+    {@const mode = step.mode}
+    <RegionPicker
+      {appName}
+      {view}
+      {rug}
+      {mode}
+      allowed={chosen.cells}
+      onPick={(region: Region) => {
+        step = { kind: 'grid', mode, region }
+      }}
+      onBack={() => (step = { kind: 'hand' })}
+    />
+  {:else if step.kind === 'grid' && chosen !== undefined}
+    {@const mode = step.mode}
+    <RegionGrid
+      {appName}
+      {view}
+      {rug}
+      {mode}
+      region={step.region}
+      allowed={chosen.cells}
+      onConfirm={confirmCell}
+      onBack={() => (step = { kind: 'region', mode })}
+    />
+  {:else if step.kind === 'swap' && chosen !== undefined}
+    {@const patchId = chosen.patchId}
+    <SwapScreen
+      {appName}
+      {view}
+      {patchId}
+      patchName={name}
+      onConfirm={() => {
+        onAction({ type: 'swap', patchId })
+        selected = null
+        step = { kind: 'hand' }
+      }}
+      onBack={() => (step = { kind: 'hand' })}
+    />
+  {:else}
+    <HandScreen
+      {appName}
+      {view}
+      {selected}
+      onSelect={(patchId: PatchId) => {
+        selected = patchId
+      }}
+      onPlay={play}
+      onSwap={() => (step = { kind: 'swap' })}
+    />
+  {/if}
+</div>
+
+<style>
+  .screen {
+    display: contents;
+  }
+</style>

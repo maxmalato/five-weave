@@ -13,7 +13,6 @@ export const defaultLocale: Locale = 'pt-BR'
 const ptBR = {
   appName,
   tagline: 'Jogo de alinhar 5 botões. A tela grande é o tapete, e o celular é a sua mão.',
-  underConstruction: 'Em construção.',
 
   // Início
   homeCreate: 'Criar mesa nesta tela',
@@ -79,8 +78,9 @@ const ptBR = {
   cellLast: ', última jogada',
 
   // Avisos
-  toastBagReshuffled: 'O saco acabou. O cesto foi embaralhado de volta.',
-  toastBotTookOver: '{name} desconectou. O bot assumiu.',
+  toastBagReshuffled:
+    'O saco ficou vazio. Os retalhos do cesto foram misturados e voltaram para o saco.',
+  toastBotTookOver: '{name} saiu do jogo. Um bot joga no lugar.',
   toastPlayerReturned: '{name} voltou ao jogo.',
   toastTableAway: 'A mesa saiu do ar. A partida continua.',
   toastTableBack: 'A mesa voltou.',
@@ -192,9 +192,7 @@ const ptBR = {
   backToRegions: 'Voltar às 4 partes',
 
   // Celular: confirmar
-  confirmTitle: 'Confirmar a jogada',
   confirmPlay: 'Jogar {patch} em {cell}',
-  confirmCut: 'Cortar o botão {team} em {cell}',
   confirmNote: 'Depois de confirmar, não dá para desfazer.',
   back: 'Voltar',
 
@@ -240,7 +238,6 @@ const en: Messages = {
   appName,
   tagline:
     'A game about lining up 5 buttons. The big screen is the rug, and your phone is your hand.',
-  underConstruction: 'Under construction.',
 
   homeCreate: 'Open a table on this screen',
   homeCreateHint: 'This screen becomes the rug. Phones join with the QR code.',
@@ -301,8 +298,8 @@ const en: Messages = {
   cellLocked: ', locked in a seam',
   cellLast: ', last move',
 
-  toastBagReshuffled: 'The bag ran out. The basket was shuffled back in.',
-  toastBotTookOver: '{name} disconnected. A bot took over.',
+  toastBagReshuffled: 'The bag is empty. The basket patches were mixed and put back in the bag.',
+  toastBotTookOver: '{name} left the game. A bot plays instead.',
   toastPlayerReturned: '{name} is back.',
   toastTableAway: 'The table went offline. The game goes on.',
   toastTableBack: 'The table is back.',
@@ -409,9 +406,7 @@ const en: Messages = {
   cutAt: 'Cut the button on {cell}',
   backToRegions: 'Back to the 4 parts',
 
-  confirmTitle: 'Confirm your move',
   confirmPlay: 'Play {patch} on {cell}',
-  confirmCut: 'Cut the {team} button on {cell}',
   confirmNote: 'Once you confirm, there is no undo.',
   back: 'Back',
 

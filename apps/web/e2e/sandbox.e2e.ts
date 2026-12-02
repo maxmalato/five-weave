@@ -243,3 +243,72 @@ test.describe('animações', () => {
     expect(parseFloat(appear ?? '1')).toBeLessThan(0.001)
   })
 })
+
+test.describe('celular: toque e teclado', () => {
+  test.use({
+    locale: 'pt-BR',
+    viewport: { width: 390, height: 844 },
+    screen: { width: 390, height: 844 },
+  })
+
+  async function smallTargets(page: Page) {
+    return page.evaluate(() =>
+      [...document.querySelectorAll('button, a[href], input, select')]
+        .filter((e) => {
+          const r = e.getBoundingClientRect()
+          return r.width > 0 && (r.width < 44 || r.height < 44)
+        })
+        .map((e) => (e.textContent || (e.getAttribute('aria-label') ?? '')).trim().slice(0, 30)),
+    )
+  }
+
+  test('todo alvo de toque tem pelo menos 44 × 44 px', async ({ page }) => {
+    await page.goto(sandbox({ humans: 2, only: 's1' }))
+    expect(await smallTargets(page), 'entrar').toEqual([])
+    await page.getByRole('button', { name: 'Entrar na mesa' }).click()
+    expect(await smallTargets(page), 'lobby do anfitrião').toEqual([])
+    await page.goto('about:blank')
+    await page.goto(sandbox({ preset: 'needle', only: 's1' }))
+    expect(await smallTargets(page), 'minha vez').toEqual([])
+    await pickCard(page.locator('body'), /Agulha/)
+    await page.getByRole('button', { name: /Usar a Agulha/ }).click()
+    expect(await smallTargets(page), 'Agulha, passo 1').toEqual([])
+    await page.locator('.region:not([disabled])').first().click()
+    expect(await smallTargets(page), 'Agulha, passo 2').toEqual([])
+  })
+
+  test('dá para jogar só com o teclado (Tab e Enter), com foco visível', async ({ page }) => {
+    await page.goto(sandbox({ preset: 'win', only: 's1' }))
+    const tabTo = async (name: RegExp) => {
+      for (let i = 0; i < 40; i++) {
+        await page.keyboard.press('Tab')
+        const focused = await page.evaluate(() => {
+          const e = document.activeElement
+          if (e === null || e === document.body) return null
+          return {
+            text: `${e.textContent} ${e.getAttribute('aria-label') ?? ''}`.trim(),
+            outline: getComputedStyle(e).outlineStyle,
+          }
+        })
+        if (focused !== null && name.test(focused.text)) {
+          expect(focused.outline).not.toBe('none')
+          return
+        }
+      }
+      throw new Error(`não achei ${String(name)} com Tab`)
+    }
+    await tabTo(
+      /^(?!.*(Agulha|Tesoura)).*(Círculo|Quadrado|Triângulo|Losango|Pentágono|Hexágono|Octógono|Cruz|Estrela|Brilho|Seta|Coração)/,
+    )
+    await page.keyboard.press('Enter')
+    await tabTo(/^Jogar /)
+    await page.keyboard.press('Enter')
+    // a tela nova recebe o foco no título (o leitor de tela anuncia onde a pessoa está)
+    await expect(page.getByRole('heading', { name: 'Onde pôr o botão?' })).toBeFocused()
+    await tabTo(/\b[A-J]\d+\b/)
+    await page.keyboard.press('Enter')
+    await tabTo(/^Jogar .* em /)
+    await page.keyboard.press('Enter')
+    await expect(page.getByText('Sua linha venceu!')).toBeVisible()
+  })
+})

@@ -40,13 +40,13 @@ describe('eventos públicos', () => {
     expect(last).toEqual({ kind: 'skipped', seat: 's2' })
     expect(toasts).toEqual([
       'Bruno não tinha jogada e passou a vez.',
-      'O saco acabou. O cesto foi embaralhado de volta.',
+      'O saco ficou vazio. Os retalhos do cesto foram misturados e voltaram para o saco.',
     ])
   })
 
   it('avisos da sala com o nome de quem caiu ou voltou', () => {
     expect(noticeText({ type: 'bot-took-over', seat: 's1' }, nameOf, t)).toBe(
-      'Ana desconectou. O bot assumiu.',
+      'Ana saiu do jogo. Um bot joga no lugar.',
     )
     expect(noticeText({ type: 'player-returned', seat: 's2' }, nameOf, t)).toBe(
       'Bruno voltou ao jogo.',

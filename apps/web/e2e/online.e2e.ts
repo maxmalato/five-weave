@@ -155,7 +155,7 @@ test.describe('salas: mesa e celulares', () => {
 
     // a página fecha (o celular "cai"); o token fica guardado no aparelho
     await ana.page.close()
-    await expect(table.page.getByText('Ana desconectou. O bot assumiu.')).toBeVisible({
+    await expect(table.page.getByText('Ana saiu do jogo. Um bot joga no lugar.')).toBeVisible({
       timeout: 20_000,
     })
     // o bot joga a vez dela; a mesa segue mostrando as jogadas
