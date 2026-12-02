@@ -1,4 +1,4 @@
-// Garante que o nome público provisório (consulta ao INPI pendente) só aparece na constante
+// Garante que o nome público só aparece na constante
 // `appName` do i18n. Documentos (docs/, README, CLAUDE.md) podem citá-lo; o código, não.
 import { execFileSync } from 'node:child_process'
 import { readFileSync } from 'node:fs'

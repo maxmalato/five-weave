@@ -6,8 +6,6 @@ A browser game about lining up 5 buttons, for 3 to 12 players (people or bots) i
 
 It runs on phones, tablets, desktops and Smart TVs with a browser, as a PWA.
 
-> The name "Trama de Cinco" is provisional and depends on a trademark search (INPI).
-
 ## How to play
 
 - On your turn, play a patch and put a button on one of the two cells with the same stamp.
@@ -29,7 +27,7 @@ Requirements: Node 24 LTS and pnpm 12.
 
 ```bash
 pnpm install     # installs the dependencies
-pnpm lint        # ESLint, Prettier and the provisional-name check
+pnpm lint        # ESLint, Prettier and the game-name check (appName)
 pnpm typecheck   # types (strict TypeScript)
 pnpm test        # tests (Vitest)
 pnpm build       # builds the web app and the server

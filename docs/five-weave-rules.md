@@ -1,6 +1,6 @@
 # Trama de Cinco (`five-weave`): regras v1
 
-Status: decisões aprovadas em conversa (01/12/2026). Valores marcados como **(inicial)** e regras marcadas como **(a testar)** são pontos de partida: serão calibrados por simulação de bots e por partidas reais e **podem mudar**. Identificadores de código em inglês (glossário na seção 14). Tudo (nome, arte, textos, sons, disposição do tapete) é original. O nome público "Trama de Cinco" é **provisório** e ainda depende de consulta ao INPI; por isso ele vive em uma única constante de i18n (`appName`) e nunca fica espalhado pelo código.
+Status: decisões aprovadas em conversa (01/12/2026). Valores marcados como **(inicial)** e regras marcadas como **(a testar)** são pontos de partida: serão calibrados por simulação de bots e por partidas reais e **podem mudar**. Identificadores de código em inglês (glossário na seção 14). Tudo (nome, arte, textos, sons, disposição do tapete) é original. O nome público "Trama de Cinco" é **definitivo** (liberado após a consulta ao INPI, 02/12/2026); ele vive em uma única constante de i18n (`appName`) e nunca fica espalhado pelo código.
 
 Origem da mecânica: jogos de alinhar fichas com cartas ligadas às casas do tabuleiro (a família do "Sequence"). As regras de um jogo não são protegidas por direito autor, mas nome, arte, logotipo e a disposição das casas podem ser. Por isso o jogo não usa nada do original: nem o nome, nem o baralho, nem a arte, nem a disposição do tabuleiro (seção 3.3).
 
@@ -208,7 +208,7 @@ Só começam depois que a v1 estiver finalizada:
 8. **Contraste na TV.** **Medido (Etapa 5):** Marfim 8,5:1 sobre o ladrilho; o preenchimento do Grafite tem 1,6:1, mas o anel creme (8,9:1), o triângulo e os furinhos claros identificam o botão. Falta conferir em TV real, de longe.
 9. **Retalho sem casa para a Tesoura.** O padrão é tratá-la como "sem casa" quando não há botão cortável. Confirmar.
 10. **Tablet como assento.** Permitido pelo padrão. Confirmar a usabilidade da tela de jogador em tablet.
-11. **Nome público.** "Trama de Cinco" é provisório (alternativas: Fio Cinco, Cinco Contas). Consulta ao INPI e revisão jurídica pelo dono do projeto.
+11. ~~**Nome público.**~~ **Decidido (02/12/2026):** "Trama de Cinco" é o nome definitivo, liberado pelo dono do projeto após a consulta ao INPI.
 12. ~~**Agulhas e Tesouras nos dados × `PatchId` fixo.**~~ **Decidido (01/12/2026):** um único campo `patchCounts` nos dados e `PatchId` derivado dele (spec, seções 4 e 7).
 13. ~~**Onde fica `canShowTable`.**~~ **Decidido (01/12/2026):** função pura no `kit`, que recebe `{ width, height }`.
 14. ~~**Uma pessoa e bots na mesa.**~~ **Decidido (01/12/2026):** sempre 3 linhas e no mínimo 3 assentos; 1 pessoa + 2 bots é válido no modo mesa (TV, notebook ou tablet como mesa). Bots são opcionais acima disso.
@@ -235,7 +235,7 @@ Só começam depois que a v1 estiver finalizada:
 - **Nome do jogador:** o único texto livre do jogo. Até 10 caracteres, só letras, números e espaço; começa preenchido com um apelido sorteado das listas; passa por um filtro de palavras impróprias (PT-BR e EN); o anfitrião pode trocar um nome impróprio por um apelido sorteado; some com a sala (12 h) e nunca vai para log. A tela de entrada sugere não usar o nome completo. Revisar com o advogado (seção 11, item 18).
 - Como o jogo pode ser acessado por crianças, a LGPD (art. 14, tratamento de dados de crianças e adolescentes) e o ECA Digital (Lei 15.211/2025) devem ser revisados pelo dono do projeto com um advogado antes da publicação. Este documento não é parecer jurídico.
 - Tom leve. Visual e textos originais, sem nomes, personagens ou arte de outros jogos.
-- Propriedade intelectual: o nome é provisório e depende do INPI; a disposição do tapete é gerada e validada (seção 3.3); arte, botões, retalhos e sons são originais.
+- Propriedade intelectual: o nome "Trama de Cinco" foi liberado após a consulta ao INPI; a disposição do tapete é gerada e validada (seção 3.3); arte, botões, retalhos e sons são originais.
 
 ## 14. Glossário PT para EN (nomes no código)
 

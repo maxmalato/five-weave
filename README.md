@@ -6,8 +6,6 @@ Jogo de alinhar 5 botões para o navegador, para 3 a 12 jogadores (pessoas ou bo
 
 Roda em celular, tablet, desktop e Smart TV com navegador, como PWA.
 
-> O nome "Trama de Cinco" é provisório e depende de consulta ao INPI.
-
 ## Como se joga
 
 - Na sua vez, jogue um retalho e ponha um botão numa das duas casas com a mesma estampa.
@@ -29,7 +27,7 @@ Requisitos: Node 24 LTS e pnpm 12.
 
 ```bash
 pnpm install     # instala as dependências
-pnpm lint        # ESLint, Prettier e checagem do nome provisório
+pnpm lint        # ESLint, Prettier e checagem do nome do jogo (appName)
 pnpm typecheck   # tipos (TypeScript estrito)
 pnpm test        # testes (Vitest)
 pnpm build       # build do app web e do servidor

@@ -1,5 +1,5 @@
 <script lang="ts">
-  // Logo provisório (docs/brand/logo.svg): 5 botões Ameixa ligados por um fio. Sem o nome
+  // Logo (docs/brand/logo.svg): 5 botões Ameixa ligados por um fio. Sem o nome
   // escrito: o nome aparece ao lado, como texto (appName). Decorativo.
   const { size = 28 }: { size?: number } = $props()
   const buttons = [20, 40, 60, 80, 100]

@@ -28,7 +28,7 @@ O caso dos mockups (3 linhas de 2 pessoas, uma partida em andamento) ilustra o *
 | Disposição das estampas no tapete embaralhada por uma semente simples. | A disposição vem do `rug-1.json`, **gerado e validado** (regras, seção 3.3). Nunca copie ou reconstrua a de outro jogo. |
 | Código da mesa de exemplo ("K7P4QX"). | O código tem **6 caracteres**, do `packages/kit`, e o QR aparece **sempre** no lobby da mesa (só no lobby; durante a partida, só o código). |
 | QR de exemplo (padrão pseudoaleatório) e endereço `trama.example/entrar`. | O QR é gerado pela biblioteca aprovada, com o endereço real da mesa. |
-| Logo em SVG inline nos cabeçalhos. | O logo vem de `docs/brand/` (provisório). |
+| Logo em SVG inline nos cabeçalhos. | O logo vem de `docs/brand/`. |
 | Nomes "Raposa Atenta", "Capivara Serena", "Bot Pardal" etc. | Exemplos. No jogo, nome livre de até 10 caracteres, que começa com um apelido sorteado. |
 | "5 pessoas: falta 1 para fechar 3 linhas de 2." | **Desatualizado:** linhas de tamanhos diferentes são válidas (por exemplo 2-2-1, regras, seção 4). O lobby só bloqueia linha vazia ou com mais de 4 assentos. |
 | Chips do tapete e a "maior fila" ilustrativos; no mockup de fim, Marfim com fila de 4 e Ameixa com 5 em diagonal. | Tudo derivado do estado: botões, `seams` guardadas e `longestRun`. |

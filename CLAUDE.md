@@ -10,7 +10,7 @@ Trama de Cinco (`five-weave`): jogo de **alinhar 5 botões** para o navegador, d
 - Especificação técnica: `docs/five-weave-tech-spec.md`.
 - Situação das etapas: `docs/ROADMAP.md`. Confira antes de começar e atualize ao começar ou fechar uma etapa.
 - Mockups: `docs/mockups/` (leia `LEIA-ME.md`, que lista as diferenças entre os mockups e as regras).
-- Marca: `docs/brand/` (logo provisório em SVG e PNG; leia `LEIA-ME.md`).
+- Marca: `docs/brand/` (logo em SVG e PNG; leia `LEIA-ME.md`).
 - Decisões: seção "Registro de decisões" no fim de `docs/five-weave-rules.md`. Decisão nova entra no topo, com data e motivo.
 
 Ordem de leitura: regras, especificação técnica, roadmap.
@@ -36,7 +36,7 @@ Todo valor marcado **(inicial)** e toda regra marcada **(a testar)** nos documen
 | README | **Duas versões, obrigatórias:** `README.md` (PT-BR) e `README.en.md` (inglês), com link de uma para a outra e conteúdo equivalente. Mantenha as duas atualizadas a cada etapa. Mudou uma, mude a outra na mesma tarefa. |
 | Mensagens de commit | PT-BR no imperativo ("Adiciona detecção de costuras") |
 
-O nome público "Trama de Cinco" é **provisório** e ainda depende de consulta ao INPI. Mantenha-o em uma única constante de i18n (`appName`) e nunca o espalhe pelo código. O nome de código é `five-weave`. Glossário PT para EN: regras, seção 14.
+O nome público "Trama de Cinco" é **definitivo** (liberado após a consulta ao INPI, 02/12/2026). Mesmo assim, ele continua em uma única constante de i18n (`appName`) e nunca é espalhado pelo código. O nome de código é `five-weave`. Glossário PT para EN: regras, seção 14.
 
 Respostas ao dono do projeto em PT-BR.
 
