@@ -35,12 +35,12 @@ Regras:
 - Se o token vazar, apague-o no painel da Cloudflare (Tokens de API → Excluir) e crie outro.
 - (Opcional) Em **Settings** → **Environments** → `production`, dá para exigir sua aprovação antes de cada publicação ("Required reviewers").
 
-Sem os dois segredos, o job de publicação é pulado com um aviso, e a CI continua verde.
+Sem os dois segredos, o job de publicação é pulado com um aviso, e a CI continua verde. Os segredos só entram nos dois passos que falam com a Cloudflare (nunca na instalação de pacotes nem no build), e o GitHub os esconde (`***`) nos logs.
 
 ## 3. Publicar
 
 1. Faça o merge na `main` (ou peça o merge).
-2. Na aba **Actions**, a execução "CI" da `main` roda os testes e, no fim, **Publicar na Cloudflare**.
+2. Na aba **Actions**, a execução "CI" da `main` roda os testes e, no fim, **Publicar na Cloudflare**. Antes de publicar, o passo "Confere a conexão com a Cloudflare" (`scripts/check-cloudflare.sh`) testa o token, o acesso aos Workers da conta e o subdomínio `workers.dev`, imprimindo só "ok" ou o que falta (o repositório e os logs são públicos).
 3. O log do passo `wrangler deploy` mostra o endereço `https://five-weave....workers.dev`.
 4. Abra o endereço numa TV, notebook ou tablet → "Criar mesa nesta tela" → os celulares entram pelo QR.
 
