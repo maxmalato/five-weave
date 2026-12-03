@@ -28,6 +28,8 @@ Regras completas em [docs/five-weave-rules.md](docs/five-weave-rules.md).
 - **Acessível:** nada depende só de cor (botões com formato e furinhos, estampas com símbolo), alvos de toque grandes, foco visível, jogo inteiro por teclado, rótulos para leitor de tela e respeito ao "reduzir movimento".
 - **Na TV:** texto legível a 3 m e compatível com navegadores de Smart TV antigos.
 - **Sons** originais, sintetizados no próprio app, só na mesa e com botão para desligar.
+- **Como jogar** sempre à mão: um "?" no celular e o botão "Como jogar" na tela grande.
+- **Sair e encerrar:** qualquer pessoa pode sair (um bot joga no lugar), o anfitrião pode encerrar a partida e a mesa pode fechar a sala.
 - **Idiomas:** português e inglês.
 
 ## Situação

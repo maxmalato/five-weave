@@ -165,6 +165,7 @@ Na v1 existe um modo: **mesa + celulares**.
   2. O bot entra após cerca de 20 s na vez da pessoa, ou no início do próximo turno dela.
   3. A pessoa volta com o código e o token do assento e retoma no início do próprio turno seguinte, nunca no meio do turno de um bot.
   4. O assento não é removido por inatividade.
+  5. **Sair de vez:** o botão "Sair da partida" põe um bot no lugar na hora e para sempre (sem volta). Se não sobrar nenhuma pessoa, a sala é encerrada.
 - **Mesa desconectada:** a partida continua e os celulares mostram "a mesa saiu do ar". Uma nova tela de mesa pode se reconectar com o token da mesa (guardado no aparelho dela). **(a testar)**
 - **Bots:** completam linhas (opcional) e substituem quem desconecta. Usam só a informação pública (a visão do próprio assento) e nunca as mãos dos outros nem a ordem do saco. O bot de partida usa a política "casual" por padrão. O bot "ideal" serve às simulações. **(a testar)**
 - **Nomes:** livres, de até 10 caracteres, com as proteções da seção 13. O campo começa com um apelido sorteado das listas (adjetivo + animal, em PT-BR e EN).
@@ -228,6 +229,7 @@ Só começam depois que a v1 estiver finalizada:
 - Na mesa, textos legíveis a 3 m e coordenadas A–J / 1–10 nas bordas.
 - Respeitar `prefers-reduced-motion`. Textos em PT-BR e EN. Leitura fácil para 8 anos (frases curtas, sem jargão).
 - Sem informação passada só por som.
+- "Como jogar" sempre à mão: "?" com borda amarela no celular e botão "Como jogar" nas telas grandes; diálogo que prende o foco, fecha com Esc e devolve o foco ao botão.
 
 ## 13. Público, privacidade e conformidade
 
@@ -276,6 +278,7 @@ Só começam depois que a v1 estiver finalizada:
 
 Decisão nova entra no topo, com data e motivo.
 
+- **03/12/2026 — Como jogar, sair, encerrar e voltar.** (1) **Como jogar:** um "?" com borda amarela nas telas do celular e o botão "Como jogar" nas telas grandes (tela inicial e mesa), com as regras em leitura fácil. (2) **Sair da partida (todos):** um bot assume na hora e para sempre; quem saiu não volta para aquela partida. No lobby, "Sair da mesa" libera o assento. Se não sobrar nenhuma pessoa na partida, a sala é encerrada automaticamente. (3) **Encerrar a partida (só o anfitrião):** a partida acaba sem vencedor e todos voltam ao lobby da mesma sala. (4) **Voltar (mesa, no lobby):** fecha a sala para todos; os celulares veem "Esta mesa foi encerrada". As três ações pedem confirmação. Motivo: pedido e decisões do dono do projeto.
 - **02/12/2026 — Publicação (Etapa 7).** (1) Publicação pela **GitHub Actions**, a cada mudança na `main`, depois que todos os testes passam; releases continuam manuais, como marcos (decisão do dono do projeto). (2) Endereço no **subdomínio `workers.dev`** da conta, com HTTPS. (3) Segredos `CLOUDFLARE_API_TOKEN` (token só com Workers Scripts: Editar e Account Settings: Ler) e `CLOUDFLARE_ACCOUNT_ID` nos segredos do GitHub Actions; sem eles, a publicação é pulada. (4) **Cabeçalhos de segurança** no site (CSP só com o próprio endereço, sem abrir dentro de outro site, sem câmera, microfone ou localização). Passo a passo em `docs/deploy.md`.
 - **02/12/2026 — Etapa 6 (acabamento).** (1) **Nome definitivo:** "Trama de Cinco", liberado pelo dono do projeto após a consulta ao INPI (ponto 11); continua só na constante `appName`. (2) **Logo** de `docs/brand/` mantido e **favicon simplificado** (3 botões grandes, sem furinhos) para abas de 16 a 32 px. (3) **Sons só na mesa**, sintetizados no próprio app (Web Audio), ligados por padrão e com botão para desligar; os celulares continuam só vibrando (decisão do dono do projeto). (4) **Animações** leves, desligadas com "reduzir movimento". (5) No celular, o foco vai para o título de cada tela nova. (6) Avisos com palavras mais simples ("saiu do jogo", "um bot joga no lugar"). (7) Mesa e celular em pedaços separados e orçamento de tamanho no build. Motivo: critérios da Etapa 6.
 - **02/12/2026 — Etapa 5 fechada.** O dono do projeto aprovou o merge e a release com o teste em aparelhos reais pendente (ponto 22). Motivo: decisão do dono do projeto.

@@ -28,6 +28,8 @@ Full rules in [docs/five-weave-rules.md](docs/five-weave-rules.md) (in Portugues
 - **Accessible:** nothing depends on color alone (buttons with shapes and holes, stamps with symbols), large touch targets, visible focus, the whole game playable with a keyboard, screen reader labels and support for "reduce motion".
 - **On the TV:** text readable from 3 m away and compatible with old Smart TV browsers.
 - **Sounds:** original, synthesized by the app itself, only on the table, with a button to turn them off.
+- **How to play** always at hand: a "?" on the phone and a "How to play" button on the big screen.
+- **Leaving and ending:** anyone can leave (a bot plays instead), the host can end the game and the table can close the room.
 - **Languages:** Portuguese and English.
 
 ## Status
