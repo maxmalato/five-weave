@@ -1,6 +1,7 @@
 <script lang="ts">
   import { ROOM_CODE_ALPHABET, ROOM_CODE_LENGTH, canShowTable } from '@five-weave/kit'
   import { useI18n } from './i18n.svelte.ts'
+  import HowToPlay from './HowToPlay.svelte'
   import LogoMark from './pieces/LogoMark.svelte'
   import './phone/phone.css'
 
@@ -37,6 +38,7 @@
   <div class="brand">
     <LogoMark size={56} />
     <h1 class="title">{appName}</h1>
+    <span class="howto"><HowToPlay mode="auto" /></span>
   </div>
   <p class="sub">{t('tagline')}</p>
 
@@ -72,7 +74,7 @@
 
 <style>
   .home {
-    max-width: 480px;
+    max-width: 560px;
     margin: 0 auto;
   }
 
@@ -88,8 +90,19 @@
     gap: 14px;
   }
 
+  .howto {
+    margin-left: auto;
+  }
+
   .title {
     font-size: 34px;
+    white-space: nowrap;
+  }
+
+  @media (max-width: 400px) {
+    .title {
+      font-size: 28px;
+    }
   }
 
   h2 {

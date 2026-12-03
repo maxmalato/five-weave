@@ -1,5 +1,6 @@
 <script lang="ts">
   import { useI18n } from '../i18n.svelte.ts'
+  import HowToPlay from '../HowToPlay.svelte'
   import LogoMark from '../pieces/LogoMark.svelte'
   import { PLAYER_NAME_MAX as NAME_MAX, cleanPlayerName as cleanName } from '@five-weave/content'
   import './phone.css'
@@ -41,7 +42,10 @@
 
 <main class="phone-screen">
   <form class="contents" onsubmit={submit}>
-    <div class="brand"><LogoMark size={36} /><span class="app">{appName}</span></div>
+    <div class="brand">
+      <LogoMark size={36} /><span class="app">{appName}</span>
+      <span class="howto"><HowToPlay mode="icon" /></span>
+    </div>
     <div class="intro">
       <h1>{t('joinTitle')}</h1>
       <span class="code">{roomCode}</span>
@@ -90,6 +94,10 @@
     display: flex;
     align-items: center;
     gap: 10px;
+  }
+
+  .howto {
+    margin-left: auto;
   }
 
   .app {
