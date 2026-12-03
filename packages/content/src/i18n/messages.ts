@@ -84,6 +84,7 @@ const ptBR = {
   toastPlayerReturned: '{name} voltou ao jogo.',
   toastTableAway: 'A mesa saiu do ar. A partida continua.',
   toastTableBack: 'A mesa voltou.',
+  toastGameEnded: '{name} encerrou a partida. Todos voltaram ao lobby.',
   toastSkipped: '{name} não tinha jogada e passou a vez.',
 
   // Fim da partida
@@ -303,6 +304,7 @@ const en: Messages = {
   toastPlayerReturned: '{name} is back.',
   toastTableAway: 'The table went offline. The game goes on.',
   toastTableBack: 'The table is back.',
+  toastGameEnded: '{name} ended the game. Everyone is back in the lobby.',
   toastSkipped: '{name} had no move and passed.',
 
   gameOver: 'GAME OVER',

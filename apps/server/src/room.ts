@@ -19,6 +19,8 @@ import {
   act,
   addBot,
   backToLobby,
+  closeRoom,
+  endGame,
   createRoom,
   disconnect,
   gameViewFor,
@@ -37,6 +39,7 @@ import {
   startGame,
   tick,
   type ClientMessage,
+  type ClosedReason,
   type Outcome,
   type RoomRecord,
   type RoomTimings,
@@ -213,9 +216,19 @@ export class Room extends DurableObject<Env> {
         )
       case 'back-to-lobby':
         return this.commit(backToLobby(record, seat, now), ws)
+      case 'end-game':
+        return this.commit(endGame(record, seat, now), ws)
+      case 'close-room':
+        return this.commit(closeRoom(record, seat, now), ws)
       case 'leave': {
+        const out = leave(def, record, seat, now, this.timings)
+        if (out.error !== undefined) {
+          this.sendError(ws, out.error)
+          return
+        }
+        // a pessoa saiu de vez: esta conexão não fala mais pelo assento
         ws.serializeAttachment({ ...this.attachment(ws), seat: null } satisfies Attachment)
-        await this.commit(leave(def, record, seat, now, this.timings), ws)
+        await this.commit(out, ws)
         ws.close(1000, 'left')
         return
       }
@@ -271,6 +284,10 @@ export class Room extends DurableObject<Env> {
       if (ws !== undefined) this.sendError(ws, out.error)
       return
     }
+    if (out.closed !== undefined) {
+      await this.close(out.closed)
+      return
+    }
     const changed = out.record !== this.record
     this.record = out.record
     if (changed) await this.persist()
@@ -287,6 +304,21 @@ export class Room extends DurableObject<Env> {
       }
       for (const notice of out.notices) this.send(socket, { type: 'notice', notice })
     }
+  }
+
+  /** A sala acabou: avisa todos, fecha as conexões e apaga tudo (os nomes somem com ela). */
+  private async close(reason: ClosedReason): Promise<void> {
+    for (const socket of this.ctx.getWebSockets()) {
+      this.send(socket, { type: 'closed', reason })
+      try {
+        socket.close(1000, 'room closed')
+      } catch {
+        // já fechada
+      }
+    }
+    this.record = null
+    await this.ctx.storage.deleteAlarm()
+    await this.ctx.storage.deleteAll()
   }
 
   private sendState(ws: WebSocket, seat: SeatId): void {

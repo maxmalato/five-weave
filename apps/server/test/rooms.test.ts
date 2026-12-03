@@ -323,3 +323,52 @@ describe('carga', () => {
     }
   })
 })
+
+describe('sair, encerrar e fechar', () => {
+  it('quem sai na partida vira bot na hora; sem nenhuma pessoa, a sala acaba para todos', async () => {
+    const { code, table, phones, seats } = await room(['Ana', 'Bruno', 'Carla'])
+    const [ana, bruno, carla] = phones as [Client, Client, Client]
+    ana.send({ type: 'start' })
+    await table.latest((r) => r.status === 'playing')
+    bruno.send({ type: 'leave' })
+    await table.waitFor(isNotice('bot-took-over'))
+    const { room: view } = await table.latest((r) => r.seats[1]?.kind === 'bot')
+    expect(view.seats[1]?.presence).toBe('bot')
+    // o token de quem saiu não vale mais
+    const back = await connect(code, 'volta')
+    back.send({ type: 'hello', token: must(seats[1]).token })
+    await back.waitFor(isError('unknownToken'))
+
+    ana.send({ type: 'leave' })
+    await table.latest((r) => r.seats[0]?.kind === 'bot' && r.host === 's3')
+    carla.send({ type: 'leave' })
+    const closed = await table.waitFor(isType('closed'))
+    expect(closed.reason).toBe('everyone-left')
+    expect((await api(`/api/rooms/${code}`)).status).toBe(404)
+  })
+
+  it('o anfitrião encerra a partida e todos voltam ao lobby; os outros não podem', async () => {
+    const { table, phones } = await room(['Ana', 'Bruno', 'Carla'])
+    const [ana, bruno] = phones as [Client, Client, Client]
+    ana.send({ type: 'start' })
+    await table.latest((r) => r.status === 'playing')
+    bruno.send({ type: 'end-game' })
+    await bruno.waitFor(isError('onlyHost'))
+    ana.send({ type: 'end-game' })
+    const ended = await table.waitFor(isNotice('game-ended'))
+    expect(ended.notice).toEqual({ type: 'game-ended', by: 's1' })
+    const { room: view, game } = await bruno.latest((r) => r.status === 'lobby')
+    expect(view.startProblem).toBeNull()
+    expect(game).toBeNull()
+  })
+
+  it('a mesa fecha a sala ("Voltar"): os celulares recebem o aviso e a sala some', async () => {
+    const { code, table, phones } = await room(['Ana'])
+    const ana = must(phones[0])
+    ana.send({ type: 'close-room' })
+    await ana.waitFor(isError('onlyTable'))
+    table.send({ type: 'close-room' })
+    expect((await ana.waitFor(isType('closed'))).reason).toBe('table-closed')
+    expect((await api(`/api/rooms/${code}`)).status).toBe(404)
+  })
+})

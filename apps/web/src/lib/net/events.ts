@@ -60,6 +60,8 @@ export function noticeText(
       return t('toastTableAway')
     case 'table-back':
       return t('toastTableBack')
+    case 'game-ended':
+      return t('toastGameEnded', { name: nameOf(notice.by) })
     case 'player-away':
       return null
   }
