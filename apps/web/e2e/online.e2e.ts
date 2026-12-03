@@ -210,4 +210,100 @@ test.describe('salas: mesa e celulares', () => {
     await expect(ana.page.getByText('A mesa voltou.')).toBeVisible()
     await Promise.all([table.context.close(), ana.context.close()])
   })
+
+  test('Como jogar: "?" no celular e botão na mesa abrem as regras; Esc fecha', async ({
+    browser,
+  }) => {
+    const table = await openTable(browser)
+    await table.page.getByRole('button', { name: 'Como jogar' }).click()
+    const tableDialog = table.page.getByRole('dialog', { name: 'Como jogar' })
+    await expect(tableDialog.getByRole('heading', { name: 'O objetivo' })).toBeVisible()
+    await axe(table.page, 'mesa: Como jogar aberto')
+    await table.page.keyboard.press('Escape')
+    await expect(tableDialog).toBeHidden()
+
+    const ana = await joinPhone(browser, table.code, 'Ana')
+    const help = ana.page.getByRole('button', { name: 'Como jogar' })
+    await expect(help).toHaveText('?')
+    await help.click()
+    const dialog = ana.page.getByRole('dialog', { name: 'Como jogar' })
+    await expect(dialog.getByRole('heading', { name: 'Como jogar' })).toBeFocused()
+    await axe(ana.page, 'celular: Como jogar aberto')
+    await dialog.getByRole('button', { name: 'Fechar' }).click()
+    await expect(dialog).toBeHidden()
+    await expect(help).toBeFocused()
+    await Promise.all([table.context.close(), ana.context.close()])
+  })
+
+  test('o anfitrião encerra a partida e todos voltam ao lobby', async ({ browser }) => {
+    const table = await openTable(browser)
+    const ana = await joinPhone(browser, table.code, 'Ana')
+    const bruno = await joinPhone(browser, table.code, 'Bruno')
+    await addBot(ana.page, 'Grafite')
+    await ana.page.getByRole('button', { name: 'Começar a partida' }).click()
+    await expect(table.page.getByText('AGORA JOGA', { exact: true })).toBeVisible()
+    // só quem administra vê "Encerrar a partida"
+    await expect(bruno.page.getByRole('button', { name: 'Encerrar a partida' })).toHaveCount(0)
+    await ana.page.getByRole('button', { name: 'Encerrar a partida' }).click()
+    await ana.page
+      .getByRole('dialog', { name: 'Encerrar a partida?' })
+      .getByRole('button', { name: 'Encerrar a partida' })
+      .click()
+    await expect(table.page.getByText('Aponte a câmera do celular')).toBeVisible()
+    await expect(
+      bruno.page.getByText('Ana encerrou a partida. Todos voltaram ao lobby.'),
+    ).toBeVisible()
+    await expect(bruno.page.getByRole('button', { name: 'Sair da mesa' })).toBeVisible()
+    await Promise.all([table.context.close(), ana.context.close(), bruno.context.close()])
+  })
+
+  test('quem sai da partida vira bot; sem nenhuma pessoa, a sala é encerrada', async ({
+    browser,
+  }) => {
+    const table = await openTable(browser)
+    const ana = await joinPhone(browser, table.code, 'Ana')
+    const bruno = await joinPhone(browser, table.code, 'Bruno')
+    await addBot(ana.page, 'Grafite')
+    await ana.page.getByRole('button', { name: 'Começar a partida' }).click()
+    await expect(table.page.getByText('AGORA JOGA', { exact: true })).toBeVisible()
+
+    await bruno.page.getByRole('button', { name: 'Sair da partida' }).click()
+    await bruno.page
+      .getByRole('dialog', { name: 'Sair da partida?' })
+      .getByRole('button', { name: 'Sair da partida' })
+      .click()
+    await expect(
+      bruno.page
+        .getByRole('button', { name: 'Criar mesa nesta tela' })
+        .or(bruno.page.getByRole('heading', { name: 'Entrar numa mesa' })),
+    ).toBeVisible()
+    await expect(table.page.getByText('Bruno saiu do jogo. Um bot joga no lugar.')).toBeVisible()
+
+    await ana.page.getByRole('button', { name: 'Sair da partida' }).click()
+    await ana.page
+      .getByRole('dialog', { name: 'Sair da partida?' })
+      .getByRole('button', { name: 'Sair da partida' })
+      .click()
+    await expect(
+      table.page.getByRole('heading', { name: 'Esta mesa foi encerrada.' }),
+    ).toBeVisible()
+    await Promise.all([table.context.close(), ana.context.close(), bruno.context.close()])
+  })
+
+  test('Voltar na mesa fecha a sala para todos', async ({ browser }) => {
+    const table = await openTable(browser)
+    const ana = await joinPhone(browser, table.code, 'Ana')
+    await table.page.getByRole('button', { name: 'Voltar' }).click()
+    await table.page
+      .getByRole('dialog', { name: 'Fechar esta mesa?' })
+      .getByRole('button', { name: 'Fechar a mesa' })
+      .click()
+    await expect(table.page.getByRole('button', { name: 'Criar mesa nesta tela' })).toBeVisible()
+    await expect(ana.page.getByRole('heading', { name: 'Esta mesa foi encerrada.' })).toBeVisible()
+    // a mesa esquece a sala: criar de novo abre uma sala nova
+    expect(
+      await table.page.evaluate(() => localStorage.getItem('five-weave:table-room')),
+    ).toBeNull()
+    await Promise.all([table.context.close(), ana.context.close()])
+  })
 })
