@@ -14,6 +14,8 @@
     saveTableRoom,
     saveToken,
   } from './net/storage.ts'
+  import ConfirmDialog from './ConfirmDialog.svelte'
+  import HowToPlay from './HowToPlay.svelte'
   import { SoundPlayer } from './sound/synth.ts'
   import { soundsFor } from './sound/table-sounds.ts'
   import TableEnd from './table/TableEnd.svelte'
@@ -41,6 +43,23 @@
   const playEvents = (events: Parameters<typeof soundsFor>[0]) => {
     sound.play(soundsFor(events))
   }
+  // "Voltar" (lobby): fecha a sala para todos e volta ao início desta tela.
+  let confirmClose = $state(false)
+  let leaving = $state(false)
+  function goHome() {
+    saveTableRoom(null)
+    location.hash = '#/'
+  }
+  function closeTable() {
+    leaving = true
+    connection?.send({ type: 'close-room' })
+    // se a confirmação do servidor não chegar logo, a tela volta ao início mesmo assim
+    setTimeout(goHome, 3000)
+  }
+  $effect(() => {
+    if (leaving && connection?.status === 'gone') goHome()
+  })
+
   function toggleSound() {
     soundOn = !soundOn
     sound.enabled = soundOn
@@ -169,15 +188,27 @@
         <TableGame {view} {rug} roomCode={room.code} {appName} last={connection.last} />
       {/if}
       <ToastStack toasts={connection.toasts} />
-      <button
-        type="button"
-        class="sound {room.status === 'lobby' ? 'sound-lobby' : 'sound-game'}"
-        aria-pressed={soundOn}
-        onclick={toggleSound}
-      >
-        <span aria-hidden="true">{soundOn ? '🔊' : '🔇'}</span>
-        {soundOn ? t('soundOn') : t('soundOff')}
-      </button>
+      <div class="tools {room.status === 'lobby' ? 'tools-lobby' : 'tools-game'}">
+        {#if room.status === 'lobby'}
+          <button type="button" class="tool" onclick={() => (confirmClose = true)}>
+            <span aria-hidden="true">←</span>
+            {t('tableBack')}
+          </button>
+        {/if}
+        <button type="button" class="tool" aria-pressed={soundOn} onclick={toggleSound}>
+          <span aria-hidden="true">{soundOn ? '🔊' : '🔇'}</span>
+          {soundOn ? t('soundOn') : t('soundOff')}
+        </button>
+        <HowToPlay mode={room.status === 'lobby' ? 'text' : 'icon'} />
+      </div>
+      <ConfirmDialog
+        bind:open={confirmClose}
+        title={t('closeRoomTitle')}
+        text={t('closeRoomText')}
+        confirmLabel={t('closeRoomConfirm')}
+        cancelLabel={t('cancel')}
+        onConfirm={closeTable}
+      />
       {#if connection.status === 'reconnecting'}
         <p class="offline" role="status">{t('connectionLost')}</p>
       {/if}
@@ -197,8 +228,27 @@
     justify-content: center;
   }
 
-  .sound {
+  /* botões da mesa: lado a lado sem `gap` (navegador de TV antigo) */
+  .tools {
     position: absolute;
+    white-space: nowrap;
+  }
+
+  /* lobby: no alto, entre o logo e "Mesa aberta"; partida: embaixo da coluna das linhas */
+  .tools-lobby {
+    top: 40px;
+    left: 430px;
+  }
+
+  .tools-game {
+    left: 24px;
+    bottom: 12px;
+  }
+
+  .tool {
+    display: inline-block;
+    margin-right: 10px;
+    vertical-align: middle;
     min-height: 48px;
     padding: 6px 16px;
     border-radius: 24px;
@@ -208,17 +258,6 @@
     font-size: 18px;
     font-weight: 800;
     cursor: pointer;
-  }
-
-  /* lobby: no alto, entre o logo e "Mesa aberta"; partida: embaixo da coluna das linhas */
-  .sound-lobby {
-    top: 40px;
-    left: 560px;
-  }
-
-  .sound-game {
-    left: 24px;
-    bottom: 12px;
   }
 
   .offline {

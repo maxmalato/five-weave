@@ -35,6 +35,8 @@ export class RoomConnection {
   toasts = $state<Toast[]>([])
   /** Última recusa do servidor ("nameTaken", "refused"...), para a tela explicar. */
   error = $state<string | null>(null)
+  /** Por que a sala acabou (a mesa fechou ou todos saíram); null enquanto existe. */
+  closed = $state<'table-closed' | 'everyone-left' | null>(null)
 
   readonly code: string
   private readonly role: Role
@@ -85,6 +87,13 @@ export class RoomConnection {
   send(message: ClientMessage): void {
     if (this.socket?.readyState !== WebSocket.OPEN) return
     this.socket.send(JSON.stringify(message))
+  }
+
+  /** Sair de vez (celular): o servidor põe um bot no lugar; o aparelho esquece o token. */
+  leave(): void {
+    this.send({ type: 'leave' })
+    saveToken(this.role, this.code, null)
+    this.dispose()
   }
 
   nameOf = (seat: SeatId): string => this.room?.seats.find((s) => s.seat === seat)?.name ?? seat
@@ -184,6 +193,10 @@ export class RoomConnection {
         this.onEvents?.(message.events)
         return
       }
+      case 'closed':
+        this.closed = message.reason
+        this.gone()
+        return
       case 'notice': {
         const text = noticeText(message.notice, this.nameOf, this.t)
         if (text !== null) this.toast(text)

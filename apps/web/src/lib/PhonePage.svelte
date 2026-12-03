@@ -2,6 +2,7 @@
   import { DEFAULT_RUG_ID, PLAYER_NAME_MAX, getRug, pickNickname } from '@five-weave/content'
   import type { Action, SeatId, TeamId } from '@five-weave/engine'
   import { onDestroy } from 'svelte'
+  import ConfirmDialog from './ConfirmDialog.svelte'
   import { useI18n } from './i18n.svelte.ts'
   import { ApiError, roomInfo } from './net/api.ts'
   import { RoomConnection } from './net/connection.svelte.ts'
@@ -64,13 +65,22 @@
   const seats = $derived(room === null ? [] : lobbySeats(room))
   const me = $derived(seats.find((s) => s.id === connection.seat))
   const locale = $derived(i18n.locale)
+
+  // Sair de vez (todos) e encerrar a partida (só o anfitrião), sempre com confirmação.
+  let confirmLeave = $state(false)
+  let confirmEnd = $state(false)
+  const inGame = $derived(room !== null && room.status !== 'lobby')
+  function leave() {
+    connection.leave()
+    location.hash = '#/'
+  }
 </script>
 
 <div class="phone" data-testid="phone">
   <ToastStack toasts={connection.toasts} size="phone" />
   {#if connection.status === 'gone' || lookupError === 'notFound'}
     <main class="phone-screen">
-      <h1>{t('joinNotFound')}</h1>
+      <h1>{connection.closed === null ? t('joinNotFound') : t('tableGone')}</h1>
       <a class="btn primary" href="#/">{t('backHome')}</a>
     </main>
   {:else if connection.status === 'join'}
@@ -139,6 +149,36 @@
   {#if connection.status === 'reconnecting' && room !== null}
     <p class="offline" role="status">{t('connectionLost')}</p>
   {/if}
+  {#if room !== null && me !== undefined && connection.status !== 'gone' && connection.status !== 'join'}
+    <footer class="exits">
+      {#if inGame && me.host && room.status === 'playing'}
+        <button type="button" class="exit" onclick={() => (confirmEnd = true)}>
+          {t('endGame')}
+        </button>
+      {/if}
+      <button type="button" class="exit" onclick={() => (confirmLeave = true)}>
+        {inGame ? t('leaveGame') : t('leaveRoom')}
+      </button>
+    </footer>
+    <ConfirmDialog
+      bind:open={confirmLeave}
+      title={inGame ? t('leaveGameTitle') : t('leaveRoomTitle')}
+      text={inGame ? t('leaveGameText') : t('leaveRoomText')}
+      confirmLabel={inGame ? t('leaveGame') : t('leaveRoom')}
+      cancelLabel={t('cancel')}
+      onConfirm={leave}
+    />
+    <ConfirmDialog
+      bind:open={confirmEnd}
+      title={t('endGameTitle')}
+      text={t('endGameText')}
+      confirmLabel={t('endGame')}
+      cancelLabel={t('cancel')}
+      onConfirm={() => {
+        connection.send({ type: 'end-game' })
+      }}
+    />
+  {/if}
 </div>
 
 <style>
@@ -146,6 +186,27 @@
     position: relative;
     min-height: 100vh;
     background: #1e2a33;
+  }
+
+  /* sair e encerrar: no fim da tela, discretos, mas com alvo de toque grande */
+  .exits {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+    padding: 8px 20px 28px;
+  }
+
+  .exit {
+    min-height: 48px;
+    padding: 6px 18px;
+    border-radius: 24px;
+    border: 2px solid #5e7280;
+    background: transparent;
+    color: #dce3e8;
+    font-size: 16px;
+    font-weight: 800;
+    cursor: pointer;
   }
 
   .offline {
