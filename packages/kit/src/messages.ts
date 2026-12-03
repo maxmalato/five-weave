@@ -5,7 +5,7 @@
  */
 import { MAX_MESSAGE_BYTES } from './constants.ts'
 import type { SeatId } from './definition.ts'
-import type { Notice, RoomView } from './room.ts'
+import type { ClosedReason, Notice, RoomView } from './room.ts'
 
 /** Idiomas aceitos para o que o servidor sorteia (nome de bot, apelido de troca). */
 export type NameLocale = 'pt-BR' | 'en'
@@ -22,6 +22,10 @@ export type ClientMessage =
   | { readonly type: 'action'; readonly action: unknown }
   | { readonly type: 'rematch'; readonly swapTeams: boolean }
   | { readonly type: 'back-to-lobby' }
+  /** Só o anfitrião: encerra a partida em andamento e volta todos ao lobby. */
+  | { readonly type: 'end-game' }
+  /** Só a mesa: fecha a sala para todos (botão "Voltar" da tela grande). */
+  | { readonly type: 'close-room' }
   /** Pede o estado completo de novo (reconexão, aba voltando do segundo plano). */
   | { readonly type: 'resync' }
   | { readonly type: 'leave' }
@@ -35,6 +39,7 @@ export const TABLE_MESSAGES: readonly ClientMessage['type'][] = [
   'resync',
   'rematch',
   'back-to-lobby',
+  'close-room',
 ]
 
 /**
@@ -53,6 +58,8 @@ export type ServerMessage<V, E, P> =
       readonly by: SeatId | null
     }
   | { readonly type: 'notice'; readonly notice: Notice }
+  /** A sala acabou (a mesa fechou ou todos saíram); a conexão fecha em seguida. */
+  | { readonly type: 'closed'; readonly reason: ClosedReason }
   | { readonly type: 'error'; readonly code: string; readonly detail?: string }
 
 /** Campos que alguma mensagem usa; tudo `unknown` até ser conferido. */
@@ -110,6 +117,8 @@ export function parseClientMessage(raw: string): ClientMessage | null {
       return typeof v.swapTeams === 'boolean' ? { type: 'rematch', swapTeams: v.swapTeams } : null
     case 'start':
     case 'back-to-lobby':
+    case 'end-game':
+    case 'close-room':
     case 'resync':
     case 'leave':
       return { type: v.type }

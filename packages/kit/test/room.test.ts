@@ -9,6 +9,8 @@ import {
   act,
   addBot,
   backToLobby,
+  closeRoom,
+  endGame,
   createRoom,
   disconnect,
   gameViewFor,
@@ -298,5 +300,70 @@ describe('mensagens e limites', () => {
 
   it('prazos padrão: bot assume em cerca de 20 s', () => {
     expect(DEFAULT_TIMINGS.takeoverMs).toBe(20_000)
+  })
+})
+
+describe('sair, encerrar e fechar', () => {
+  it('sair na partida: um bot assume na hora e para sempre (o token não volta)', () => {
+    let r = started()
+    const out = must(leave(def, r, 's2', 5, T))
+    expect(out.notices).toEqual([{ type: 'bot-took-over', seat: 's2' }])
+    expect(out.closed).toBeUndefined()
+    r = out.record
+    expect(r.seats[1]).toMatchObject({ kind: 'bot', presence: 'bot', tokenHash: null })
+    expect(reconnect(r, 'hash-2', 6).error).toBe('unknownToken')
+    // na vez dele, o bot joga
+    r = must(act(def, r, 's1', { type: 'add', n: 1 }, 7, T)).record
+    expect(r.nextBotAt).toBe(7 + T.botStepMs)
+    expect(must(tick(def, r, 7 + T.botStepMs, T)).events[0]).toMatchObject({ seat: 's2' })
+  })
+
+  it('quem sai na própria vez é substituído pelo bot sem esperar o prazo', () => {
+    const r = must(leave(def, started(), 's1', 5, T)).record
+    expect(r.nextBotAt).toBe(5 + T.botStepMs)
+    expect(r.seats[0]?.takeoverAt).toBeNull()
+  })
+
+  it('o anfitrião que sai passa o comando à próxima pessoa', () => {
+    const r = must(leave(def, started(), 's1', 5, T)).record
+    expect(r.host).toBe('s2')
+  })
+
+  it('sem nenhuma pessoa na partida, a sala acaba', () => {
+    let r = started()
+    r = must(leave(def, r, 's1', 5, T)).record
+    r = must(leave(def, r, 's2', 6, T)).record
+    const last = must(leave(def, r, 's3', 7, T))
+    expect(last.closed).toBe('everyone-left')
+  })
+
+  it('no lobby, sair só libera o assento (a sala continua esperando)', () => {
+    let r = lobby(true)
+    for (const seat of ['s1', 's2', 's3']) r = must(leave(def, r, seat, 5, T)).record
+    expect(r.seats).toEqual([])
+    expect(leave(def, r, 's1', 6, T).error).toBe('invalidTarget')
+    expect(leave(def, r, TABLE_SEAT, 6, T).error).toBe('invalidTarget')
+  })
+
+  it('só o anfitrião encerra a partida em andamento; todos voltam ao lobby', () => {
+    const r = started(true)
+    expect(endGame(r, 's2', 5).error).toBe('onlyHost')
+    expect(endGame(r, TABLE_SEAT, 5).error).toBe('onlyHost')
+    const out = must(endGame(r, 's1', 5))
+    expect(out.notices).toEqual([{ type: 'game-ended', by: 's1' }])
+    expect(out.record).toMatchObject({ status: 'lobby', game: null, bot: null, nextBotAt: null })
+    expect(endGame(out.record, 's1', 6).error).toBe('notPlaying')
+  })
+
+  it('só a mesa fecha a sala', () => {
+    const r = started(true)
+    expect(closeRoom(r, 's1', 5).error).toBe('onlyTable')
+    expect(closeRoom(started(false), TABLE_SEAT, 5).error).toBe('onlyTable')
+    expect(must(closeRoom(r, TABLE_SEAT, 5)).closed).toBe('table-closed')
+  })
+
+  it('as mensagens novas são aceitas', () => {
+    expect(parseClientMessage('{"type":"end-game"}')).toEqual({ type: 'end-game' })
+    expect(parseClientMessage('{"type":"close-room"}')).toEqual({ type: 'close-room' })
   })
 })

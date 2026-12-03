@@ -65,6 +65,8 @@ export type Notice =
   | { readonly type: 'player-returned'; readonly seat: SeatId }
   | { readonly type: 'table-away' }
   | { readonly type: 'table-back' }
+  /** O anfitrião encerrou a partida: todos voltam ao lobby. */
+  | { readonly type: 'game-ended'; readonly by: SeatId }
 
 /** Resultado de uma operação: o novo registro, os eventos do jogo e os avisos. */
 export interface Outcome<S, E, P, B> {
@@ -75,7 +77,12 @@ export interface Outcome<S, E, P, B> {
   readonly by: SeatId | null
   /** Código da recusa ("onlyHost", "notYourTurn", "refused:cell-not-allowed"...). */
   readonly error?: string
+  /** A sala acabou: o servidor avisa todos, fecha as conexões e apaga o registro. */
+  readonly closed?: ClosedReason
 }
+
+/** Por que a sala acabou: a mesa fechou, ou não sobrou nenhuma pessoa na partida. */
+export type ClosedReason = 'table-closed' | 'everyone-left'
 
 /** O que todos os aparelhos veem da sala (sem tokens, sem partida). */
 export interface RoomView<P> {
@@ -351,7 +358,11 @@ export function disconnect<S, A, E, V, P, B>(
   return ok(electHost(next), { notices })
 }
 
-/** Sair no lobby libera o assento; durante a partida, conta como desconexão. */
+/**
+ * A pessoa sai de vez. No lobby, o assento é liberado. Na partida (ou no fim dela), um bot
+ * assume o assento na hora e para sempre (o token deixa de valer: não há volta). Se não sobrar
+ * nenhuma pessoa, a sala acaba. A mesa não "sai": ela fecha a sala (`closeRoom`).
+ */
 export function leave<S, A, E, V, P, B>(
   def: Def<S, A, E, V, P, B>,
   record: RoomRecord<S, P, B>,
@@ -359,10 +370,36 @@ export function leave<S, A, E, V, P, B>(
   now: number,
   timings: RoomTimings,
 ): Out<S, E, P, B> {
-  if (record.status !== 'lobby' || seat === TABLE_SEAT)
-    return disconnect(def, record, seat, now, timings)
-  const seats = record.seats.filter((s) => s.seat !== seat)
-  return ok(electHost({ ...touch(record, now), seats }))
+  if (seat === TABLE_SEAT) return fail(record, 'invalidTarget')
+  const me = findSeat(record, seat)
+  if (me?.kind !== 'human') return fail(record, 'invalidTarget')
+  if (record.status === 'lobby') {
+    const seats = record.seats.filter((s) => s.seat !== seat)
+    return ok(electHost({ ...touch(record, now), seats }))
+  }
+  let next = electHost(
+    patchSeat(touch(record, now), seat, {
+      kind: 'bot',
+      presence: 'bot',
+      tokenHash: null,
+      takeoverAt: null,
+    }),
+  )
+  if (!next.seats.some((s) => s.kind === 'human')) {
+    return { ...ok(next), closed: 'everyone-left' }
+  }
+  if (next.status === 'playing') next = schedule(def, next, now, timings)
+  return ok(next, { notices: [{ type: 'bot-took-over', seat }] })
+}
+
+/** A mesa fecha a sala (o botão "Voltar" da tela grande): todos voltam ao início. */
+export function closeRoom<S, E, P, B>(
+  record: RoomRecord<S, P, B>,
+  by: SeatId,
+  now: number,
+): Out<S, E, P, B> {
+  if (by !== TABLE_SEAT || record.table === null) return fail(record, 'onlyTable')
+  return { ...ok(touch(record, now)), closed: 'table-closed' }
 }
 
 // ---------- Lobby ----------
@@ -678,21 +715,34 @@ export function backToLobby<S, E, P, B>(
 ): Out<S, E, P, B> {
   if (record.status !== 'over') return fail(record, 'notOver')
   if (!canEndCommand(record, by)) return fail(record, 'onlyHost')
+  return ok(toLobby(record, now))
+}
+
+/** O anfitrião encerra a partida em andamento: sem vencedor, todos voltam ao lobby. */
+export function endGame<S, E, P, B>(
+  record: RoomRecord<S, P, B>,
+  by: SeatId,
+  now: number,
+): Out<S, E, P, B> {
+  if (record.status !== 'playing') return fail(record, 'notPlaying')
+  if (!isHost(record, by)) return fail(record, 'onlyHost')
+  return ok(toLobby(record, now), { notices: [{ type: 'game-ended', by }] })
+}
+
+function toLobby<S, P, B>(record: RoomRecord<S, P, B>, now: number): RoomRecord<S, P, B> {
   const seats = record.seats.map((s): SeatRecord<P> => {
     if (s.kind === 'bot') return s
     const presence: Presence =
       s.presence === 'connected' || s.presence === 'returning' ? 'connected' : 'away'
     return { ...s, presence, takeoverAt: null }
   })
-  return ok(
-    electHost<S, P, B>({
-      ...touch(record, now),
-      status: 'lobby',
-      seats,
-      game: null,
-      turnKey: null,
-      bot: null,
-      nextBotAt: null,
-    }),
-  )
+  return electHost<S, P, B>({
+    ...touch(record, now),
+    status: 'lobby',
+    seats,
+    game: null,
+    turnKey: null,
+    bot: null,
+    nextBotAt: null,
+  })
 }
