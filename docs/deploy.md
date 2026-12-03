@@ -41,7 +41,7 @@ Sem os dois segredos, o job de publicação é pulado com um aviso, e a CI conti
 
 1. Faça o merge na `main` (ou peça o merge).
 2. Na aba **Actions**, a execução "CI" da `main` roda os testes e, no fim, **Publicar na Cloudflare**. Antes de publicar, o passo "Confere a conexão com a Cloudflare" (`scripts/check-cloudflare.sh`) testa o token, o acesso aos Workers da conta e o subdomínio `workers.dev`, imprimindo só "ok" ou o que falta (o repositório e os logs são públicos).
-3. O log do passo `wrangler deploy` mostra o endereço `https://five-weave....workers.dev`.
+3. O log do passo `wrangler deploy` mostra o endereço `https://five-weave....workers.dev`. Em seguida, o passo "Confere o jogo publicado" (`scripts/check-live.sh`, sem segredos e sem criar salas) testa a API, a tela inicial, o endereço curto `/entrar`, o manifesto do PWA e os cabeçalhos de segurança; se algo falhar, a execução fica vermelha.
 4. Abra o endereço numa TV, notebook ou tablet → "Criar mesa nesta tela" → os celulares entram pelo QR.
 
 Primeira publicação: o Worker, o Durable Object das salas (com SQLite) e os limites de tentativas são criados juntos.
