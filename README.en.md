@@ -6,6 +6,8 @@ A browser game about lining up 5 buttons, for 3 to 12 players (people or bots) i
 
 Runs on phones, tablets, desktops and Smart TVs with a browser, and can be installed as an app (PWA).
 
+**Play:** [five-weave.codemalato.workers.dev](https://five-weave.codemalato.workers.dev). Open it on the TV (or laptop or tablet) and choose "Open a table on this screen"; phones join with the QR code. In the game, the "?" (phone) and the "How to play" button (big screen) explain the rules.
+
 ## How to play
 
 1. **The table:** on the TV (or laptop or tablet), open the game and tap "Open a table on this screen". A QR code and a 6-character code appear.
@@ -34,7 +36,9 @@ Full rules in [docs/five-weave-rules.md](docs/five-weave-rules.md) (in Portugues
 
 ## Status
 
-Stage 6 (Polish): final name, favicon, sounds, animations, accessibility and performance review. Pending: the test on real devices ([checklist](docs/device-test.md), in Portuguese) and publishing (Stage 7). See the [roadmap](docs/ROADMAP.md) (in Portuguese).
+Stage 7 (Real games and publishing), in progress. The game is published on Cloudflare and updates itself on every change to `main`. Latest version: [v0.9.1](https://github.com/maxmalato/five-weave/releases/tag/v0.9.1) (first publication, How to play, leaving, ending and going back).
+
+Still needed for v1.0: real games with family and friends in different team setups (length and balance), tuning the casual bot, the test on real devices ([checklist](docs/device-test.md), in Portuguese) and the legal review (Brazilian data protection and child safety laws). See the [roadmap](docs/ROADMAP.md) (in Portuguese).
 
 ## How to run
 
@@ -69,7 +73,7 @@ pnpm e2e         # end-to-end tests (Playwright + axe-core)
 
 ## Quality
 
-Unit and property tests (fast-check) on the engine; leak test on the engine and the server; the server tested in the Cloudflare runtime (full game, 12 connections, disconnection); E2E with the table and phones in separate browsers and axe-core on every screen; CSS and JavaScript checks for Smart TVs; a size budget; a reduced simulation in CI. CI runs on GitHub Actions on every push.
+Unit and property tests (fast-check) on the engine; leak test on the engine and the server; the server tested in the Cloudflare runtime (full game, 12 connections, disconnection); E2E with the table and phones in separate browsers and axe-core on every screen; CSS and JavaScript checks for Smart TVs; a size budget; a reduced simulation in CI. CI runs on GitHub Actions on every push; on `main`, it publishes the game and then checks that the site, the rooms and the security protections respond at the published address.
 
 ## Documentation
 

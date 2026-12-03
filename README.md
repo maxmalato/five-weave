@@ -6,6 +6,8 @@ Jogo de alinhar 5 botões para o navegador, para 3 a 12 jogadores (pessoas ou bo
 
 Roda em celular, tablet, desktop e Smart TV com navegador, e pode ser instalado como app (PWA).
 
+**Jogar:** [five-weave.codemalato.workers.dev](https://five-weave.codemalato.workers.dev). Abra na TV (ou notebook ou tablet) e escolha "Criar mesa nesta tela"; os celulares entram pelo QR. Dentro do jogo, o "?" (celular) e o botão "Como jogar" (tela grande) explicam as regras.
+
 ## Como se joga
 
 1. **A mesa:** na TV (ou notebook ou tablet), abra o jogo e toque em "Criar mesa nesta tela". Aparecem um QR e um código de 6 caracteres.
@@ -34,7 +36,9 @@ Regras completas em [docs/five-weave-rules.md](docs/five-weave-rules.md).
 
 ## Situação
 
-Etapa 6 (Acabamento): nome definitivo, favicon, sons, animações, revisão de acessibilidade e de desempenho. Pendentes: o teste em aparelhos reais ([roteiro](docs/device-test.md)) e a publicação (Etapa 7). Veja o [roadmap](docs/ROADMAP.md).
+Etapa 7 (Partidas reais e publicação), em andamento. O jogo está publicado na Cloudflare e é atualizado sozinho a cada mudança na `main`. Última versão: [v0.9.1](https://github.com/maxmalato/five-weave/releases/tag/v0.9.1) (primeira publicação, Como jogar, sair, encerrar e voltar).
+
+Falta para a v1.0: partidas reais com família e amigos em formações diferentes (duração e equilíbrio), ajuste do bot casual, o teste em aparelhos reais ([roteiro](docs/device-test.md)) e a revisão jurídica (LGPD e ECA Digital). Veja o [roadmap](docs/ROADMAP.md).
 
 ## Como rodar
 
@@ -69,7 +73,7 @@ pnpm e2e         # testes de ponta a ponta (Playwright + axe-core)
 
 ## Qualidade
 
-Testes de unidade e de propriedades (fast-check) no motor; teste de vazamento no motor e no servidor; servidor testado no runtime da Cloudflare (partida inteira, 12 conexões, desconexão); E2E com mesa e celulares em navegadores separados e axe-core em todas as telas; checagens de CSS e JavaScript para Smart TV; orçamento de tamanho; simulação reduzida na CI. A CI roda no GitHub Actions a cada envio.
+Testes de unidade e de propriedades (fast-check) no motor; teste de vazamento no motor e no servidor; servidor testado no runtime da Cloudflare (partida inteira, 12 conexões, desconexão); E2E com mesa e celulares em navegadores separados e axe-core em todas as telas; checagens de CSS e JavaScript para Smart TV; orçamento de tamanho; simulação reduzida na CI. A CI roda no GitHub Actions a cada envio; na `main`, publica o jogo e, em seguida, confere se o site, as salas e as proteções de segurança respondem no endereço publicado.
 
 ## Documentação
 
