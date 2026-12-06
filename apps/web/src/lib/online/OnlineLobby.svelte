@@ -79,7 +79,7 @@
       </button>
       <div class="code-row">
         <div class="code-col">
-          <span class="kicker">{t('lobbyCode')}</span>
+          <span class="kicker">{t('lobbyCodeOnline')}</span>
           <span class="code">{roomCode}</span>
         </div>
         <div class="qr"><QrCode url={joinUrl} label={`${t('lobbyScan')}: ${joinUrl}`} /></div>

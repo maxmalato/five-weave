@@ -50,7 +50,7 @@
       <span class="howto"><HowToPlay mode="icon" /></span>
     </div>
     <div class="intro">
-      <h1>{t('joinTitle')}</h1>
+      <h1>{online ? t('joinTitleOnline') : t('joinTitle')}</h1>
       <span class="code">{roomCode}</span>
       <span class="sub">{t(online ? 'joinCodeHintOnline' : 'joinCodeHint')}</span>
     </div>
@@ -75,16 +75,24 @@
     {#if error !== null}
       <p class="refused" role="alert">{error}</p>
     {/if}
-    <div class="hint">{t('joinHandHint')}</div>
+    <div class="hint">{online ? t('joinHandHintOnline') : t('joinHandHint')}</div>
     <div class="spacer"></div>
     <span class="found">
       ✓ {joinedCount === 0
-        ? t('joinFoundFirst')
+        ? online
+          ? t('joinFoundFirstOnline')
+          : t('joinFoundFirst')
         : joinedCount === 1
-          ? t('joinFoundOne')
-          : t('joinFound', { n: joinedCount })}
+          ? online
+            ? t('joinFoundOneOnline')
+            : t('joinFoundOne')
+          : online
+            ? t('joinFoundOnline', { n: joinedCount })
+            : t('joinFound', { n: joinedCount })}
     </span>
-    <button type="submit" class="btn primary" disabled={!valid}>{t('joinButton')}</button>
+    <button type="submit" class="btn primary" disabled={!valid}>
+      {online ? t('joinButtonOnline') : t('joinButton')}
+    </button>
   </form>
 </main>
 

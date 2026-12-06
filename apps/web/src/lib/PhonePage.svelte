@@ -242,14 +242,18 @@
         </button>
       {/if}
       <button type="button" class="exit" onclick={() => (confirmLeave = true)}>
-        {inGame ? t('leaveGame') : t('leaveRoom')}
+        {inGame ? t('leaveGame') : online ? t('leaveRoomOnline') : t('leaveRoom')}
       </button>
     </footer>
     <ConfirmDialog
       bind:open={confirmLeave}
-      title={inGame ? t('leaveGameTitle') : t('leaveRoomTitle')}
-      text={inGame ? t('leaveGameText') : t('leaveRoomText')}
-      confirmLabel={inGame ? t('leaveGame') : t('leaveRoom')}
+      title={inGame
+        ? t('leaveGameTitle')
+        : online
+          ? t('leaveRoomTitleOnline')
+          : t('leaveRoomTitle')}
+      text={inGame ? t('leaveGameText') : online ? t('leaveRoomTextOnline') : t('leaveRoomText')}
+      confirmLabel={inGame ? t('leaveGame') : online ? t('leaveRoomOnline') : t('leaveRoom')}
       cancelLabel={t('cancel')}
       onConfirm={leave}
     />

@@ -324,7 +324,7 @@ test.describe('salas: mesa e celulares', () => {
       await expect(ana.getByText('código da sala')).toBeVisible({ timeout: 2_000 })
     }).toPass({ timeout: 75_000, intervals: [5_000] })
     await ana.getByLabel('SEU NOME').fill('Ana')
-    await ana.getByRole('button', { name: 'Entrar na mesa' }).click()
+    await ana.getByRole('button', { name: 'Entrar na sala' }).click()
     await expect(ana.getByRole('heading', { name: 'Convide os amigos' })).toBeVisible()
     await axe(ana, 'online: convite no celular')
     const code = new URLSearchParams(new URL(ana.url()).hash.split('?')[1]).get('mesa') ?? ''
@@ -339,7 +339,7 @@ test.describe('salas: mesa e celulares', () => {
     const bruno = await brunoCtx.newPage()
     await bruno.goto(`/#/entrar?mesa=${code}`)
     await bruno.getByLabel('SEU NOME').fill('Bruno')
-    await bruno.getByRole('button', { name: 'Entrar na mesa' }).click()
+    await bruno.getByRole('button', { name: 'Entrar na sala' }).click()
     await expect(bruno.getByRole('heading', { name: 'Convide os amigos' })).toBeVisible()
 
     await addBot(ana, 'Grafite')
