@@ -17,7 +17,7 @@ A **mesa** (TV, notebook ou tablet) mostra o tapete para todos. Os **celulares**
 | Jogadores | **3 a 12 assentos** (pessoa ou bot), com pelo menos 1 pessoa. Com menos de 3 pessoas, bots completam até 3. Seção 4. |
 | Formação | **Sempre 3 linhas** (Ameixa, Marfim e Grafite), cada uma com **1 a 4 assentos**. As linhas podem ter tamanhos diferentes (por exemplo, 2-2-1). Seção 4. |
 | Vez | **Por linha:** Ameixa → Marfim → Grafite → Ameixa…; dentro de cada linha, as pessoas se revezam. Cada linha joga 1 vez por rodada, seja qual for o tamanho dela. Seção 4. |
-| Escopo da v1 | **Mesa + celulares.** A tela grande (TV, notebook ou tablet) mostra o tapete e cada celular é a mão de uma pessoa. Online "cada um em casa" e partida solo contra bots ficam para depois (seção 10). |
+| Escopo da v1 | **Dois modos.** **Mesa + celulares:** a tela grande (TV, notebook ou tablet) mostra o tapete e cada celular é a mão de uma pessoa. **Online:** cada pessoa vê o tapete e a própria mão no próprio aparelho (incluído em 06/12/2026, seção 15). Partida solo contra bots fica para depois (seção 10). |
 | Tela da mesa | Só em tela grande: menor lado da tela física ≥ 600 px CSS. Tablet conta. Celular nunca, nem deitado. |
 | Informação escondida | Só o **conteúdo das mãos** e a **ordem do saco**. Todo o resto é público: tapete, botões, cesto (retalhos jogados e trocados), quantos retalhos cada pessoa tem e quantos restam no saco. O servidor só envia a cada celular a própria mão. |
 | Tapete | Um único tapete fixo na v1: 48 estampas × 2 casas + 4 Borlas nos cantos. **Disposição gerada e validada por simulação**, nunca copiada de outro jogo (seção 3.3). |
@@ -154,7 +154,7 @@ A Borla pode participar de várias costuras, também de linhas diferentes.
 
 ## 8. Modos de jogo
 
-Na v1 existe um modo: **mesa + celulares**.
+Na v1 existem dois modos, que convivem: **mesa + celulares** e **online** (cada um no próprio aparelho). As regras do jogo são as mesmas nos dois.
 
 - **Mesa:** a tela grande (TV, notebook ou tablet) cria a sala e mostra o código, o endereço curto e um QR. **A tela da mesa só é oferecida quando `Math.min(screen.width, screen.height) ≥ 600`** (tela física, não janela nem orientação). Em celular, a opção não existe, e abrir o endereço da mesa leva à tela de jogador com um aviso curto. É uma barreira de interface, não de segurança. A mesa não precisa de toque nem de teclado: tudo se controla pelos celulares.
 - **Aparelho do jogador:** a mão de cada pessoa fica no aparelho dela: celular, tablet ou notebook (a tela de jogador é a mesma). Cada pessoa entra pelo QR ou pelo código, escolhe o nome (até 10 caracteres; começa preenchido com um apelido sorteado, com "sortear outro") e vê a própria mão. Um mesmo aparelho não é mesa e jogador ao mesmo tempo.
@@ -169,6 +169,14 @@ Na v1 existe um modo: **mesa + celulares**.
 - **Mesa desconectada:** a partida continua e os celulares mostram "a mesa saiu do ar". Uma nova tela de mesa pode se reconectar com o token da mesa (guardado no aparelho dela). **(a testar)**
 - **Bots:** completam linhas (opcional) e substituem quem desconecta. Usam só a informação pública (a visão do próprio assento) e nunca as mãos dos outros nem a ordem do saco. O bot de partida usa a política "casual" por padrão. O bot "ideal" serve às simulações. **(a testar)**
 - **Nomes:** livres, de até 10 caracteres, com as proteções da seção 13. O campo começa com um apelido sorteado das listas (adjetivo + animal, em PT-BR e EN).
+
+### Modo online (cada um no próprio aparelho)
+
+- **Criar:** "Criar sala online" na tela inicial, em qualquer aparelho (celular, tablet, notebook ou TV). A sala nasce **sem mesa**; quem criou entra primeiro e é o **anfitrião**.
+- **Convite:** o lobby mostra o **link** da sala (com "Compartilhar" quando o aparelho oferece e "Copiar link"), o **código de 6 caracteres** e o **QR**. Durante a partida, o cabeçalho mostra só o código.
+- **Tela:** cada aparelho mostra o **tapete** (público) e a **mão da própria pessoa** (só dela). Em tela estreita, um embaixo do outro; em tela larga, lado a lado. As casas do retalho escolhido aparecem marcadas (1 e 2) **só no aparelho de quem escolheu**, antes de confirmar; os outros veem a jogada só depois da confirmação.
+- **Sons:** tocam em cada aparelho, ligados por padrão e com botão para desligar.
+- **O resto é igual ao modo mesa:** lobby, linhas, bots, desconexão, sair, encerrar, revanche, limites e proteções de nome. Não há botão "Voltar" de mesa (não há mesa); a sala se encerra quando não sobra nenhuma pessoa.
 
 ## 9. Metas de dificuldade e simulação
 
@@ -192,8 +200,7 @@ Se uma meta falhar, a calibração mexe **nos dados** (tapete, quantidade de Tes
 
 Só começam depois que a v1 estiver finalizada:
 
-- **Online "cada um em casa":** cada pessoa com tabuleiro e mão no mesmo aparelho (tabuleiro responsivo). A base de servidor é a mesma.
-- **Partida solo contra bots** (mesma tela única).
+- **Partida solo contra bots** (a mesma tela do modo online, sem convite).
 - **Mais tapetes** (outras disposições) e novos conjuntos de peças.
 - **Temporizador de turno opcional.** (Não haverá dica de jogada nem sugestão entre companheiros: seção 2.)
 
@@ -278,6 +285,7 @@ Só começam depois que a v1 estiver finalizada:
 
 Decisão nova entra no topo, com data e motivo.
 
+- **06/12/2026 — Modo online na v1.** (1) O modo **online** (tapete e mão no mesmo aparelho) entra na v1 e **convive** com o modo mesa + celulares; a decisão de 01/12/2026 que o deixava para depois foi revista. (2) **Convite por link + código**, com o QR também no lobby. (3) **Sons em cada aparelho** no modo online (no modo mesa, continuam só na mesa). (4) Quem cria a sala entra primeiro e é o anfitrião. (5) O servidor e o `kit` não mudam de regra: a sala online é a mesma sala, sem token de mesa; `POST /api/rooms` recebe o modo. Motivo: pedido e aprovação do dono do projeto depois das partidas reais com amigos e família.
 - **06/12/2026 — Endereço do jogo.** O Worker passa a se chamar `tramadecinco`: o jogo fica em `tramadecinco.codemalato.workers.dev` (antes, `five-weave....`). O nome de código do projeto, dos pacotes e do repositório continua `five-weave`. O Worker antigo é apagado no painel da Cloudflare depois da primeira publicação com o nome novo. Motivo: pedido do dono do projeto.
 - **03/12/2026 — Como jogar, sair, encerrar e voltar.** (1) **Como jogar:** um "?" com borda amarela nas telas do celular e o botão "Como jogar" nas telas grandes (tela inicial e mesa), com as regras em leitura fácil. (2) **Sair da partida (todos):** um bot assume na hora e para sempre; quem saiu não volta para aquela partida. No lobby, "Sair da mesa" libera o assento. Se não sobrar nenhuma pessoa na partida, a sala é encerrada automaticamente. (3) **Encerrar a partida (só o anfitrião):** a partida acaba sem vencedor e todos voltam ao lobby da mesma sala. (4) **Voltar (mesa, no lobby):** fecha a sala para todos; os celulares veem "Esta mesa foi encerrada". As três ações pedem confirmação. Motivo: pedido e decisões do dono do projeto.
 - **02/12/2026 — Publicação (Etapa 7).** (1) Publicação pela **GitHub Actions**, a cada mudança na `main`, depois que todos os testes passam; releases continuam manuais, como marcos (decisão do dono do projeto). (2) Endereço no **subdomínio `workers.dev`** da conta, com HTTPS. (3) Segredos `CLOUDFLARE_API_TOKEN` (token só com Workers Scripts: Editar e Account Settings: Ler) e `CLOUDFLARE_ACCOUNT_ID` nos segredos do GitHub Actions; sem eles, a publicação é pulada. (4) **Cabeçalhos de segurança** no site (CSP só com o próprio endereço, sem abrir dentro de outro site, sem câmera, microfone ou localização). Passo a passo em `docs/deploy.md`.

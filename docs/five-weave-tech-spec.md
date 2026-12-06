@@ -8,7 +8,7 @@ Valores marcados **(inicial)** e regras marcadas **(a testar)** no documento de 
 
 Objetivos: jogo de alinhar botões para 3 a 12 assentos (pessoas ou bots), sempre em 3 linhas de 1 a 4 assentos,, no modo **mesa + celulares**: uma tela grande (TV, notebook ou tablet) mostra o tapete e cada celular é a mão de uma pessoa. PWA para celular, tablet, desktop e navegador de Smart TV. Um tapete fixo (disposição gerada e validada), 12 símbolos × 4 cores, retalhos, Agulha e Tesoura, costuras, bots (ideal, casual, aleatório) e simulação em lote.
 
-Fora de escopo da v1: contas, ranking, chat, texto livre além do nome do jogador (até 10 caracteres), dicas ou sugestões de jogada, online "cada um em casa" (tabuleiro e mão no mesmo aparelho), partida solo contra bots, vários tapetes, temporizador de turno, compras e anúncios (seções 12 e 13).
+Fora de escopo da v1: contas, ranking, chat, texto livre além do nome do jogador (até 10 caracteres), dicas ou sugestões de jogada, partida solo contra bots, vários tapetes, temporizador de turno, compras e anúncios (seções 12 e 13).
 
 ## 2. Stack proposta
 
@@ -248,7 +248,7 @@ Textos (PT-BR e EN, i18n desde o início) e listas de apelidos ficam em `package
 
 - **`packages/kit`:** a sala é um conjunto de funções puras sobre um registro serializável (`createRoom`, `joinRoom`, `reconnect`, `disconnect`, `leave`, `setName`, `renameSeat`, `setTeam`, `addBot`, `removeSeat`, `startGame`, `act`, `tick`, `rematch`, `backToLobby`), sem rede, relógio nem aleatoriedade própria: o servidor passa `now`, as sementes e os nomes sorteados. Vem do kit do `village-flood`, com uma diferença: a `GameDefinition` tem `viewFor(state, assento | 'table')`, e o kit só entrega visões (`gameViewFor`). O bot recebe `viewFor` do próprio assento, nunca o estado. `roomView` traz o lobby (nomes, linhas, presença, anfitrião, `startProblem`), sem tokens.
 - **`packages/protocol`:** tipos do jogo sobre o envelope do kit (`FiveWeaveServerMessage`, `FiveWeaveRoomView`, `GameView`), `parseAction` (Zod) e `parseTeam`.
-- **`apps/server`:** o Worker responde em `/api/*` e serve o site (`apps/web/dist`) no resto. Rotas: `GET /api/health`, `POST /api/rooms` (a mesa cria a sala e recebe o token dela), `GET /api/rooms/CÓDIGO` (resumo sem nomes) e `GET /api/rooms/CÓDIGO/ws` (WebSocket). Um Durable Object por sala (`Room`, SQLite, WebSocket com hibernação, alarme para bots, prazo de 20 s e expiração de 12 h). A definição do jogo (`definition.ts`) junta motor, dados do `content` e bots (política casual). A semente e o PRNG dos bots vêm de `crypto.getRandomValues` e ficam só no registro da sala.
+- **`apps/server`:** o Worker responde em `/api/*` e serve o site (`apps/web/dist`) no resto. Rotas: `GET /api/health`, `POST /api/rooms` (corpo `{ "mode": "table" | "online" }`; sem corpo, `table`. No modo mesa, a mesa recebe o token dela; no modo online, `tableToken` é `null` e quem entra primeiro é o anfitrião), `GET /api/rooms/CÓDIGO` (resumo sem nomes, com o `mode` da sala) e `GET /api/rooms/CÓDIGO/ws` (WebSocket). Um Durable Object por sala (`Room`, SQLite, WebSocket com hibernação, alarme para bots, prazo de 20 s e expiração de 12 h). A definição do jogo (`definition.ts`) junta motor, dados do `content` e bots (política casual). A semente e o PRNG dos bots vêm de `crypto.getRandomValues` e ficam só no registro da sala.
 - **Mensagens do cliente:** `hello` (com token: volta; com nome: entra), `set-name`, `set-team`, `add-bot`, `remove-seat`, `rename-seat`, `start`, `action`, `rematch` (com ou sem troca de linhas), `back-to-lobby`, `end-game` (só o anfitrião: encerra a partida em andamento e volta todos ao lobby), `close-room` (só a mesa: fecha a sala para todos), `resync`, `leave` (sair de vez: no lobby libera o assento; na partida, um bot assume na hora e o token deixa de valer; sem nenhuma pessoa, a sala acaba). A mesa só envia `hello`, `resync`, `rematch`, `back-to-lobby` e `close-room`.
 - **Mensagens do servidor:** `welcome` (assento e token, só para quem entrou), `state` (sala + visão da partida de quem recebe), `update` (o mesmo + eventos públicos + quem jogou), `notice` (`player-away`, `bot-took-over`, `player-returned`, `table-away`, `table-back`) `closed` (a sala acabou: `table-closed` ou `everyone-left`; o servidor fecha as conexões e apaga o registro) e `error` (código e detalhe, sem dados de jogo). Avisos (`notice`) também incluem `game-ended`.
 - **Limites:** 40 mensagens por 10 s por conexão; mensagem de até 4 KB; por endereço (Rate Limiting da Cloudflare): 10 salas criadas e 120 consultas ou entradas por minuto. O endereço só serve de chave do limite.
@@ -350,7 +350,7 @@ A Borla (canto) é um desenho de borla em mostarda sobre o ladrilho. Os mockups 
 
 ### 10.4 Como foi implementado (Etapa 6)
 
-- **Sons (só na mesa):** sintetizados com Web Audio (`apps/web/src/lib/sound/`), sem arquivos nem dependência: começo, botão posto, corte, costura (5 notas subindo), vitória e empate. `soundsFor(events)` escolhe os sons pelos eventos públicos; o navegador só libera o áudio depois de um gesto. Botão "Som ligado/desligado" na mesa, lembrado no aparelho. Nenhuma informação só por som.
+- **Sons (na mesa; no modo online, em cada aparelho):** sintetizados com Web Audio (`apps/web/src/lib/sound/`), sem arquivos nem dependência: começo, botão posto, corte, costura (5 notas subindo), vitória e empate. `soundsFor(events)` escolhe os sons pelos eventos públicos; o navegador só libera o áudio depois de um gesto. Botão "Som ligado/desligado" na mesa, lembrado no aparelho. Nenhuma informação só por som.
 - **Animações:** só de opacidade e do tracejado do fio (botão aparecendo, contorno da última jogada, fio da costura correndo, avisos), instantâneas com `prefers-reduced-motion` (regra global no `app.css`).
 - **Acessibilidade:** o título de cada tela nova do celular recebe o foco; E2E de alvos de 44 px, jogo só com teclado e reduzir movimento. Checklist em `docs/accessibility-checklist.md`.
 - **Desempenho:** mesa e celular carregados sob demanda (o celular baixa cerca de 61 KB comprimidos); orçamento de tamanho no build (`scripts/check-bundle-size.mjs`). Medidas em `docs/performance.md`.
@@ -379,7 +379,7 @@ A Borla (canto) é um desenho de borla em mostarda sobre o ladrilho. Os mockups 
 
 ## 12. Pontos de extensão (depois da v1)
 
-- **Online "cada um em casa" e solo contra bots:** nova tela única (tabuleiro + mão) sobre o mesmo motor e a mesma base de servidor.
+- **Solo contra bots:** a tela do modo online (tapete + mão), sem convite, sobre o mesmo motor e a mesma base de servidor.
 - **Vários tapetes:** novos `RugLayout` gerados e validados, escolhidos no lobby.
 - **Temporizador opcional:** só se a prática mostrar necessidade. (Dicas e sugestões de jogada não entram: decisão do dono do projeto.)
 - **Novos conjuntos de peças** (outro tema visual) sem mudar o motor.

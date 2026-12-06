@@ -22,7 +22,7 @@ Todo valor marcado **(inicial)** e toda regra marcada **(a testar)** nos documen
 - Nenhum desses valores fica fixo no código. Contagem de retalhos, tamanhos de mão, formações e metas ficam em dados validados por schema (spec, seção 7).
 - Antes de mudar um valor, rode a simulação e registre o resultado. Mudança de valor é mudança em dados, não em código.
 - Se um documento estiver ambíguo ou duas regras se contradisserem, **não invente**: pergunte ao dono do projeto ou registre em "Pontos em aberto" (regras, seção 11).
-- **Fora da v1:** online "cada um em casa", partida solo contra bots, vários tapetes, temporizador de turno. Não escreva esse código nem reserve campos no estado.
+- **Fora da v1:** partida solo contra bots, vários tapetes, temporizador de turno. (O modo online, cada um no próprio aparelho, entrou na v1 em 06/12/2026.) Não escreva esse código nem reserve campos no estado.
 - **Sem dicas e sem chat:** o app não tem sugestão, dica de jogada nem chat; os bots não dão dica. Mesmo não verificável, "não dar dicas à própria linha" é regra do jogo.
 - **Sala:** código sempre com **6 caracteres** e, no modo mesa, o lobby da mesa **sempre** mostra um QR que abre a sala com o código. Durante a partida, a mesa mostra só o código de 6 caracteres, no cabeçalho. Não há senha separada.
 
@@ -96,9 +96,11 @@ O `scripts/check-tv-css.mjs` (no `pnpm lint` e no build do app web) falha se a m
 
 PWA (Etapa 5): `vite-plugin-pwa` no `apps/web/vite.config.ts` (manifesto com o `appName`, ícones em `apps/web/public/`, copiados de `docs/brand/`; a API nunca vem do cache). Teste em aparelhos reais: `pnpm serve:lan` (build + Worker na rede local, porta 8787) e o roteiro `docs/device-test.md`. Cores: `node scripts/color-report.mjs` e `docs/color-report.md`.
 
+Modo online (Etapa 7, 06/12/2026): "Criar sala online" (`#/online`) cria a sala sem mesa (`POST /api/rooms` com `{ mode: 'online' }`) e leva à tela de entrar; quem entra primeiro é o anfitrião. Telas em `apps/web/src/lib/online/` (`OnlineLobby` com convite por link, código e QR; `OnlineGame` com tapete e mão; `OnlineHeader`). Elas reaproveitam as telas do celular dentro do contexto `setEmbedded()` (`embed.ts`): sem o cabeçalho do celular e com textos que falam do tapete em vez da mesa. As casas do retalho escolhido aparecem marcadas (1 e 2) só no próprio aparelho (`onPreview` do `PhoneGame`). Sons em cada aparelho. Sandbox: `mode=online&only=s1`.
+
 Publicação (Etapa 7): o job `deploy` da CI publica na Cloudflare (`wrangler deploy`, endereço `workers.dev`) a cada envio à `main`, depois de todos os testes; usa os segredos `CLOUDFLARE_API_TOKEN` e `CLOUDFLARE_ACCOUNT_ID` do GitHub Actions e é pulado sem eles. Branches `develop/*` nunca publicam. Cabeçalhos de segurança (CSP etc.) em `apps/web/public/_headers`; um E2E confere. Passo a passo em `docs/deploy.md`.
 
-Acabamento (Etapa 6): sons sintetizados só na mesa (`apps/web/src/lib/sound/`, Web Audio, sem arquivos; nenhuma informação só por som); animações só de opacidade ou tracejado, desligadas por `prefers-reduced-motion`; mesa e celular carregados sob demanda no `App.svelte`; `scripts/check-bundle-size.mjs` (no build do app web) limita o JavaScript comprimido. Checklists em `docs/accessibility-checklist.md` e `docs/performance.md`. Nos componentes Svelte, use seletores só de classe: seletor de elemento dentro de outro gera `:where()`. A interface (`apps/web/src`, fora de `src/sandbox/`) não pode importar funções de regra do motor nem os bots (ESLint).
+Acabamento (Etapa 6): sons sintetizados na mesa e, no modo online, em cada aparelho (`apps/web/src/lib/sound/`, Web Audio, sem arquivos; nenhuma informação só por som); animações só de opacidade ou tracejado, desligadas por `prefers-reduced-motion`; mesa e celular carregados sob demanda no `App.svelte`; `scripts/check-bundle-size.mjs` (no build do app web) limita o JavaScript comprimido. Checklists em `docs/accessibility-checklist.md` e `docs/performance.md`. Nos componentes Svelte, use seletores só de classe: seletor de elemento dentro de outro gera `:where()`. A interface (`apps/web/src`, fora de `src/sandbox/`) não pode importar funções de regra do motor nem os bots (ESLint).
 
 ## Regras de trabalho
 

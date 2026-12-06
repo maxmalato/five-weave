@@ -2,11 +2,11 @@
 
 [Versão em português](README.md)
 
-A browser game about lining up 5 buttons, for 3 to 12 players (people or bots) in 3 teams, 20 to 40 minutes, for all ages (8+). The big screen (TV, laptop or tablet) is the **rug**, and each phone is a person's **hand**: the patches only show up there. Whoever connects 5 buttons in a row makes a **seam**. The first team to make 1 seam wins.
+A browser game about lining up 5 buttons, for 3 to 12 players (people or bots) in 3 teams, 20 to 40 minutes, for all ages (8+). There are two ways to play: **table + phones** (the big screen is the **rug**, and each phone is a person's **hand**) or **online** (each person sees the rug and their own hand on their own device, wherever they are). Each person's patches only show up on their own device. Whoever connects 5 buttons in a row makes a **seam**. The first team to make 1 seam wins.
 
 Runs on phones, tablets, desktops and Smart TVs with a browser, and can be installed as an app (PWA).
 
-**Play:** [tramadecinco.codemalato.workers.dev](https://tramadecinco.codemalato.workers.dev). Open it on the TV (or laptop or tablet) and choose "Open a table on this screen"; phones join with the QR code. In the game, the "?" (phone) and the "How to play" button (big screen) explain the rules.
+**Play:** [tramadecinco.codemalato.workers.dev](https://tramadecinco.codemalato.workers.dev). On the TV (or laptop or tablet), choose "Open a table on this screen" and phones join with the QR code. To play each on your own device, choose "Create an online room" and send the link to your friends. In the game, the "?" (phone) and the "How to play" button (big screen) explain the rules.
 
 ## How to play
 
@@ -21,6 +21,8 @@ Runs on phones, tablets, desktops and Smart TVs with a browser, and can be insta
    - The 4 corners (**Tassels**) count for every team.
 6. **Winning:** 5 of your team's buttons in a row (horizontal, vertical or diagonal) make a seam, and the team wins. If nobody has a move left, it is a draw.
 
+**Online mode:** tap "Create an online room" on any device and pick your name (whoever creates the room is the host). Send the link to your friends (or share the 6-character code, or show the QR code). Everyone sees the rug and their own hand on the same screen; the rest of the game is the same. When you pick a patch, its cells are marked 1 and 2 only on your screen.
+
 Full rules in [docs/five-weave-rules.md](docs/five-weave-rules.md) (in Portuguese).
 
 ## Features
@@ -29,14 +31,14 @@ Full rules in [docs/five-weave-rules.md](docs/five-weave-rules.md) (in Portugues
 - **Dropping out does not stop the game:** a bot plays instead, and the person comes back at the start of their own turn. If the table drops, the game goes on.
 - **Accessible:** nothing depends on color alone (buttons with shapes and holes, stamps with symbols), large touch targets, visible focus, the whole game playable with a keyboard, screen reader labels and support for "reduce motion".
 - **On the TV:** text readable from 3 m away and compatible with old Smart TV browsers.
-- **Sounds:** original, synthesized by the app itself, only on the table, with a button to turn them off.
+- **Sounds:** original, synthesized by the app itself, with a button to turn them off: on the table (table mode) or on each device (online mode).
 - **How to play** always at hand: a "?" on the phone and a "How to play" button on the big screen.
 - **Leaving and ending:** anyone can leave (a bot plays instead), the host can end the game and the table can close the room.
 - **Languages:** Portuguese and English.
 
 ## Status
 
-Stage 7 (Real games and publishing), in progress. The game is published on Cloudflare and updates itself on every change to `main`. Latest version: [v0.9.1](https://github.com/maxmalato/five-weave/releases/tag/v0.9.1) (first publication, How to play, leaving, ending and going back).
+Stage 7 (Real games and publishing), in progress. The game is published on Cloudflare and updates itself on every change to `main`. Latest version: [v0.9.1](https://github.com/maxmalato/five-weave/releases/tag/v0.9.1) (first publication, How to play, leaving, ending and going back). Since then: a new address and the online mode.
 
 Still needed for v1.0: real games with family and friends in different team setups (length and balance), tuning the casual bot, the test on real devices ([checklist](docs/device-test.md), in Portuguese) and the legal review (Brazilian data protection and child safety laws). See the [roadmap](docs/ROADMAP.md) (in Portuguese).
 

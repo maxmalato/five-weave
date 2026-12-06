@@ -2,11 +2,11 @@
 
 [English version](README.en.md)
 
-Jogo de alinhar 5 botões para o navegador, para 3 a 12 jogadores (pessoas ou bots) em 3 linhas, de 20 a 40 minutos, para todas as idades (8+). A tela grande (TV, notebook ou tablet) é o **tapete**, e cada celular é a **mão** de uma pessoa: os retalhos aparecem só ali. Quem liga 5 botões em fila faz uma **costura**. Vence a primeira linha que fizer 1 costura.
+Jogo de alinhar 5 botões para o navegador, para 3 a 12 jogadores (pessoas ou bots) em 3 linhas, de 20 a 40 minutos, para todas as idades (8+). Dá para jogar de dois jeitos: **mesa + celulares** (a tela grande é o **tapete**, e cada celular é a **mão** de uma pessoa) ou **online** (cada pessoa vê o tapete e a própria mão no próprio aparelho, de onde estiver). Os retalhos de cada pessoa aparecem só no aparelho dela. Quem liga 5 botões em fila faz uma **costura**. Vence a primeira linha que fizer 1 costura.
 
 Roda em celular, tablet, desktop e Smart TV com navegador, e pode ser instalado como app (PWA).
 
-**Jogar:** [tramadecinco.codemalato.workers.dev](https://tramadecinco.codemalato.workers.dev). Abra na TV (ou notebook ou tablet) e escolha "Criar mesa nesta tela"; os celulares entram pelo QR. Dentro do jogo, o "?" (celular) e o botão "Como jogar" (tela grande) explicam as regras.
+**Jogar:** [tramadecinco.codemalato.workers.dev](https://tramadecinco.codemalato.workers.dev). Na TV (ou notebook ou tablet), escolha "Criar mesa nesta tela" e os celulares entram pelo QR. Para jogar cada um no seu aparelho, escolha "Criar sala online" e mande o link aos amigos. Dentro do jogo, o "?" (celular) e o botão "Como jogar" (tela grande) explicam as regras.
 
 ## Como se joga
 
@@ -21,6 +21,8 @@ Roda em celular, tablet, desktop e Smart TV com navegador, e pode ser instalado 
    - Os 4 cantos (**Borlas**) valem para todas as linhas.
 6. **Vencer:** 5 botões da sua linha em fila (horizontal, vertical ou diagonal) fazem uma costura, e a linha vence. Se ninguém tiver mais jogada, é empate.
 
+**Modo online:** toque em "Criar sala online" em qualquer aparelho e escolha seu nome (quem cria é o anfitrião). Mande o link aos amigos (ou passe o código de 6 caracteres, ou mostre o QR). Cada um vê o tapete e a própria mão na mesma tela; o resto do jogo é igual. Ao escolher um retalho, as casas dele aparecem marcadas com 1 e 2 só na sua tela.
+
 Regras completas em [docs/five-weave-rules.md](docs/five-weave-rules.md).
 
 ## Recursos
@@ -29,14 +31,14 @@ Regras completas em [docs/five-weave-rules.md](docs/five-weave-rules.md).
 - **Quem cai não trava o jogo:** um bot joga no lugar e a pessoa volta no início da própria vez. Se a mesa cair, a partida continua.
 - **Acessível:** nada depende só de cor (botões com formato e furinhos, estampas com símbolo), alvos de toque grandes, foco visível, jogo inteiro por teclado, rótulos para leitor de tela e respeito ao "reduzir movimento".
 - **Na TV:** texto legível a 3 m e compatível com navegadores de Smart TV antigos.
-- **Sons** originais, sintetizados no próprio app, só na mesa e com botão para desligar.
+- **Sons** originais, sintetizados no próprio app, com botão para desligar: na mesa (modo mesa) ou em cada aparelho (modo online).
 - **Como jogar** sempre à mão: um "?" no celular e o botão "Como jogar" na tela grande.
 - **Sair e encerrar:** qualquer pessoa pode sair (um bot joga no lugar), o anfitrião pode encerrar a partida e a mesa pode fechar a sala.
 - **Idiomas:** português e inglês.
 
 ## Situação
 
-Etapa 7 (Partidas reais e publicação), em andamento. O jogo está publicado na Cloudflare e é atualizado sozinho a cada mudança na `main`. Última versão: [v0.9.1](https://github.com/maxmalato/five-weave/releases/tag/v0.9.1) (primeira publicação, Como jogar, sair, encerrar e voltar).
+Etapa 7 (Partidas reais e publicação), em andamento. O jogo está publicado na Cloudflare e é atualizado sozinho a cada mudança na `main`. Última versão: [v0.9.1](https://github.com/maxmalato/five-weave/releases/tag/v0.9.1) (primeira publicação, Como jogar, sair, encerrar e voltar). Desde então: novo endereço e o modo online.
 
 Falta para a v1.0: partidas reais com família e amigos em formações diferentes (duração e equilíbrio), ajuste do bot casual, o teste em aparelhos reais ([roteiro](docs/device-test.md)) e a revisão jurídica (LGPD e ECA Digital). Veja o [roadmap](docs/ROADMAP.md).
 

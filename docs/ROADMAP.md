@@ -107,12 +107,13 @@ Deixa o projeto pronto para receber código.
 - Partidas com pessoas (família e amigos) em cada formação. Ajuste do bot casual e dos valores **nos dados**.
 - Revisão jurídica (LGPD, ECA Digital) e consulta ao INPI pelo dono do projeto.
 - Publicação na Cloudflare e tag `v1.0`.
+- **Modo online** (cada um no próprio aparelho, tapete e mão na mesma tela), pedido pelo dono do projeto depois das partidas reais (06/12/2026): servidor com sala sem mesa, telas de convite e de partida, sons em cada aparelho, E2E e axe-core.
 
 **Pronto quando:** partidas reais dentro das metas de duração e equilíbrio, e nenhum ponto "a testar" sem decisão registrada.
 
 ## Depois da v1
 
-Só começam depois que a v1 estiver finalizada: online "cada um em casa" e partida solo contra bots (tela única com tabuleiro e mão), mais tapetes, temporizador de turno opcional, novos conjuntos de peças.
+Só começam depois que a v1 estiver finalizada: partida solo contra bots (a tela do modo online, sem convite), mais tapetes, temporizador de turno opcional, novos conjuntos de peças. (O modo online entrou na v1 em 06/12/2026.)
 
 ## Prompt sugerido para a primeira sessão
 
