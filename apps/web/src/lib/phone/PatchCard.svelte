@@ -60,7 +60,7 @@
     aria-pressed={selected}
     onclick={() => onSelect?.()}
   >
-    <span class="art">{@render glyph(62)}</span>
+    <span class="art" class:faded={patch.dead}>{@render glyph(62)}</span>
     <span class="title">{title}</span>
     <span class="card-sub">{sub}</span>
   </button>
@@ -85,15 +85,20 @@
     background: #4a3d2c;
   }
 
+  /* sem casa livre: só o desenho fica apagado; o texto mantém o contraste (4,5:1) */
   .card.dead {
-    opacity: 0.55;
+    background: #24313b;
+  }
+
+  /* classe própria: seletor descendente vira :where() no CSS do Svelte */
+  .art.faded {
+    opacity: 0.45;
   }
 
   .card.selected {
     border: 3px solid #e8b04a;
     outline: 3px solid #e8b04a;
     outline-offset: 3px;
-    opacity: 1;
   }
 
   .art {
