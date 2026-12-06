@@ -3,7 +3,9 @@
   // sala, com SQLite e WebSocket). Sem segredos aqui: credenciais só no painel da Cloudflare,
   // no `wrangler secret` ou nos segredos do GitHub Actions. Nenhum ID de conta.
   "$schema": "../../node_modules/wrangler/config-schema.json",
-  "name": "five-weave",
+  // Nome do Worker: dá o endereço público tramadecinco.SUBDOMÍNIO.workers.dev (decisão do dono
+  // do projeto, 06/12/2026). O nome de código do projeto continua `five-weave`.
+  "name": "tramadecinco",
   "main": "src/index.ts",
   "compatibility_date": "2026-11-24",
   // Sem telemetria do Wrangler (privacidade)

@@ -6,7 +6,7 @@ A browser game about lining up 5 buttons, for 3 to 12 players (people or bots) i
 
 Runs on phones, tablets, desktops and Smart TVs with a browser, and can be installed as an app (PWA).
 
-**Play:** [five-weave.codemalato.workers.dev](https://five-weave.codemalato.workers.dev). Open it on the TV (or laptop or tablet) and choose "Open a table on this screen"; phones join with the QR code. In the game, the "?" (phone) and the "How to play" button (big screen) explain the rules.
+**Play:** [tramadecinco.codemalato.workers.dev](https://tramadecinco.codemalato.workers.dev). Open it on the TV (or laptop or tablet) and choose "Open a table on this screen"; phones join with the QR code. In the game, the "?" (phone) and the "How to play" button (big screen) explain the rules.
 
 ## How to play
 

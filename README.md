@@ -6,7 +6,7 @@ Jogo de alinhar 5 botões para o navegador, para 3 a 12 jogadores (pessoas ou bo
 
 Roda em celular, tablet, desktop e Smart TV com navegador, e pode ser instalado como app (PWA).
 
-**Jogar:** [five-weave.codemalato.workers.dev](https://five-weave.codemalato.workers.dev). Abra na TV (ou notebook ou tablet) e escolha "Criar mesa nesta tela"; os celulares entram pelo QR. Dentro do jogo, o "?" (celular) e o botão "Como jogar" (tela grande) explicam as regras.
+**Jogar:** [tramadecinco.codemalato.workers.dev](https://tramadecinco.codemalato.workers.dev). Abra na TV (ou notebook ou tablet) e escolha "Criar mesa nesta tela"; os celulares entram pelo QR. Dentro do jogo, o "?" (celular) e o botão "Como jogar" (tela grande) explicam as regras.
 
 ## Como se joga
 

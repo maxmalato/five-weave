@@ -2,7 +2,7 @@
 
 O jogo (site + salas) é **um único Worker** da Cloudflare, com um Durable Object por sala. A GitHub Actions publica sozinha **a cada mudança na `main`**, depois que todos os testes passam (job "Publicar na Cloudflare" no `.github/workflows/ci.yml`). Branches `develop/*` e pull requests nunca publicam. As releases continuam sendo criadas à mão, como marcos.
 
-Endereço: `https://five-weave.SEU-SUBDOMINIO.workers.dev` (subdomínio `workers.dev` da conta, com HTTPS).
+Endereço: `https://tramadecinco.SEU-SUBDOMINIO.workers.dev` (subdomínio `workers.dev` da conta, com HTTPS). A primeira parte é o nome do Worker (`name` em `apps/server/wrangler.jsonc`); o nome de código do projeto continua `five-weave`.
 
 ## 1. Preparar a conta (uma vez, no painel da Cloudflare)
 
@@ -41,15 +41,19 @@ Sem os dois segredos, o job de publicação é pulado com um aviso, e a CI conti
 
 1. Faça o merge na `main` (ou peça o merge).
 2. Na aba **Actions**, a execução "CI" da `main` roda os testes e, no fim, **Publicar na Cloudflare**. Antes de publicar, o passo "Confere a conexão com a Cloudflare" (`scripts/check-cloudflare.sh`) testa o token, o acesso aos Workers da conta e o subdomínio `workers.dev`, imprimindo só "ok" ou o que falta (o repositório e os logs são públicos).
-3. O log do passo `wrangler deploy` mostra o endereço `https://five-weave....workers.dev`. Em seguida, o passo "Confere o jogo publicado" (`scripts/check-live.sh`, sem segredos e sem criar salas) testa a API, a tela inicial, o endereço curto `/entrar`, o manifesto do PWA e os cabeçalhos de segurança; se algo falhar, a execução fica vermelha.
+3. O log do passo `wrangler deploy` mostra o endereço `https://tramadecinco....workers.dev`. Em seguida, o passo "Confere o jogo publicado" (`scripts/check-live.sh`, sem segredos e sem criar salas) testa a API, a tela inicial, o endereço curto `/entrar`, o manifesto do PWA e os cabeçalhos de segurança; se algo falhar, a execução fica vermelha.
 4. Abra o endereço numa TV, notebook ou tablet → "Criar mesa nesta tela" → os celulares entram pelo QR.
 
 Primeira publicação: o Worker, o Durable Object das salas (com SQLite) e os limites de tentativas são criados juntos.
 
 ## 4. Voltar atrás
 
-- **Painel:** Workers e Pages → `five-weave` → **Deployments** → escolha a versão anterior → **Rollback**.
+- **Painel:** Workers e Pages → `tramadecinco` → **Deployments** → escolha a versão anterior → **Rollback**.
 - **Código:** reverter o commit na `main` (a CI publica a versão revertida).
+
+## Trocar o nome do Worker (o endereço)
+
+Mudar o `name` no `wrangler.jsonc` cria, na próxima publicação, um **Worker novo** com o novo endereço (e salas novas). O Worker antigo continua no ar, com a versão antiga, até ser apagado no painel: Workers e Pages → Worker antigo → **Configurações** → **Excluir**. As salas abertas no endereço antigo se perdem (elas expiram em 12 h de qualquer forma). Histórico: o Worker se chamava `five-weave` até 06/12/2026.
 
 ## 5. O que fica ligado e desligado
 
