@@ -6,7 +6,7 @@
  * o endereço só serve de chave do limite, nunca é gravado nem registrado.
  */
 import { newRoomCode, normalizeRoomCode } from '@five-weave/kit'
-import { PROTOCOL_VERSION, type CreateRoomResponse } from '@five-weave/protocol'
+import { PROTOCOL_VERSION, parseRoomMode, type CreateRoomResponse } from '@five-weave/protocol'
 import { hashToken, newToken, randomByte } from './random.ts'
 
 export { Room } from './room.ts'
@@ -32,18 +32,21 @@ export default {
       return json({ ok: true, protocol: PROTOCOL_VERSION })
     }
 
-    // Criar sala: POST /api/rooms. Quem cria é a mesa: recebe o token dela (só ela conhece).
+    // Criar sala: POST /api/rooms { mode }. No modo mesa, quem cria é a mesa e recebe o token
+    // dela (só ela conhece). No modo online, quem cria entra em seguida como primeira pessoa.
     if (path === '/api/rooms') {
       if (request.method !== 'POST') return json({ error: 'methodNotAllowed' }, 405)
       if (!(await allowed(env.CREATE_LIMITER, request)))
         return json({ error: 'tooManyRequests' }, 429)
-      const tableToken = newToken()
-      const tableHash = await hashToken(tableToken)
+      const body = (await request.json().catch(() => null)) as { mode?: unknown } | null
+      const mode = parseRoomMode(body?.mode)
+      const tableToken = mode === 'table' ? newToken() : null
+      const tableHash = tableToken === null ? null : await hashToken(tableToken)
       for (let attempt = 0; attempt < 5; attempt++) {
         const code = newRoomCode(randomByte)
         const stub = env.ROOMS.get(env.ROOMS.idFromName(code))
         if (await stub.init(code, tableHash)) {
-          return json({ code, tableToken } satisfies CreateRoomResponse, 201)
+          return json({ code, mode, tableToken } satisfies CreateRoomResponse, 201)
         }
       }
       return json({ error: 'tryAgain' }, 503)

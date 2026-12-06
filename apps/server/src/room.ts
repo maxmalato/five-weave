@@ -94,8 +94,8 @@ export class Room extends DurableObject<Env> {
 
   // ---------- chamadas do Worker (RPC) ----------
 
-  /** Cria a sala com o hash do token da mesa; false se o código já está em uso. */
-  async init(code: string, tableTokenHash: string): Promise<boolean> {
+  /** Cria a sala (com o hash do token da mesa, ou null no modo online); false se o código já existe. */
+  async init(code: string, tableTokenHash: string | null): Promise<boolean> {
     if (this.record !== null) return false
     this.record = createRoom(code, Date.now(), tableTokenHash)
     await this.persist()
@@ -110,6 +110,7 @@ export class Room extends DurableObject<Env> {
       status: this.record.status,
       seats: this.record.seats.length,
       maxSeats: def.maxSeats,
+      mode: this.record.table === null ? 'online' : 'table',
     }
   }
 

@@ -26,11 +26,23 @@ export type FiveWeaveRoomView = RoomView<TeamId>
 export type FiveWeaveServerMessage = ServerMessage<GameView, GameEvent, TeamId>
 export type { ClientMessage, Notice }
 
-/** POST /api/rooms: a mesa cria a sala e recebe o token dela (só ela conhece). */
+/**
+ * Dois modos de sala:
+ * - `table`: a tela grande é a mesa (o tapete) e os celulares são as mãos;
+ * - `online`: cada pessoa joga no próprio aparelho, que mostra o tapete e a própria mão.
+ */
+export type RoomMode = 'table' | 'online'
+
+/** POST /api/rooms { mode }: no modo mesa, a mesa recebe o token dela (só ela conhece). */
 export interface CreateRoomResponse {
   readonly code: string
-  readonly tableToken: string
+  readonly mode: RoomMode
+  /** Só no modo mesa; no online, quem cria entra como a primeira pessoa (anfitriã). */
+  readonly tableToken: string | null
 }
+
+/** Modo pedido ao criar a sala; o que não for "online" vira mesa (o padrão de antes). */
+export const parseRoomMode = (raw: unknown): RoomMode => (raw === 'online' ? 'online' : 'table')
 
 /** GET /api/rooms/CÓDIGO: resumo para a tela "Entrar" (sem nomes nem partida). */
 export interface RoomInfo {
@@ -38,6 +50,7 @@ export interface RoomInfo {
   readonly status: 'lobby' | 'playing' | 'over'
   readonly seats: number
   readonly maxSeats: number
+  readonly mode: RoomMode
 }
 
 const patchId = z.int().check(z.minimum(0), z.maximum(999))

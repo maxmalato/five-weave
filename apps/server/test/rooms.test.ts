@@ -86,9 +86,15 @@ describe('rotas', () => {
   it('cria a sala com código de 6 caracteres e um token só para a mesa', async () => {
     const { code, tableToken } = await createRoom()
     expect(code).toMatch(/^[ABCDEFGHJKMNPQRSTUVWXYZ23456789]{6}$/)
-    expect(tableToken.length).toBeGreaterThanOrEqual(40)
+    expect(tableToken?.length ?? 0).toBeGreaterThanOrEqual(40)
     const info = await api(`/api/rooms/${code.toLowerCase()}`)
-    expect(await info.json()).toEqual({ code, status: 'lobby', seats: 0, maxSeats: 12 })
+    expect(await info.json()).toEqual({
+      code,
+      status: 'lobby',
+      seats: 0,
+      maxSeats: 12,
+      mode: 'table',
+    })
   })
 
   /**
@@ -385,5 +391,39 @@ describe('sair, encerrar e fechar', () => {
     table.send({ type: 'close-room' })
     expect((await ana.waitFor(isType('closed'))).reason).toBe('table-closed')
     expect((await api(`/api/rooms/${code}`)).status).toBe(404)
+  })
+})
+
+describe('modo online (cada um no próprio aparelho)', () => {
+  it('cria a sala sem mesa; quem entra primeiro é o anfitrião e todos recebem a própria visão', async () => {
+    const response = await api('/api/rooms', {
+      method: 'POST',
+      body: JSON.stringify({ mode: 'online' }),
+    })
+    expect(response.status).toBe(201)
+    const created = await response.json<{ code: string; mode: string; tableToken: string | null }>()
+    expect(created.mode).toBe('online')
+    expect(created.tableToken).toBeNull()
+    const info = await (await api(`/api/rooms/${created.code}`)).json<{ mode: string }>()
+    expect(info.mode).toBe('online')
+
+    const ana = await connect(created.code, 'Ana')
+    await join(ana, 'Ana')
+    const bruno = await connect(created.code, 'Bruno')
+    await join(bruno, 'Bruno')
+    const { room: lobby } = await ana.latest((r) => r.seats.length === 2)
+    expect(lobby.host).toBe('s1')
+    expect(lobby.table).toBeNull()
+
+    // sem mesa, ninguém fecha a sala por ela
+    ana.send({ type: 'close-room' })
+    await ana.waitFor(isError('onlyTable'))
+
+    ana.send({ type: 'add-bot', team: 'graphite', locale: 'pt-BR' })
+    await ana.latest((r) => r.startProblem === null)
+    ana.send({ type: 'start' })
+    const { game } = await bruno.latest((r, g) => r.status === 'playing' && g !== null)
+    expect(seatViewOf(game).me).toBe('s2')
+    expect(seatViewOf(game).hand.length).toBeGreaterThan(0)
   })
 })
