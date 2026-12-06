@@ -97,7 +97,11 @@
     color: #f4ebdd;
   }
 
+  /* o limite de largura fica aqui: o padding-top em % da caixa abaixo se mede pela largura
+     deste contêiner, então a caixa só sai quadrada se ocupar a largura toda dele */
   .board-wrap {
+    max-width: 664px;
+    margin: 0 auto;
     padding: 4px 12px 0;
   }
 
@@ -105,8 +109,6 @@
   .board-box {
     position: relative;
     width: 100%;
-    max-width: 640px;
-    margin: 0 auto;
     padding-top: 100%;
   }
 
@@ -118,40 +120,40 @@
     height: 100%;
   }
 
-  /* telas largas (tablet deitado, notebook, TV): tapete à esquerda, mão à direita */
+  /* telas largas (tablet deitado, notebook, TV): tapete à esquerda, mão à direita. O tapete
+     ocupa a altura da tela e o painel da mão fica com o resto (de 420 a 640 px), para a mão
+     caber em poucas fileiras. Sem min() nem aspect-ratio (navegadores de TV antigos): o SVG do
+     tapete mantém a proporção dentro da caixa. */
   @media (min-width: 900px) and (orientation: landscape) {
     /* a página rola inteira (sem painel rolável à parte) e o tapete fica parado no alto */
     .online-body {
       display: flex;
       align-items: flex-start;
+      justify-content: center;
     }
 
     .board-wrap {
       position: sticky;
       top: 0;
-      flex: 1;
+      flex: 0 1 auto;
+      width: calc(100vh - 68px);
+      max-width: none;
       min-width: 0;
+      margin: 0;
       padding: 8px 16px 16px;
     }
 
     .board-box {
-      width: calc(100vh - 100px);
-      max-width: 100%;
       padding-top: 0;
       height: calc(100vh - 100px);
     }
 
     .panel {
-      flex: none;
-      width: 420px;
+      flex: 1 1 420px;
+      min-width: 420px;
+      max-width: 640px;
       min-height: calc(100vh - 72px);
       border-left: 2px solid #2a3945;
-    }
-  }
-
-  @media (min-width: 1600px) and (orientation: landscape) {
-    .panel {
-      width: 520px;
     }
   }
 </style>
