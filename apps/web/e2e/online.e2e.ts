@@ -306,4 +306,74 @@ test.describe('salas: mesa e celulares', () => {
     ).toBeNull()
     await Promise.all([table.context.close(), ana.context.close()])
   })
+
+  test('modo online: cria a sala pelo celular, convida pelo link e cada um vê o tapete', async ({
+    browser,
+  }) => {
+    test.setTimeout(120_000)
+    // Ana cria a sala no celular
+    const anaCtx = await browser.newContext({ ...PHONE, locale: 'pt-BR' })
+    const ana = await anaCtx.newPage()
+    await ana.goto('/')
+    await ana.getByRole('button', { name: 'Criar sala online' }).click()
+    // os outros testes já criaram muitas salas: se o limite de criação (por minuto) barrar,
+    // toca em "Tentar de novo" até a janela do limite passar, como uma pessoa faria
+    await expect(async () => {
+      const retry = ana.getByRole('button', { name: 'Tentar de novo' })
+      if (await retry.isVisible()) await retry.click()
+      await expect(ana.getByText('código da sala')).toBeVisible({ timeout: 2_000 })
+    }).toPass({ timeout: 75_000, intervals: [5_000] })
+    await ana.getByLabel('SEU NOME').fill('Ana')
+    await ana.getByRole('button', { name: 'Entrar na mesa' }).click()
+    await expect(ana.getByRole('heading', { name: 'Convide os amigos' })).toBeVisible()
+    await axe(ana, 'online: convite no celular')
+    const code = new URLSearchParams(new URL(ana.url()).hash.split('?')[1]).get('mesa') ?? ''
+    expect(code).toMatch(/^[A-Z0-9]{6}$/)
+
+    // Bruno entra pelo link, num notebook
+    const brunoCtx = await browser.newContext({
+      ...TABLE,
+      viewport: { width: 1366, height: 768 },
+      locale: 'pt-BR',
+    })
+    const bruno = await brunoCtx.newPage()
+    await bruno.goto(`/#/entrar?mesa=${code}`)
+    await bruno.getByLabel('SEU NOME').fill('Bruno')
+    await bruno.getByRole('button', { name: 'Entrar na mesa' }).click()
+    await expect(bruno.getByRole('heading', { name: 'Convide os amigos' })).toBeVisible()
+
+    await addBot(ana, 'Grafite')
+    await ana.getByRole('button', { name: 'Começar a partida' }).click()
+    // cada aparelho mostra o tapete (casas com rótulo) e a própria mão
+    for (const page of [ana, bruno]) {
+      await expect(page.getByRole('img', { name: /^Casa A1, Borla/ })).toBeVisible()
+    }
+    await axe(bruno, 'online: partida no notebook')
+
+    // quem tiver a vez escolhe um retalho: as duas casas aparecem marcadas no próprio tapete
+    const players = [ana, bruno]
+    // a vez é de uma das pessoas (cada aparelho tem a própria página, por isso o poll)
+    await expect
+      .poll(async () => (await myTurn(ana).isVisible()) || (await myTurn(bruno).isVisible()), {
+        timeout: 20_000,
+      })
+      .toBe(true)
+    const me = (await myTurn(ana).isVisible()) ? ana : bruno
+    const other = me === ana ? bruno : ana
+    await me
+      .locator('.hand button')
+      .filter({ hasNotText: /Agulha|Tesoura|Sem casa livre/ })
+      .first()
+      .click()
+    await expect(me.locator('svg text.mark', { hasText: /^1$/ })).toBeVisible()
+    await expect(other.locator('svg text.mark')).toHaveCount(0)
+    await me.getByRole('button', { name: /^Jogar / }).click()
+    await me.locator('.option').first().click()
+    await me.getByRole('button', { name: /^Jogar .* em / }).click()
+    // a jogada aparece no tapete do outro aparelho
+    await expect(
+      other.getByRole('img', { name: /botão Linha (Ameixa|Marfim), última jogada/ }),
+    ).toBeVisible()
+    await Promise.all(players.map((p) => p.context().close()))
+  })
 })
