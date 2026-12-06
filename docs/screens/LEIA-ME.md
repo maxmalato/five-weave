@@ -41,6 +41,20 @@ Para ver ao vivo: `pnpm --filter @five-weave/web dev` e abra `http://localhost:5
 | `celular-13-fim-empate.png` | Fim da partida no celular (empate) | **nova** |
 | `celular-14-em-ingles.png` | Exemplo da interface em inglês | **nova** |
 
+## Modo online (cada um no próprio aparelho)
+
+Capturas da implementação real (servidor local), aprovadas como protótipo em 06/12/2026.
+
+| Arquivo | Tela |
+| --- | --- |
+| `online-1-convite-celular.png` | Lobby no celular de quem criou: convite com link, "Copiar link", código da sala e QR, e as linhas |
+| `online-2-convite-notebook.png` | Lobby em tela larga: convite à esquerda, linhas à direita |
+| `online-3-celular-minha-vez.png` | Celular na vez da pessoa: tapete em cima, mão embaixo; as casas do retalho escolhido marcadas 1 e 2 só neste aparelho |
+| `online-5-tablet.png` | Tablet em pé, vez de outra pessoa: tapete, quem joga e a própria mão |
+| `online-6-notebook-minha-vez.png` | Notebook na vez da pessoa: tapete à esquerda, mão à direita |
+| `online-7-tv-espera.png` | TV (1920 × 1080), vez de outra pessoa |
+| `online-8-tablet-deitado.png` | Tablet deitado na vez da pessoa |
+
 ## Padrões novos
 
 - **Confirmar toda jogada:** escolher (retalho, casa) e depois tocar no botão de confirmar ("Jogar Estrela Azul em C4"). Só então a mesa mostra a jogada.
