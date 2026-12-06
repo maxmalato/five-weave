@@ -11,11 +11,14 @@
     appName,
     screen,
     onCreate,
+    onCreateOnline,
     onJoin,
   }: {
     appName: string
     screen: { width: number; height: number }
     onCreate: () => void
+    /** Modo online: cada pessoa joga no próprio aparelho (qualquer tamanho de tela). */
+    onCreateOnline?: () => void
     onJoin: (code: string) => void
   } = $props()
   const { t } = useI18n()
@@ -41,6 +44,13 @@
     <span class="howto"><HowToPlay mode="auto" /></span>
   </div>
   <p class="sub">{t('tagline')}</p>
+
+  {#if onCreateOnline !== undefined}
+    <section class="box home-box">
+      <button type="button" class="btn primary" onclick={onCreateOnline}>{t('homeOnline')}</button>
+      <span>{t('homeOnlineHint')}</span>
+    </section>
+  {/if}
 
   {#if big}
     <section class="box home-box">

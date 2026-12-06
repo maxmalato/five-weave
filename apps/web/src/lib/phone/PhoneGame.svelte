@@ -35,6 +35,7 @@
     onRematch,
     onSwapTeams,
     onClose,
+    onPreview,
   }: {
     appName: string
     view: SeatView
@@ -45,6 +46,8 @@
     onRematch: () => void
     onSwapTeams: () => void
     onClose: () => void
+    /** Modo online: as casas do retalho escolhido, para destacar no tapete do próprio aparelho. */
+    onPreview?: (cells: readonly CellIndex[]) => void
   } = $props()
 
   type Step =
@@ -122,6 +125,10 @@
       heading.setAttribute('tabindex', '-1')
       heading.focus()
     })
+  })
+
+  $effect(() => {
+    onPreview?.(myTurn && chosen !== undefined && !chosen.dead ? chosen.cells : [])
   })
 
   function play() {

@@ -7,6 +7,7 @@
   import TableGame from '../lib/table/TableGame.svelte'
   import TableLobby from '../lib/table/TableLobby.svelte'
   import ToastStack from '../lib/ToastStack.svelte'
+  import OnlinePanel from './OnlinePanel.svelte'
   import PhonePanel from './PhonePanel.svelte'
   import { PRESETS, type Preset } from './presets.ts'
   import { Sandbox } from './sandbox.svelte.ts'
@@ -95,7 +96,13 @@
 {:else if only !== null}
   {@const seat = sandbox.seats.find((s) => s.id === only)}
   <div class="only-phone">
-    {#if seat !== undefined}<PhonePanel {sandbox} {seat} {appName} />{/if}
+    {#if seat !== undefined}
+      {#if params.get('mode') === 'online'}
+        <OnlinePanel {sandbox} {seat} {appName} />
+      {:else}
+        <PhonePanel {sandbox} {seat} {appName} />
+      {/if}
+    {/if}
   </div>
 {:else}
   <div class="sandbox">

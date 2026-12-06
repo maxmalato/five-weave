@@ -86,6 +86,9 @@
     onCreate={() => {
       location.hash = '#/mesa'
     }}
+    onCreateOnline={() => {
+      location.hash = '#/online'
+    }}
     onJoin={(code: string) => {
       location.hash = `#/entrar?mesa=${code}`
     }}
