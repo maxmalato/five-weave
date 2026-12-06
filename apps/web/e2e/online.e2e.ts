@@ -26,6 +26,19 @@ async function axe(page: Page, label: string) {
   expect(results.violations, label).toEqual([])
 }
 
+/**
+ * Espera a sala nascer. A suíte cria muitas salas seguidas e o servidor limita a criação por
+ * minuto (10 por endereço): se o limite barrar, toca em "Tentar de novo" até a janela passar,
+ * como uma pessoa faria.
+ */
+async function untilCreated(page: Page, created: Locator) {
+  await expect(async () => {
+    const retry = page.getByRole('button', { name: 'Tentar de novo' })
+    if (await retry.isVisible()) await retry.click()
+    await expect(created).toBeVisible({ timeout: 2_000 })
+  }).toPass({ timeout: 75_000, intervals: [5_000] })
+}
+
 /** Abre a mesa num navegador de tela grande e devolve o código da sala. */
 async function openTable(
   browser: Browser,
@@ -33,7 +46,7 @@ async function openTable(
   const context = await browser.newContext({ ...TABLE, locale: 'pt-BR' })
   const page = await context.newPage()
   await page.goto('/#/mesa')
-  await expect(page.getByText('Aponte a câmera do celular')).toBeVisible()
+  await untilCreated(page, page.getByText('Aponte a câmera do celular'))
   const code = await page.evaluate(() => localStorage.getItem('five-weave:table-room'))
   if (code === null) throw new Error('a mesa não guardou o código')
   await expect(page.getByText(code, { exact: true })).toBeVisible()
@@ -169,7 +182,9 @@ test.describe('salas: mesa e celulares', () => {
     await expect(table.page.getByText('Ana voltou ao jogo.')).toBeVisible({ timeout: 20_000 })
     await expect(myTurn(again)).toBeVisible()
     await playTurn(again)
-    await expect(table.page.getByText(/Ana (pôs|cortou)/)).toBeVisible()
+    // a jogada foi aceita: a vez passou (os bots jogam logo em seguida, então o texto
+    // "Ana pôs..." pode sumir da mesa antes de ser conferido)
+    await expect(myTurn(again)).toBeHidden()
     await Promise.all([table.context.close(), ana.context.close()])
   })
 
@@ -316,13 +331,7 @@ test.describe('salas: mesa e celulares', () => {
     const ana = await anaCtx.newPage()
     await ana.goto('/')
     await ana.getByRole('button', { name: 'Criar sala online' }).click()
-    // os outros testes já criaram muitas salas: se o limite de criação (por minuto) barrar,
-    // toca em "Tentar de novo" até a janela do limite passar, como uma pessoa faria
-    await expect(async () => {
-      const retry = ana.getByRole('button', { name: 'Tentar de novo' })
-      if (await retry.isVisible()) await retry.click()
-      await expect(ana.getByText('código da sala')).toBeVisible({ timeout: 2_000 })
-    }).toPass({ timeout: 75_000, intervals: [5_000] })
+    await untilCreated(ana, ana.getByText('código da sala'))
     await ana.getByLabel('SEU NOME').fill('Ana')
     await ana.getByRole('button', { name: 'Entrar na sala' }).click()
     await expect(ana.getByRole('heading', { name: 'Convide os amigos' })).toBeVisible()
