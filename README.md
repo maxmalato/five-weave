@@ -38,9 +38,9 @@ Regras completas em [docs/five-weave-rules.md](docs/five-weave-rules.md).
 
 ## Situação
 
-Etapa 7 (Partidas reais e publicação), em andamento. O jogo está publicado na Cloudflare e é atualizado sozinho a cada mudança na `main`. Última versão: [v0.9.1](https://github.com/maxmalato/five-weave/releases/tag/v0.9.1) (primeira publicação, Como jogar, sair, encerrar e voltar). Desde então: novo endereço e o modo online.
+**v1.0**: jogável, com os modos mesa + celulares e online. O jogo está publicado na Cloudflare e é atualizado sozinho a cada mudança na `main`. Versões em [Releases](https://github.com/maxmalato/five-weave/releases).
 
-Falta para a v1.0: partidas reais com família e amigos em formações diferentes (duração e equilíbrio), ajuste do bot casual, o teste em aparelhos reais ([roteiro](docs/device-test.md)) e a revisão jurídica (LGPD e ECA Digital). Veja o [roadmap](docs/ROADMAP.md).
+Ainda em aberto: a revisão jurídica (LGPD e ECA Digital), o roteiro completo de teste em aparelhos reais ([roteiro](docs/device-test.md)) e a calibração dos valores iniciais com mais partidas reais. Veja o [roadmap](docs/ROADMAP.md).
 
 ## Como rodar
 

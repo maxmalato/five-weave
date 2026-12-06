@@ -19,7 +19,7 @@ O jogo é mais simples que o Casos da Lupa (não há gerador de mistérios nem s
 | 4 – Mesa, salas e servidor | Concluída | `v0.5-table-online` |
 | 5 – Mesa na TV e PWA | Concluída (teste em aparelhos reais pendente) | `v0.6-tv-pwa` |
 | 6 – Acabamento | Concluída | `v0.9-polish` |
-| 7 – Partidas reais e publicação | Em andamento | `v1.0` |
+| 7 – Partidas reais e publicação | Concluída (revisão jurídica e roteiro completo em aparelhos reais pendentes) | `v1.0` |
 
 ## Etapa 0 – Fundação
 
@@ -110,6 +110,8 @@ Deixa o projeto pronto para receber código.
 - **Modo online** (cada um no próprio aparelho, tapete e mão na mesma tela), pedido pelo dono do projeto depois das partidas reais (06/12/2026): servidor com sala sem mesa, telas de convite e de partida, sons em cada aparelho, E2E e axe-core.
 
 **Pronto quando:** partidas reais dentro das metas de duração e equilíbrio, e nenhum ponto "a testar" sem decisão registrada.
+
+**Fechamento (06/12/2026):** o dono do projeto declarou a v1.0 depois das partidas reais com amigos e família (modo mesa e online). Ficam pendentes, registrados nas regras: a revisão jurídica (LGPD e ECA Digital) com advogado, o roteiro completo de `docs/device-test.md` (ponto 22) e a calibração por partidas reais dos valores "(inicial)" e das regras "(a testar)", que continuam nos dados.
 
 ## Depois da v1
 
