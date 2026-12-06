@@ -2,6 +2,7 @@
   import { TEAM_NAME_KEY } from '@five-weave/content'
   import type { SeatId, TeamId } from '@five-weave/engine'
   import { useI18n } from '../i18n.svelte.ts'
+  import { isEmbedded } from '../online/embed.ts'
   import Glyph from '../pieces/Glyph.svelte'
   import type { LobbySeat } from '../types.ts'
   import PhoneHeader from './PhoneHeader.svelte'
@@ -36,6 +37,7 @@
     onStart: () => void
   } = $props()
   const { t } = useI18n()
+  const online = isEmbedded()
   const next = (team: TeamId) => teams[(teams.indexOf(team) + 1) % teams.length] ?? team
 </script>
 
@@ -44,12 +46,14 @@
   <h1>{me.name}</h1>
   <span class="sub">
     {ready
-      ? t('lobbyReady', { name: seats.find((s) => s.host)?.name ?? '' })
+      ? t(online ? 'lobbyReadyOnline' : 'lobbyReady', {
+          name: seats.find((s) => s.host)?.name ?? '',
+        })
       : pending > 0
         ? pending === 1
           ? t('lobbyWaitingOne')
           : t('lobbyWaiting', { n: pending })
-        : t('lobbyNeedTeams')}
+        : t(online ? 'lobbyNeedTeamsOnline' : 'lobbyNeedTeams')}
   </span>
   {#each teams as team (team)}
     <section class="box">

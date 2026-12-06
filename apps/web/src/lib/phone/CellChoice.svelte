@@ -10,6 +10,7 @@
     type StampId,
   } from '@five-weave/engine'
   import { useI18n } from '../i18n.svelte.ts'
+  import { isEmbedded } from '../online/embed.ts'
   import Glyph from '../pieces/Glyph.svelte'
   import RugBoard from '../pieces/RugBoard.svelte'
   import PhoneHeader from './PhoneHeader.svelte'
@@ -36,6 +37,7 @@
     onBack: () => void
   } = $props()
   const { t } = useI18n()
+  const online = isEmbedded()
   let chosen = $state<CellIndex | null>(null)
   const me = $derived(view.seats.find((s) => s.id === view.me))
   const marks = $derived(Object.fromEntries(cells.map((cell, i) => [cell, String(i + 1)])))
@@ -86,7 +88,7 @@
     <p class="note">{t('confirmNote')}</p>
   {/if}
   <button type="button" class="btn" onclick={onBack}>{t('backToPatches')}</button>
-  <p class="note">{t('boardAfterConfirm')}</p>
+  <p class="note">{t(online ? 'boardAfterConfirmOnline' : 'boardAfterConfirm')}</p>
 </main>
 
 <style>

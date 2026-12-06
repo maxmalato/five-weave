@@ -2,6 +2,7 @@
   import { TEAM_NAME_KEY, joinList } from '@five-weave/content'
   import type { SeatView } from '@five-weave/engine'
   import { useI18n } from '../i18n.svelte.ts'
+  import { isEmbedded } from '../online/embed.ts'
   import { lastActionText, seatName } from '../labels.ts'
   import Glyph from '../pieces/Glyph.svelte'
   import { TEAM_STYLE } from '../theme.ts'
@@ -14,18 +15,22 @@
   const { appName, view, last }: { appName: string; view: SeatView; last: LastAction | null } =
     $props()
   const i18n = useI18n()
+  // modo online: o tapete está na mesma tela (não há mesa separada)
+  const online = isEmbedded()
   const { t } = i18n
   const me = $derived(view.seats.find((s) => s.id === view.me))
   const current = $derived(view.seats.find((s) => s.id === view.current))
   const teams = $derived([...new Set(view.seats.map((s) => s.team))])
   const when = $derived.by(() => {
     const index = view.upcoming.indexOf(view.me)
-    if (index === 0) return t('waitNext')
+    if (index === 0) return t(online ? 'waitNextOnline' : 'waitNext')
     if (index > 0 && index <= 3) {
       const before = view.upcoming.slice(0, index).map((id) => seatName(view.seats, id))
-      return t('waitAfter', { list: joinList(before, i18n.locale) })
+      return t(online ? 'waitAfterOnline' : 'waitAfter', { list: joinList(before, i18n.locale) })
     }
-    return t('waitTurns', { n: index < 0 ? view.upcoming.length : index + 1 })
+    return t(online ? 'waitTurnsOnline' : 'waitTurns', {
+      n: index < 0 ? view.upcoming.length : index + 1,
+    })
   })
 </script>
 

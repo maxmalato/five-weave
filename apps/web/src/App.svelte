@@ -17,6 +17,7 @@
   // Mesa e celular em pedaços separados: o celular não baixa o código da mesa (e vice-versa).
   let TablePage = $state<Component<{ appName: string }> | null>(null)
   let PhonePage = $state<Component<{ appName: string; code: string }> | null>(null)
+  let OnlineCreatePage = $state<Component | null>(null)
 
   $effect(() => {
     const update = () => (hash = location.hash)
@@ -42,6 +43,11 @@
     if (route === '/mesa' && TablePage === null) {
       void import('./lib/TablePage.svelte').then((module) => {
         TablePage = module.default
+      })
+    }
+    if (route === '/online' && OnlineCreatePage === null) {
+      void import('./lib/online/OnlineCreatePage.svelte').then((module) => {
+        OnlineCreatePage = module.default
       })
     }
     if (joinCode !== null && PhonePage === null) {
@@ -71,6 +77,8 @@
       <Sandbox {params} />
     {/key}
   {/if}
+{:else if route === '/online'}
+  {#if OnlineCreatePage !== null}<OnlineCreatePage />{/if}
 {:else if route === '/mesa'}
   {#if TablePage !== null}<TablePage {appName} />{/if}
 {:else if joinCode !== null}

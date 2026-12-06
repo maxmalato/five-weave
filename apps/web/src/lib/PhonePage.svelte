@@ -7,6 +7,11 @@
   import { ApiError, roomInfo } from './net/api.ts'
   import { RoomConnection } from './net/connection.svelte.ts'
   import { lobbySeats } from './net/lobby.ts'
+  import { loadSoundOn, saveSoundOn } from './net/storage.ts'
+  import OnlineGame from './online/OnlineGame.svelte'
+  import OnlineLobby from './online/OnlineLobby.svelte'
+  import { SoundPlayer } from './sound/synth.ts'
+  import { soundsFor } from './sound/table-sounds.ts'
   import JoinScreen from './phone/JoinScreen.svelte'
   import PhoneGame from './phone/PhoneGame.svelte'
   import PhoneLobby from './phone/PhoneLobby.svelte'
@@ -14,17 +19,44 @@
   import './phone/phone.css'
 
   /**
-   * O celular (ou qualquer aparelho de jogador): entra na sala pelo código, escolhe o nome e só
-   * recebe a visão do próprio assento. Volta sozinho com o token guardado no aparelho.
+   * O aparelho de quem joga: entra na sala pelo código, escolhe o nome e só recebe a visão do
+   * próprio assento. Volta sozinho com o token guardado no aparelho.
+   * - Modo mesa: só a mão (o tapete está na tela grande).
+   * - Modo online (sala sem mesa): o tapete e a mão no mesmo aparelho, com os sons da partida.
    */
   const { appName, code }: { appName: string; code: string } = $props()
   const i18n = useI18n()
   const { t } = i18n
   const rug = getRug(DEFAULT_RUG_ID)
   const roomCode = (() => code)()
-  const connection = new RoomConnection(roomCode, 'seat', t)
+
+  // Modo online: cada aparelho é a própria mesa e toca os sons (decisão do dono do projeto).
+  let infoOnline = $state(false)
+  const sound = new SoundPlayer(loadSoundOn())
+  let soundOn = $state(sound.enabled)
+  function toggleSound() {
+    soundOn = !soundOn
+    sound.enabled = soundOn
+    saveSoundOn(soundOn)
+    sound.unlock()
+  }
+  const connection = new RoomConnection(roomCode, 'seat', t, (events) => {
+    if (online) sound.play(soundsFor(events))
+  })
   onDestroy(() => {
     connection.dispose()
+    sound.dispose()
+  })
+  $effect(() => {
+    const unlock = () => {
+      if (online) sound.unlock()
+    }
+    document.addEventListener('pointerdown', unlock)
+    document.addEventListener('keydown', unlock)
+    return () => {
+      document.removeEventListener('pointerdown', unlock)
+      document.removeEventListener('keydown', unlock)
+    }
   })
 
   /** Sorteio da sugestão de nome (no aparelho; o servidor valida o nome escolhido). */
@@ -37,6 +69,7 @@
     roomInfo(roomCode).then(
       (info) => {
         joinedCount = info.seats
+        infoOnline = info.mode === 'online'
         if (info.status !== 'lobby' && connection.status === 'join') lookupError = 'gameStarted'
       },
       (error: unknown) => {
@@ -61,6 +94,8 @@
   })
 
   const room = $derived(connection.room)
+  const online = $derived(room === null ? infoOnline : room.table === null)
+  const joinUrl = `${location.origin}/#/entrar?mesa=${encodeURIComponent(roomCode)}`
   const view = $derived(connection.game?.viewer === 'seat' ? connection.game : null)
   const seats = $derived(room === null ? [] : lobbySeats(room))
   const me = $derived(seats.find((s) => s.id === connection.seat))
@@ -90,6 +125,7 @@
       {joinedCount}
       {suggestion}
       error={joinError}
+      {online}
       onReroll={() => {
         suggestion = pickNickname(draw, i18n.locale, PLAYER_NAME_MAX)
       }}
@@ -102,6 +138,32 @@
     <main class="phone-screen" aria-busy="true">
       <h1>{connection.status === 'reconnecting' ? t('connectionLost') : t('connecting')}</h1>
     </main>
+  {:else if (room.status === 'lobby' || view === null) && online}
+    <OnlineLobby
+      {appName}
+      {roomCode}
+      {joinUrl}
+      {me}
+      {seats}
+      ready={room.startProblem === null}
+      {soundOn}
+      onToggleSound={toggleSound}
+      onMove={(seat: SeatId, team: TeamId) => {
+        connection.send({ type: 'set-team', seat, team })
+      }}
+      onAddBot={(team: TeamId) => {
+        connection.send({ type: 'add-bot', team, locale })
+      }}
+      onRemoveBot={(seat: SeatId) => {
+        connection.send({ type: 'remove-seat', seat })
+      }}
+      onRename={(seat: SeatId) => {
+        connection.send({ type: 'rename-seat', seat, locale })
+      }}
+      onStart={() => {
+        connection.send({ type: 'start' })
+      }}
+    />
   {:else if room.status === 'lobby' || view === null}
     <PhoneLobby
       {appName}
@@ -123,6 +185,29 @@
       }}
       onStart={() => {
         connection.send({ type: 'start' })
+      }}
+    />
+  {:else if online}
+    <OnlineGame
+      {appName}
+      {roomCode}
+      {view}
+      {rug}
+      last={connection.last}
+      isHost={me.host}
+      {soundOn}
+      onToggleSound={toggleSound}
+      onAction={(action: Action) => {
+        connection.send({ type: 'action', action })
+      }}
+      onRematch={() => {
+        connection.send({ type: 'rematch', swapTeams: false })
+      }}
+      onSwapTeams={() => {
+        connection.send({ type: 'rematch', swapTeams: true })
+      }}
+      onClose={() => {
+        connection.send({ type: 'back-to-lobby' })
       }}
     />
   {:else}

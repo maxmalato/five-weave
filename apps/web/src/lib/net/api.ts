@@ -1,4 +1,4 @@
-import type { CreateRoomResponse, RoomInfo } from '@five-weave/protocol'
+import type { CreateRoomResponse, RoomInfo, RoomMode } from '@five-weave/protocol'
 
 /** Erro com o código que o servidor devolveu ("notFound", "tooManyRequests"...). */
 export class ApiError extends Error {
@@ -18,9 +18,13 @@ async function call<T>(path: string, init?: RequestInit): Promise<T> {
   return (await response.json()) as T
 }
 
-/** A mesa cria a sala e recebe o token dela. */
-export const createRoom = (): Promise<CreateRoomResponse> =>
-  call<CreateRoomResponse>('/api/rooms', { method: 'POST' })
+/** Cria a sala: no modo mesa, a mesa recebe o token dela; no online, quem cria entra em seguida. */
+export const createRoom = (mode: RoomMode): Promise<CreateRoomResponse> =>
+  call<CreateRoomResponse>('/api/rooms', {
+    method: 'POST',
+    headers: { 'content-type': 'application/json' },
+    body: JSON.stringify({ mode }),
+  })
 
 /** Resumo da sala para a tela "Entrar" (quantos assentos, se já começou). */
 export const roomInfo = (code: string): Promise<RoomInfo> =>

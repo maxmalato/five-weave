@@ -120,19 +120,15 @@
 
   /* telas largas (tablet deitado, notebook, TV): tapete à esquerda, mão à direita */
   @media (min-width: 900px) and (orientation: landscape) {
-    .online {
-      display: flex;
-      flex-direction: column;
-      height: 100vh;
-    }
-
+    /* a página rola inteira (sem painel rolável à parte) e o tapete fica parado no alto */
     .online-body {
       display: flex;
-      flex: 1;
-      min-height: 0;
+      align-items: flex-start;
     }
 
     .board-wrap {
+      position: sticky;
+      top: 0;
       flex: 1;
       min-width: 0;
       padding: 8px 16px 16px;
@@ -148,7 +144,7 @@
     .panel {
       flex: none;
       width: 420px;
-      overflow-y: auto;
+      min-height: calc(100vh - 72px);
       border-left: 2px solid #2a3945;
     }
   }

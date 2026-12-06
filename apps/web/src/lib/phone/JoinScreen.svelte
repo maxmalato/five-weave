@@ -13,6 +13,7 @@
     joinedCount,
     suggestion,
     error = null,
+    online = false,
     onReroll,
     onJoin,
   }: {
@@ -22,6 +23,8 @@
     suggestion: string
     /** Recusa do servidor (nome repetido ou impróprio, mesa cheia...), já traduzida. */
     error?: string | null
+    /** Sala do modo online (o código veio pelo convite, não de uma tela grande). */
+    online?: boolean
     onReroll: () => void
     onJoin: (name: string) => void
   } = $props()
@@ -49,7 +52,7 @@
     <div class="intro">
       <h1>{t('joinTitle')}</h1>
       <span class="code">{roomCode}</span>
-      <span class="sub">{t('joinCodeHint')}</span>
+      <span class="sub">{t(online ? 'joinCodeHintOnline' : 'joinCodeHint')}</span>
     </div>
     <div class="box">
       <label class="kicker" for={inputId}>{t('joinNameLabel')}</label>

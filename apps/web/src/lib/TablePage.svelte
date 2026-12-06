@@ -90,7 +90,8 @@
       return
     }
     try {
-      const { code, tableToken } = await createRoom()
+      const { code, tableToken } = await createRoom('table')
+      if (tableToken === null) throw new Error('A mesa precisa do token dela.')
       saveToken('table', code, tableToken)
       saveTableRoom(code)
       connection = new RoomConnection(code, 'table', t, playEvents)
