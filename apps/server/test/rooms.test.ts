@@ -91,20 +91,35 @@ describe('rotas', () => {
     expect(await info.json()).toEqual({ code, status: 'lobby', seats: 0, maxSeats: 12 })
   })
 
+  /**
+   * O limite da Cloudflare conta em janelas fixas de 60 s: se as tentativas caem na virada de
+   * uma janela, a contagem recomeça. Por isso o teste aceita até 2 janelas antes do bloqueio,
+   * mas exige que ele venha e que antes dele passem pelo menos `limit` tentativas.
+   */
+  async function attemptsUntilBlocked(limit: number, request: () => Promise<Response>) {
+    const statuses: number[] = []
+    for (let i = 0; i <= 2 * limit; i++) {
+      const status = (await request()).status
+      statuses.push(status)
+      if (status === 429) break
+    }
+    return statuses
+  }
+
   it('limita a criação de salas por endereço', async () => {
     const ip = newIp()
-    for (let i = 0; i < 10; i++) {
-      expect((await api('/api/rooms', { method: 'POST' }, ip)).status).toBe(201)
-    }
-    expect((await api('/api/rooms', { method: 'POST' }, ip)).status).toBe(429)
+    const statuses = await attemptsUntilBlocked(10, () => api('/api/rooms', { method: 'POST' }, ip))
+    expect(statuses.at(-1)).toBe(429)
+    expect(statuses.slice(0, -1).every((s) => s === 201)).toBe(true)
+    expect(statuses.length - 1).toBeGreaterThanOrEqual(10)
   })
 
   it('limita as tentativas de entrar (adivinhar códigos) por endereço', async () => {
     const ip = newIp()
-    const statuses: number[] = []
-    for (let i = 0; i < 121; i++) statuses.push((await api('/api/rooms/ABCDEF', {}, ip)).status)
-    expect(statuses.slice(0, 120).every((s) => s === 404)).toBe(true)
-    expect(statuses[120]).toBe(429)
+    const statuses = await attemptsUntilBlocked(120, () => api('/api/rooms/ABCDEF', {}, ip))
+    expect(statuses.at(-1)).toBe(429)
+    expect(statuses.slice(0, -1).every((s) => s === 404)).toBe(true)
+    expect(statuses.length - 1).toBeGreaterThanOrEqual(120)
   })
 })
 
